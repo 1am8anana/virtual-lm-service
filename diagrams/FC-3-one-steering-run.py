@@ -62,7 +62,8 @@ d = Flowchart(width=int(FRAME_X + FRAME_W + 50), height=int(FAIL_BOTTOM + 262))
 d.text(40, 38, "FC-3  One prompt-steering run", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "What happens from the moment steering has answered “started” "
-       "until the run ends in one of its five ways. Flowchart. Draft 1.",
+       "until the run ends in one of its five ways. Flowchart. "
+       "Accepted 2026-12-03.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- symbols --------------------------------------------------------------
@@ -251,7 +252,8 @@ key_text(103, key_y + 62, [
 
 d.text(40, key_y + 154,
        "Sources: requirements v0.23, sections 8.3 to 8.5, 9.1 to 9.6, 11.6, "
-       "views-from-mockup.md, and diagrams DFD-2.6 and FC-2.",
+       "views-from-mockup.md, and diagrams DFD-2.6 and FC-2. What this "
+       "diagram decided is in sections 9.3, 9.4 and 9.7 of v0.24.",
        size=11.5, anchor="start", fill="#444444")
 
 d.save(Path(__file__).with_suffix(".svg"))

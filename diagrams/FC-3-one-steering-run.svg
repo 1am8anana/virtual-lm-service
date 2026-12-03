@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1825" height="1480" viewBox="0 0 1825 1480" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
 <rect width="1825" height="1480" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">FC-3  One prompt-steering run</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens from the moment steering has answered “started” until the run ends in one of its five ways. Flowchart. Draft 1.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens from the moment steering has answered “started” until the run ends in one of its five ways. Flowchart. Accepted 2026-12-03.</text>
 <rect x="50.0" y="88.0" width="300" height="74" rx="37.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
 <text x="200" y="113.52499999999999" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">A steering run starts:</text>
 <text x="200" y="129.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">steering was called and</text>
@@ -155,5 +155,5 @@
 <text x="103" y="1378.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">With no instruction at the start there is no baseline. Every round then counts as better than the baseline, so the run cannot end as “No improvement”.</text>
 <text x="103" y="1392.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The best instruction is the one that passed the most challenges, counting the baseline. A review standard that the trainer wrote stays saved in every ending. Every instruction of the run stays in the report.</text>
 <text x="103" y="1406.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: the states Loading and Replaced, which belong to the view and not to the run.</text>
-<text x="40" y="1442.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.23, sections 8.3 to 8.5, 9.1 to 9.6, 11.6, views-from-mockup.md, and diagrams DFD-2.6 and FC-2.</text>
+<text x="40" y="1442.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.23, sections 8.3 to 8.5, 9.1 to 9.6, 11.6, views-from-mockup.md, and diagrams DFD-2.6 and FC-2. What this diagram decided is in sections 9.3, 9.4 and 9.7 of v0.24.</text>
 </svg>
