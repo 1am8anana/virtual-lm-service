@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1674" height="1678" viewBox="0 0 1674 1678" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
-<rect width="1674" height="1678" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1674" height="1692" viewBox="0 0 1674 1692" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1674" height="1692" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">SD-06  A validation that runs long</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens when a validation is not finished by the time validate has waited as long as it may, and how its report is read later. UML sequence diagram. Draft 1.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens when a validation is not finished by the time validate has waited as long as it may, and how its report is read later. UML sequence diagram. Accepted 2026-12-03.</text>
 <line x1="176" y1="148.0" x2="176" y2="1432" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="506" y1="148.0" x2="506" y2="1432" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="836" y1="148.0" x2="836" y2="1432" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
@@ -203,4 +203,5 @@
 <text x="103" y="1620" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">read-validation-report has a fourth answer: the service has no validation report. It was never validated, or its challenges were imported or cleared since.</text>
 <text x="103" y="1634" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: what goes on inside the validation (SD-05), and a validation inside a steering run, which no call waits for (SD-09).</text>
 <text x="40" y="1670" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.32, sections 8.3, 10.5, 11.2 to 11.4, 11.6, the build kit's flows.md (flow M), and diagrams DFD-2.5, FC-1, FC-2, CD-2, ER-1 and SD-05.</text>
+<text x="40" y="1684" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What this diagram decided is in sections 8.3, 11.3 and 11.4 of v0.33.</text>
 </svg>
