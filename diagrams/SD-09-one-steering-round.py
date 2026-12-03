@@ -39,13 +39,13 @@ for step, gap in [
 
 BOTTOM = Y[13] + 70
 
-d = SequenceDiagram(width=int(V + HEAD_W / 2 + 60), height=int(BOTTOM + 246))
+d = SequenceDiagram(width=int(V + HEAD_W / 2 + 60), height=int(BOTTOM + 260))
 
 d.text(40, 38, "SD-09  One steering round", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "What happens inside one round of a steering run: who the "
        "Steering engine asks, in which order, and what it writes to the "
-       "steering report. UML sequence diagram. Draft 1.",
+       "steering report. UML sequence diagram. Accepted 2026-12-03.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- lifelines ------------------------------------------------------------
@@ -179,6 +179,7 @@ d.text(40, key_y + 168, [
     "Sources: requirements v0.35, sections 6.4, 8.3, 8.5, 9.1 to 9.5, 9.7, "
     "10.5, 10.6, 11.6, and diagrams DFD-2.6, FC-2, FC-3, CD-2, ER-1, SD-05, "
     "SD-07 and SD-08.",
+    "What this diagram decided is in sections 6.4, 9.4 and 9.5 of v0.36.",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))
