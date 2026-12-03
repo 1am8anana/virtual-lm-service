@@ -35,7 +35,8 @@ d = Diagram(width=X_OUT + ENTITY_W + 48, height=ROW_C + 344 + 150)
 
 d.text(40, 38, "DFD-1  Level 1", size=19, anchor="start", weight="bold")
 d.text(40, 59, "Opens up box 0 of DFD-0 into six processes and four data "
-       "stores. Gane & Sarson notation. Draft 1.",
+       "stores. Gane & Sarson notation. Accepted 2026-12-03. Added since, "
+       "to be confirmed: process 1 reads the number of challenges.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- processes ------------------------------------------------------------
@@ -131,6 +132,9 @@ clear_x = X_STORE + 120
 d.flow([(define_out, ROW_A + 200), (clear_x, ROW_A + 200),
         (clear_x, CHALLENGES_B - STORE_H / 2)],
        "Clearing of challenges\n(the reports go with them)")
+count_x = X_STORE + 70
+d.flow([(count_x, CHALLENGES_B - STORE_H / 2), (count_x, ROW_A + 250),
+        (define_out, ROW_A + 250)], "Number of challenges", at=1)
 
 # Process 2, Maintain the draft's contents
 right(ask_edge, define_in, ROW_B + 39, "Instruction, challenge\nrows, review standard")

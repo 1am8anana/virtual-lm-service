@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1826" height="1372" viewBox="0 0 1826 1372" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
 <rect width="1826" height="1372" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">DFD-1  Level 1</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Opens up box 0 of DFD-0 into six processes and four data stores. Gane &amp; Sarson notation. Draft 1.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Opens up box 0 of DFD-0 into six processes and four data stores. Gane &amp; Sarson notation. Accepted 2026-12-03. Added since, to be confirmed: process 1 reads the number of challenges.</text>
 <rect x="406" y="104" width="190" height="344" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="406" y1="132" x2="596" y2="132" stroke="#111111" stroke-width="1.2"/>
 <text x="501.0" y="123.0" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">1</text>
 <line x1="406" y1="392" x2="596" y2="392" stroke="#111111" stroke-width="1.2"/>
@@ -130,6 +130,8 @@
 <path d="M 596 304 L 918 304 Q 926 304 926 312 L 926.0 532.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="926,542.0 921.5,531.0 930.5,531.0" fill="#111111"/>
 <text x="761.0" y="282.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Clearing of challenges</text>
 <text x="761.0" y="297.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">(the reports go with them)</text>
+<path d="M 876 542.0 L 876 362 Q 876 354 868 354 L 606.0 354.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="596,354 607.0,349.5 607.0,358.5" fill="#111111"/>
+<text x="736.0" y="347.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Number of challenges</text>
 <path d="M 206 547 L 396.0 547.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="406,547 395.0,551.5 395.0,542.5" fill="#111111"/>
 <text x="306.0" y="525.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Instruction, challenge</text>
 <text x="306.0" y="540.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">rows, review standard</text>

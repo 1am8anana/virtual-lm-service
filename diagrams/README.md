@@ -11,8 +11,8 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | # | Id | Diagram | Status |
 |---|---|---|---|
 | 1 | DFD-0 | Context diagram | Accepted 2026-12-03 |
-| 2 | DFD-1 | Level 1 | Draft 1 |
-| 3 | DFD-2.1 | Level 2 of process 1: design the spec | Not drawn yet |
+| 2 | DFD-1 | Level 1 | Accepted 2026-12-03. One flow added with DFD-2.1, to be confirmed |
+| 3 | DFD-2.1 | Level 2 of process 1: design the spec | Draft 1 |
 | 4 | DFD-2.5 | Level 2 of process 5: validate against the challenges | Not drawn yet |
 | 5 | DFD-2.6 | Level 2 of process 6: steer the instruction | Not drawn yet |
 | 6 | FC-1 | Flowchart: can this call go ahead? | Not drawn yet |
@@ -40,6 +40,10 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 ## DFD-1: level 1
 
 ![DFD-1, level 1](DFD-1-level-1.svg)
+
+## DFD-2.1: level 2 of process 1, design the spec
+
+![DFD-2.1, design the spec](DFD-2.1-design-the-spec.svg)
 
 ## How the data flow diagrams are made
 

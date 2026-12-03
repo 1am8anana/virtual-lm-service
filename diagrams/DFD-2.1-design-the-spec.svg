@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1092" height="1471" viewBox="0 0 1092 1471" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1092" height="1471" fill="#FFFFFF"/>
+<text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">DFD-2.1  Level 2 of process 1: design the spec</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Opens up process 1 of DFD-1. Gane &amp; Sarson notation. Draft 1.</text>
+<rect x="406" y="104" width="200" height="270" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="406" y1="132" x2="606" y2="132" stroke="#111111" stroke-width="1.2"/>
+<text x="506.0" y="123.0" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">1.1</text>
+<line x1="406" y1="332" x2="606" y2="332" stroke="#111111" stroke-width="1.2"/>
+<text x="506.0" y="350" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">write-spec</text>
+<text x="506.0" y="364" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">on the server</text>
+<text x="506.0" y="228.25" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Check and register</text>
+<text x="506.0" y="246.25" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">a proposal</text>
+<rect x="406" y="450" width="200" height="230" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="406" y1="478" x2="606" y2="478" stroke="#111111" stroke-width="1.2"/>
+<text x="506.0" y="469.0" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">1.2</text>
+<line x1="406" y1="638" x2="606" y2="638" stroke="#111111" stroke-width="1.2"/>
+<text x="506.0" y="656" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">the schema UI</text>
+<text x="506.0" y="670" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">in the Claude desktop app</text>
+<text x="506.0" y="554.25" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Show the proposal</text>
+<text x="506.0" y="572.25" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">and take edits</text>
+<rect x="406" y="756" width="200" height="365" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="406" y1="784" x2="606" y2="784" stroke="#111111" stroke-width="1.2"/>
+<text x="506.0" y="775.0" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">1.3</text>
+<line x1="406" y1="1079" x2="606" y2="1079" stroke="#111111" stroke-width="1.2"/>
+<text x="506.0" y="1097" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Save schema, a tool only the</text>
+<text x="506.0" y="1111" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">view can call, on the server</text>
+<text x="506.0" y="936.75" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Save the spec</text>
+<rect x="406" y="1181" width="200" height="130" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="406" y1="1209" x2="606" y2="1209" stroke="#111111" stroke-width="1.2"/>
+<text x="506.0" y="1200.0" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">1.4</text>
+<line x1="406" y1="1269" x2="606" y2="1269" stroke="#111111" stroke-width="1.2"/>
+<text x="506.0" y="1287" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">read-spec</text>
+<text x="506.0" y="1301" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">on the server</text>
+<text x="506.0" y="1235.25" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Report</text>
+<text x="506.0" y="1253.25" font-size="15" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the spec</text>
+<path d="M 1036 142.0 L 836 142.0 L 836 186.0 L 1036 186.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="876" y1="142.0" x2="876" y2="186.0" stroke="#111111" stroke-width="1.2"/>
+<line x1="842" y1="142.0" x2="842" y2="186.0" stroke="#111111" stroke-width="1.2"/>
+<text x="859.0" y="168.55" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">D1</text>
+<text x="886" y="168.725" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Services</text>
+<path d="M 1036 212.0 L 836 212.0 L 836 256.0 L 1036 256.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="876" y1="212.0" x2="876" y2="256.0" stroke="#111111" stroke-width="1.2"/>
+<line x1="842" y1="212.0" x2="842" y2="256.0" stroke="#111111" stroke-width="1.2"/>
+<text x="859.0" y="238.55" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">D2</text>
+<text x="886" y="238.725" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Challenges</text>
+<path d="M 1036 508.0 L 836 508.0 L 836 552.0 L 1036 552.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="876" y1="508.0" x2="876" y2="552.0" stroke="#111111" stroke-width="1.2"/>
+<text x="856.0" y="534.55" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">1/1</text>
+<text x="886" y="534.725" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Proposals</text>
+<path d="M 1036 904.0 L 836 904.0 L 836 948.0 L 1036 948.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="876" y1="904.0" x2="876" y2="948.0" stroke="#111111" stroke-width="1.2"/>
+<line x1="842" y1="904.0" x2="842" y2="948.0" stroke="#111111" stroke-width="1.2"/>
+<text x="859.0" y="930.55" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">D2</text>
+<text x="886" y="930.725" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Challenges</text>
+<path d="M 1036 1010.0 L 836 1010.0 L 836 1054.0 L 1036 1054.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="876" y1="1010.0" x2="876" y2="1054.0" stroke="#111111" stroke-width="1.2"/>
+<line x1="842" y1="1010.0" x2="842" y2="1054.0" stroke="#111111" stroke-width="1.2"/>
+<text x="859.0" y="1036.55" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">D1</text>
+<text x="886" y="1036.725" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Services</text>
+<rect x="49" y="272" width="150" height="241" fill="#F2C14E" stroke="#111111" stroke-width="1.6"/><rect x="56" y="279" width="150" height="241" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="65" y="297.0" font-size="13" text-anchor="start" font-weight="bold" font-style="italic" fill="#111111">b</text>
+<text x="131.0" y="395.875" font-size="14.5" text-anchor="middle" font-weight="bold" font-style="italic" fill="#111111">Conversation</text>
+<text x="131.0" y="413.275" font-size="14.5" text-anchor="middle" font-weight="bold" font-style="italic" fill="#111111">Claude</text>
+<line x1="186" y1="520" x2="206" y2="500" stroke="#111111" stroke-width="1.3"/>
+<rect x="49" y="533" width="150" height="96" fill="#F2C14E" stroke="#111111" stroke-width="1.6"/><rect x="56" y="540" width="150" height="96" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="65" y="558.0" font-size="13" text-anchor="start" font-weight="bold" font-style="italic" fill="#111111">a</text>
+<text x="131.0" y="593.075" font-size="14.5" text-anchor="middle" font-weight="bold" font-style="italic" fill="#111111">Teammate</text>
+<rect x="49" y="1191" width="150" height="96" fill="#F2C14E" stroke="#111111" stroke-width="1.6"/><rect x="56" y="1198" width="150" height="96" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="65" y="1216.0" font-size="13" text-anchor="start" font-weight="bold" font-style="italic" fill="#111111">b</text>
+<text x="131.0" y="1242.375" font-size="14.5" text-anchor="middle" font-weight="bold" font-style="italic" fill="#111111">Conversation</text>
+<text x="131.0" y="1259.775" font-size="14.5" text-anchor="middle" font-weight="bold" font-style="italic" fill="#111111">Claude</text>
+<line x1="186" y1="1294" x2="206" y2="1274" stroke="#111111" stroke-width="1.3"/>
+<path d="M 206 304 L 396.0 304.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="406,304 395.0,308.5 395.0,299.5" fill="#111111"/>
+<text x="306.0" y="297.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Proposed spec</text>
+<path d="M 836 164 L 616.0 164.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="606,164 617.0,159.5 617.0,168.5" fill="#111111"/>
+<text x="721.0" y="157.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Saved spec, status</text>
+<path d="M 836 234 L 616.0 234.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="606,234 617.0,229.5 617.0,238.5" fill="#111111"/>
+<text x="721.0" y="227.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Number of challenges</text>
+<path d="M 606 304 L 948 304 Q 956 304 956 312 L 956.0 498.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="956,508.0 951.5,497.0 960.5,497.0" fill="#111111"/>
+<text x="781.0" y="282.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">New proposal, “replaced” mark</text>
+<text x="781.0" y="297.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">on the older one</text>
+<path d="M 506.0 374 L 506.0 440.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="506.0,450 501.5,439.0 510.5,439.0" fill="#111111"/>
+<text x="515.0" y="401.375" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">Proposal and its id,</text>
+<text x="515.0" y="416.375" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">saved spec,</text>
+<text x="515.0" y="431.375" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">number of challenges</text>
+<path d="M 406 495 L 216.0 495.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="206,495 217.0,490.5 217.0,499.5" fill="#111111"/>
+<text x="306.0" y="473.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Unsaved edits,</text>
+<text x="306.0" y="488.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">save outcome</text>
+<path d="M 206 565 L 396.0 565.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="406,565 395.0,569.5 395.0,560.5" fill="#111111"/>
+<text x="306.0" y="543.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Field edits,</text>
+<text x="306.0" y="558.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">decision to save</text>
+<path d="M 406 611 L 216.0 611.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="206,611 217.0,606.5 217.0,615.5" fill="#111111"/>
+<text x="306.0" y="589.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Proposed spec,</text>
+<text x="306.0" y="604.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">save outcome</text>
+<path d="M 606 519 L 826.0 519.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="836,519 825.0,523.5 825.0,514.5" fill="#111111"/>
+<text x="721.0" y="512.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Unsaved edits</text>
+<path d="M 836 541 L 616.0 541.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="606,541 617.0,536.5 617.0,545.5" fill="#111111"/>
+<text x="721.0" y="558.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Unsaved edits,</text>
+<text x="721.0" y="573.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">state of the proposal</text>
+<path d="M 494.0 680 L 494.0 746.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="494.0,756 489.5,745.0 498.5,745.0" fill="#111111"/>
+<text x="485.0" y="707.375" font-size="12.5" text-anchor="end" font-weight="normal" font-style="italic" fill="#111111">Spec to save,</text>
+<text x="485.0" y="722.375" font-size="12.5" text-anchor="end" font-weight="normal" font-style="italic" fill="#111111">proposal id,</text>
+<text x="485.0" y="737.375" font-size="12.5" text-anchor="end" font-weight="normal" font-style="italic" fill="#111111">agreement to clear</text>
+<path d="M 518.0 756 L 518.0 690.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="518.0,680 522.5,691.0 513.5,691.0" fill="#111111"/>
+<text x="527.0" y="714.875" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">Save</text>
+<text x="527.0" y="729.875" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">outcome</text>
+<path d="M 926 552.0 L 926 793 Q 926 801 918 801 L 616.0 801.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="606,801 617.0,796.5 617.0,805.5" fill="#111111"/>
+<text x="766.0" y="794.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">State of the proposal</text>
+<path d="M 606 847 L 968 847 Q 976 847 976 839 L 976.0 562.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="976,552.0 980.5,563.0 971.5,563.0" fill="#111111"/>
+<text x="791.0" y="840.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">“Saved” mark</text>
+<path d="M 836 915 L 616.0 915.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="606,915 617.0,910.5 617.0,919.5" fill="#111111"/>
+<text x="721.0" y="908.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Number of challenges</text>
+<path d="M 606 937 L 826.0 937.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="836,937 825.0,941.5 825.0,932.5" fill="#111111"/>
+<text x="721.0" y="954.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Clearing of challenges</text>
+<text x="721.0" y="969.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">(the reports go with them)</text>
+<path d="M 606 1021 L 826.0 1021.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="836,1021 825.0,1025.5 825.0,1016.5" fill="#111111"/>
+<text x="721.0" y="1014.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Saved spec</text>
+<path d="M 836 1043 L 616.0 1043.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="606,1043 617.0,1038.5 617.0,1047.5" fill="#111111"/>
+<text x="721.0" y="1060.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Saved spec, status</text>
+<path d="M 936 1054.0 L 936 1238 Q 936 1246 928 1246 L 616.0 1246.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="606,1246 617.0,1241.5 617.0,1250.5" fill="#111111"/>
+<text x="771.0" y="1239.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Saved spec, status</text>
+<path d="M 406 1246 L 216.0 1246.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="206,1246 217.0,1241.5 217.0,1250.5" fill="#111111"/>
+<text x="306.0" y="1239.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Spec</text>
+<line x1="40" y1="1343" x2="1052" y2="1343" stroke="#BBBBBB" stroke-width="1"/>
+<text x="40" y="1369.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Key</text>
+<rect x="96" y="1352" width="40" height="30" fill="#F2C14E" stroke="#111111" stroke-width="1.6"/><rect x="103" y="1359" width="40" height="30" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="112" y="1377.0" font-size="13" text-anchor="start" font-weight="bold" font-style="italic" fill="#111111"></text>
+<text x="123.0" y="1379.425" font-size="15.5" text-anchor="middle" font-weight="bold" font-style="italic" fill="#111111"></text>
+<line x1="123" y1="1389" x2="143" y2="1369" stroke="#111111" stroke-width="1.3"/>
+<text x="154" y="1367" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">External entity. A corner line</text>
+<text x="154" y="1381" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">means it is drawn more than once</text>
+<rect x="380" y="1355" width="46" height="36" rx="7" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/><line x1="380" y1="1366" x2="426" y2="1366" stroke="#111111" stroke-width="1"/><line x1="380" y1="1380" x2="426" y2="1380" stroke="#111111" stroke-width="1"/>
+<text x="438" y="1367" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Process: its number, what it does,</text>
+<text x="438" y="1381" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">and at the foot where it runs</text>
+<path d="M 752 1358 L 690 1358 L 690 1388 L 752 1388" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="730" y1="1358" x2="730" y2="1388" stroke="#111111" stroke-width="1.2"/>
+<line x1="696" y1="1358" x2="696" y2="1388" stroke="#111111" stroke-width="1.2"/>
+<text x="713.0" y="1377.55" font-size="13" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="740" y="1377.725" font-size="13.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="764" y="1367" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Data store. A second bar means it is</text>
+<text x="764" y="1381" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">drawn more than once. 1/1 is a store</text>
+<text x="764" y="1395" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">that only process 1 uses</text>
+<path d="M 103 1425 L 145.0 1425.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="155,1425 144.0,1429.5 144.0,1420.5" fill="#111111"/>
+<text x="167" y="1423" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Data flow, labelled with the data it carries</text>
+<text x="438" y="1423" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: refusals, the request to read, and the check that</text>
+<text x="438" y="1437" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">no steering run is going. FC-1 will show the checks.</text>
+<text x="40" y="1459.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.18, sections 5, 7.1, 7.3, 7.4, 8.1, 11.2, 11.3, 11.6.</text>
+</svg>
