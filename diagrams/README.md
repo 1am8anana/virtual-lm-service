@@ -22,7 +22,7 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | 10 | CD-1 | Class diagram: domain classes | Accepted 2026-12-03 |
 | 11 | CD-2 | Class diagram: the server's parts | Accepted 2026-12-03 |
 | 12 | ER-1 | Entity-relationship diagram: data model | Accepted 2026-12-03 |
-| 13 | SD-01 | Sequence: propose and save a spec | Not drawn yet |
+| 13 | SD-01 | Sequence: propose and save a spec | Draft 1 |
 | 14 | SD-02 | Sequence: type in the view, then ask Claude | Not drawn yet |
 | 15 | SD-03 | Sequence: import challenges | Not drawn yet |
 | 16 | SD-04 | Sequence: call a service | Not drawn yet |
@@ -81,9 +81,13 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 
 ![ER-1, the data model](ER-1-data-model.svg)
 
+## SD-01: propose and save a spec
+
+![SD-01, propose and save a spec](SD-01-propose-and-save-a-spec.svg)
+
 ## How the diagrams are made
 
-Each diagram is a short Python file that places the symbols and writes an SVG picture beside itself. `gane_sarson.py` draws the Gane & Sarson symbols, `flowchart.py` adds the flowchart symbols, `usecase.py` adds the UML use case symbols, `classdiagram.py` adds the UML class symbols, and `er.py` adds the tables and the crow's foot marks. To redraw one after a change:
+Each diagram is a short Python file that places the symbols and writes an SVG picture beside itself. `gane_sarson.py` draws the Gane & Sarson symbols, `flowchart.py` adds the flowchart symbols, `usecase.py` adds the UML use case symbols, `classdiagram.py` adds the UML class symbols, `er.py` adds the tables and the crow's foot marks, and `sequence.py` adds the UML sequence symbols. To redraw one after a change:
 
 ```bash
 python3 DFD-0-context.py
