@@ -46,7 +46,7 @@ d.text(40, 38, "SD-02  Type in the view, then ask Claude", size=19,
        anchor="start", weight="bold")
 d.text(40, 59, "How typing in the schema UI is kept, how Claude comes to know "
        "of it, and how the older view finds out that it has been replaced. "
-       "UML sequence diagram. Draft 1.",
+       "UML sequence diagram. Accepted 2026-12-03.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- lifelines ------------------------------------------------------------
@@ -176,6 +176,7 @@ d.text(40, key_y + 168, [
     "Sources: requirements v0.28, sections 7.4, 7.5, 10.5, 11.5, the build "
     "kit's flows.md (flows D and K), build-reference.md and "
     "views-from-mockup.md, and diagrams DFD-2.1, CD-2, ER-1 and SD-01.",
+    "What this diagram decided is in sections 7.5 and 11.5 of v0.29.",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))

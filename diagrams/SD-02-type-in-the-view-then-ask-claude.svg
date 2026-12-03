@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1792" height="1474" viewBox="0 0 1792 1474" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
 <rect width="1792" height="1474" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">SD-02  Type in the view, then ask Claude</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">How typing in the schema UI is kept, how Claude comes to know of it, and how the older view finds out that it has been replaced. UML sequence diagram. Draft 1.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">How typing in the schema UI is kept, how Claude comes to know of it, and how the older view finds out that it has been replaced. UML sequence diagram. Accepted 2026-12-03.</text>
 <line x1="170" y1="148.0" x2="170" y2="1214" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="460" y1="148.0" x2="460" y2="1214" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="750" y1="148.0" x2="750" y2="1214" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
@@ -168,4 +168,5 @@
 <text x="103" y="1402" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Flow D of the kit is this picture without steps 1 to 6: the teammate asks for a change before typing anything.</text>
 <text x="103" y="1416" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: saving the second proposal, which is SD-01 from step 11. A first view that is saved before step 14 would be refused, because its proposal is no longer open (SD-01, step 13).</text>
 <text x="40" y="1452" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.28, sections 7.4, 7.5, 10.5, 11.5, the build kit's flows.md (flows D and K), build-reference.md and views-from-mockup.md, and diagrams DFD-2.1, CD-2, ER-1 and SD-01.</text>
+<text x="40" y="1466" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What this diagram decided is in sections 7.5 and 11.5 of v0.29.</text>
 </svg>
