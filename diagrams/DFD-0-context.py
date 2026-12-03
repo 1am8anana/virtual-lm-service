@@ -30,8 +30,7 @@ d = Diagram(width=RIGHT + ENTITY_W + 44, height=900)
 
 d.text(40, 38, "DFD-0  Context diagram", size=19, anchor="start", weight="bold")
 d.text(40, 59, "Virtual API Service Builder (working title). "
-       "Gane & Sarson notation. Accepted 2026-12-03. Changed since, to be "
-       "confirmed: the trainer's input also names the review standard and the instructions.",
+       "Gane & Sarson notation. Accepted 2026-12-03.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- symbols --------------------------------------------------------------

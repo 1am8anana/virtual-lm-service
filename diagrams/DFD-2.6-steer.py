@@ -38,7 +38,8 @@ d = Diagram(width=X_OUT + ENTITY_W + 48, height=ROW_D + REPORT_H + 172)
 
 d.text(40, 38, "DFD-2.6  Level 2 of process 6: steer the instruction",
        size=19, anchor="start", weight="bold")
-d.text(40, 59, "Opens up process 6 of DFD-1. Gane & Sarson notation. Draft 1.",
+d.text(40, 59, "Opens up process 6 of DFD-1. Gane & Sarson notation. "
+       "Accepted 2026-12-03.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- processes ------------------------------------------------------------
@@ -234,7 +235,7 @@ key_text(103, key_y + 62,
 
 d.text(40, key_y + 100,
        "Sources: requirements v0.20, sections 8.4, 9.1 to 9.6, 11.2 to 11.4, "
-       "11.6.",
+       "11.6. What this diagram decided is in sections 9.1, 9.4 and 9.5 of v0.21.",
        size=11.5, anchor="start", fill="#444444")
 
 d.save(Path(__file__).with_suffix(".svg"))

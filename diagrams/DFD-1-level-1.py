@@ -35,8 +35,7 @@ d = Diagram(width=X_OUT + ENTITY_W + 48, height=ROW_C + 344 + 150)
 
 d.text(40, 38, "DFD-1  Level 1", size=19, anchor="start", weight="bold")
 d.text(40, 59, "Opens up box 0 of DFD-0 into six processes and four data "
-       "stores. Gane & Sarson notation. Accepted 2026-12-03. Changed since, "
-       "to be confirmed: the trainer's input also names the review standard and the instructions.",
+       "stores. Gane & Sarson notation. Accepted 2026-12-03.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- processes ------------------------------------------------------------
