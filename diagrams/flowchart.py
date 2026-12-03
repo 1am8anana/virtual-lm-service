@@ -37,6 +37,25 @@ class Flowchart(Diagram):
         )
         self.centred_text(cx, cy, lines, size)
 
+    def _titled(self, cx, cy, title, lines):
+        """A bold title with smaller lines under it, centred on cy."""
+        if isinstance(lines, str):
+            lines = lines.split("\n")
+        top = cy - (18 + 15 * len(lines)) / 2
+        self.text(cx, top + 14, title, size=13.5, weight="bold")
+        self.text(cx, top + 31, lines, size=12, leading=15)
+
+    def ending(self, cx, cy, w, h, title, lines, fill="#FFFFFF"):
+        """A way the whole thing can end: a box with round ends, with the
+        name of the ending in bold and what it leaves behind under it."""
+        self.terminator(cx, cy, w, h, [], fill=fill)
+        self._titled(cx, cy, title, lines)
+
+    def titled_step(self, cx, cy, w, h, title, lines):
+        """A step that has a name of its own, in bold."""
+        self.step(cx, cy, w, h, [])
+        self._titled(cx, cy, title, lines)
+
     def result(self, cx, cy, w, h, title, lines, fill="#FFFFFF"):
         """How one challenge ends: a box with round corners. The title is
         bold, and the lines under it say why."""
@@ -44,11 +63,7 @@ class Flowchart(Diagram):
             f'<rect x="{cx - w / 2}" y="{cy - h / 2}" width="{w}" height="{h}" '
             f'rx="12" fill="{fill}" stroke="{INK}" stroke-width="{LINE}"/>'
         )
-        if isinstance(lines, str):
-            lines = lines.split("\n")
-        top = cy - (18 + 15 * len(lines)) / 2
-        self.text(cx, top + 14, title, size=13.5, weight="bold")
-        self.text(cx, top + 31, lines, size=12, leading=15)
+        self._titled(cx, cy, title, lines)
 
     def frame(self, x, y, w, h, title, subtitle=None):
         """What is inside is done once for each item the title names."""

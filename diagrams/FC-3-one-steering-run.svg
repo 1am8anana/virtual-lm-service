@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1825" height="1480" viewBox="0 0 1825 1480" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1825" height="1480" fill="#FFFFFF"/>
+<text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">FC-3  One prompt-steering run</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens from the moment steering has answered “started” until the run ends in one of its five ways. Flowchart. Draft 1.</text>
+<rect x="50.0" y="88.0" width="300" height="74" rx="37.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="200" y="113.52499999999999" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">A steering run starts:</text>
+<text x="200" y="129.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">steering was called and</text>
+<text x="200" y="145.92499999999998" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">has answered “started”</text>
+<rect x="50.0" y="200" width="1725.0" height="388.0" rx="10" fill="#FAFAFA" stroke="#777777" stroke-width="1.3"/>
+<text x="68.0" y="226.0" font-size="14" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Before round 1</text>
+<text x="68.0" y="244.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Not a round</text>
+<rect x="82.0" y="326.0" width="236" height="64" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="200" y="346.52500000000003" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">The run waits its turn while</text>
+<text x="200" y="362.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">another steering run is</text>
+<text x="200" y="378.925" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">going on the server</text>
+<polygon points="485,298.0 603.0,358.0 485,418.0 367.0,358.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="485" y="346.52500000000003" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Do the pass criteria</text>
+<text x="485" y="362.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">ask for review, with no</text>
+<text x="485" y="378.925" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">review standard saved?</text>
+<polygon points="770,298.0 888.0,358.0 770,418.0 652.0,358.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="770" y="354.625" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Does the draft have</text>
+<text x="770" y="370.825" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">an instruction?</text>
+<rect x="937.0" y="326.0" width="236" height="64" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1055" y="346.52500000000003" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Baseline: the draft's</text>
+<text x="1055" y="362.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">instruction is validated</text>
+<text x="1055" y="378.925" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">(FC-2)</text>
+<polygon points="1340,298.0 1458.0,358.0 1340,418.0 1222.0,358.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1340" y="354.625" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Did the baseline pass</text>
+<text x="1340" y="370.825" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">every challenge?</text>
+<rect x="1507.0" y="330.0" width="236" height="56" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1625" y="362.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Round 1 begins</text>
+<rect x="367.0" y="481.0" width="236" height="64" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="485" y="501.52500000000003" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">The trainer writes the</text>
+<text x="485" y="517.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">review standard. It is</text>
+<text x="485" y="533.9250000000001" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">saved on the service</text>
+<rect x="1222.0" y="475.0" width="236" height="76" rx="38.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1340" y="503.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Nothing to do</text>
+<text x="1340" y="520.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the draft already passes,</text>
+<text x="1340" y="535.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">and nothing is changed</text>
+<rect x="50.0" y="656.0" width="1725.0" height="374.0" rx="10" fill="#FAFAFA" stroke="#777777" stroke-width="1.3"/>
+<text x="68.0" y="682.0" font-size="14" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">A round</text>
+<text x="68.0" y="700.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Steps 1 to 5</text>
+<rect x="82.0" y="781.0" width="236" height="70" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="200" y="806.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Step 1</text>
+<text x="200" y="823.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">The trainer writes</text>
+<text x="200" y="838.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">an instruction</text>
+<rect x="367.0" y="781.0" width="236" height="70" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="485" y="806.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Step 2</text>
+<text x="485" y="823.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">The instruction is saved</text>
+<text x="485" y="838.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">on the draft</text>
+<rect x="652.0" y="781.0" width="236" height="70" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="770" y="806.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Steps 3 and 4</text>
+<text x="770" y="823.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">The instruction is</text>
+<text x="770" y="838.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">validated (FC-2)</text>
+<rect x="937.0" y="781.0" width="236" height="70" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1055" y="806.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Step 5</text>
+<text x="1055" y="823.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">The trainer diagnoses</text>
+<text x="1055" y="838.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">from the digest</text>
+<polygon points="1340,756.0 1458.0,816.0 1340,876.0 1222.0,816.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1340" y="812.625" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Did the round pass</text>
+<text x="1340" y="828.825" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">every challenge?</text>
+<polygon points="1625,756.0 1743.0,816.0 1625,876.0 1507.0,816.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1625" y="812.625" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Was this the last round</text>
+<text x="1625" y="828.825" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the limit allows?</text>
+<rect x="1222.0" y="926.0" width="236" height="76" rx="38.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1340" y="954.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">All passed</text>
+<text x="1340" y="971.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">this round's instruction</text>
+<text x="1340" y="986.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">stays on the draft</text>
+<polygon points="1340,1096.0 1458.0,1156.0 1340,1216.0 1222.0,1156.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1340" y="1144.5249999999999" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Did a round pass</text>
+<text x="1340" y="1160.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">more challenges than</text>
+<text x="1340" y="1176.925" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the baseline?</text>
+<rect x="937.0" y="1118.0" width="236" height="76" rx="38.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1055" y="1146.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">No improvement</text>
+<text x="1055" y="1163.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the draft gets back the</text>
+<text x="1055" y="1178.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">instruction it had before</text>
+<rect x="1507.0" y="1118.0" width="236" height="76" rx="38.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1625" y="1146.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Round limit reached</text>
+<text x="1625" y="1163.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the best round's instruction is</text>
+<text x="1625" y="1178.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">kept. On a tie, the earlier one</text>
+<rect x="50.0" y="1078.0" width="820" height="140.0" rx="10" fill="#FAFAFA" stroke="#777777" stroke-width="1.3"/>
+<text x="68.0" y="1104.0" font-size="14" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">At any step of the run</text>
+<rect x="80.0" y="1132.0" width="420" height="64" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="290.0" y="1160.625" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">A validation stops (FC-2), a call to the trainer brings no</text>
+<text x="290.0" y="1176.825" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">usable answer on two tries, or the server restarts</text>
+<rect x="604.0" y="1126.0" width="236" height="76" rx="38.0" fill="#E9E9E9" stroke="#111111" stroke-width="1.6"/>
+<text x="722.0" y="1154.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Failed</text>
+<text x="722.0" y="1171.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the draft gets back the</text>
+<text x="722.0" y="1186.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">instruction it had before</text>
+<rect x="62.0" y="412.0" width="276" height="104" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="76.0" y="436.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">One steering run at a time</text>
+<text x="76.0" y="456.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">On the whole server, in the order the runs</text>
+<text x="76.0" y="472.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">were started. The view shows “Waiting”.</text>
+<text x="76.0" y="488.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">validate, call-service and HTTP do not</text>
+<text x="76.0" y="504.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">wait in this line.</text>
+<line x1="200" y1="390.0" x2="200" y2="412.0" stroke="#777777" stroke-width="1.3" stroke-dasharray="2 4"/>
+<path d="M 200 162 L 200.0 316.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="200,326.0 195.5,315.0 204.5,315.0" fill="#111111"/>
+<path d="M 318.0 358.0 L 357.0 358.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="367.0,358.0 356.0,362.5 356.0,353.5" fill="#111111"/>
+<path d="M 603.0 358.0 L 642.0 358.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="652.0,358.0 641.0,362.5 641.0,353.5" fill="#111111"/>
+<text x="627.5" y="351.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">No</text>
+<path d="M 888.0 358.0 L 927.0 358.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="937.0,358.0 926.0,362.5 926.0,353.5" fill="#111111"/>
+<text x="912.5" y="351.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Yes</text>
+<path d="M 1173.0 358.0 L 1212.0 358.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1222.0,358.0 1211.0,362.5 1211.0,353.5" fill="#111111"/>
+<path d="M 1458.0 358.0 L 1497.0 358.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1507.0,358.0 1496.0,362.5 1496.0,353.5" fill="#111111"/>
+<text x="1482.5" y="351.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">No</text>
+<path d="M 485 418.0 L 485.0 471.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="485,481.0 480.5,470.0 489.5,470.0" fill="#111111"/>
+<text x="494.0" y="453.875" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">Yes</text>
+<path d="M 603.0 513.0 L 762 513.0 Q 770 513.0 770 505.0 L 770.0 428.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="770,418.0 774.5,429.0 765.5,429.0" fill="#111111"/>
+<path d="M 770 298.0 L 770 268 Q 770 260 778 260 L 1617 260 Q 1625 260 1625 268 L 1625.0 320.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1625,330.0 1620.5,319.0 1629.5,319.0" fill="#111111"/>
+<text x="1197.5" y="253.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">No: there is no baseline</text>
+<path d="M 1340 418.0 L 1340.0 465.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1340,475.0 1335.5,464.0 1344.5,464.0" fill="#111111"/>
+<text x="1349.0" y="450.875" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">Yes</text>
+<path d="M 1625 386.0 L 1625 614.0 Q 1625 622.0 1617 622.0 L 163 622.0 Q 155 622.0 155 630.0 L 155.0 771.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="155,781.0 150.5,770.0 159.5,770.0" fill="#111111"/>
+<path d="M 318.0 816.0 L 357.0 816.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="367.0,816.0 356.0,820.5 356.0,811.5" fill="#111111"/>
+<path d="M 603.0 816.0 L 642.0 816.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="652.0,816.0 641.0,820.5 641.0,811.5" fill="#111111"/>
+<path d="M 888.0 816.0 L 927.0 816.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="937.0,816.0 926.0,820.5 926.0,811.5" fill="#111111"/>
+<path d="M 1173.0 816.0 L 1212.0 816.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1222.0,816.0 1211.0,820.5 1211.0,811.5" fill="#111111"/>
+<path d="M 1458.0 816.0 L 1497.0 816.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1507.0,816.0 1496.0,820.5 1496.0,811.5" fill="#111111"/>
+<text x="1482.5" y="809.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">No</text>
+<path d="M 1340 876.0 L 1340.0 916.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1340,926.0 1335.5,915.0 1344.5,915.0" fill="#111111"/>
+<text x="1349.0" y="905.375" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">Yes</text>
+<path d="M 1625 756.0 L 1625 726.0 Q 1625 718.0 1617 718.0 L 253 718.0 Q 245 718.0 245 726.0 L 245.0 771.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="245,781.0 240.5,770.0 249.5,770.0" fill="#111111"/>
+<text x="935.0" y="711.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">No: the next round</text>
+<path d="M 1625 876.0 L 1625 1052.0 Q 1625 1060.0 1617 1060.0 L 1348 1060.0 Q 1340 1060.0 1340 1068.0 L 1340.0 1086.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1340,1096.0 1335.5,1085.0 1344.5,1085.0" fill="#111111"/>
+<text x="1634.0" y="972.375" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">Yes</text>
+<path d="M 1222.0 1156.0 L 1183.0 1156.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1173.0,1156.0 1184.0,1151.5 1184.0,1160.5" fill="#111111"/>
+<text x="1197.5" y="1149.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">No</text>
+<path d="M 1458.0 1156.0 L 1497.0 1156.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1507.0,1156.0 1496.0,1160.5 1496.0,1151.5" fill="#111111"/>
+<text x="1482.5" y="1149.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Yes</text>
+<path d="M 500.0 1164.0 L 594.0 1164.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="604.0,1164.0 593.0,1168.5 593.0,1159.5" fill="#111111"/>
+<line x1="40" y1="1266.0" x2="1785" y2="1266.0" stroke="#BBBBBB" stroke-width="1"/>
+<text x="40" y="1294.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Key</text>
+<rect x="103.0" y="1283.0" width="56" height="26" rx="13.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="131" y="1300.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="170" y="1292.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The start of the run, or one of</text>
+<text x="170" y="1306.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">its five endings. Grey: it failed</text>
+<rect x="392" y="1282.0" width="52" height="28" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="456" y="1292.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A step: something</text>
+<text x="456" y="1306.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">that is done</text>
+<polygon points="608,1279.0 637.0,1296.0 608,1313.0 579.0,1296.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="608" y="1300.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="648" y="1292.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A check, answered</text>
+<text x="648" y="1306.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">yes or no</text>
+<rect x="792" y="1282.0" width="52" height="28" rx="7" fill="#FAFAFA" stroke="#777777" stroke-width="1.3"/>
+<text x="856" y="1292.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A frame: one part</text>
+<text x="856" y="1306.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">of the run</text>
+<rect x="1000" y="1282.0" width="52" height="28" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="1064" y="1292.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A note on the step</text>
+<text x="1064" y="1306.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">it is joined to</text>
+<path d="M 1220 1296.0 L 1262.0 1296.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1272,1296.0 1261.0,1300.5 1261.0,1291.5" fill="#111111"/>
+<text x="1284" y="1292.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The next step,</text>
+<text x="1284" y="1306.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">or the ending</text>
+<text x="103" y="1350.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The names of the five endings and of the five steps are the ones the progress view shows. Every step writes its part to the steering report as soon as it is done, and the view reads that report.</text>
+<text x="103" y="1364.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A call to the trainer is tried twice at most. A usable answer has ended normally, which means not cut off and not refused, and is not empty.</text>
+<text x="103" y="1378.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">With no instruction at the start there is no baseline. Every round then counts as better than the baseline, so the run cannot end as “No improvement”.</text>
+<text x="103" y="1392.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The best instruction is the one that passed the most challenges, counting the baseline. A review standard that the trainer wrote stays saved in every ending. Every instruction of the run stays in the report.</text>
+<text x="103" y="1406.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: the states Loading and Replaced, which belong to the view and not to the run.</text>
+<text x="40" y="1442.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.23, sections 8.3 to 8.5, 9.1 to 9.6, 11.6, views-from-mockup.md, and diagrams DFD-2.6 and FC-2.</text>
+</svg>
