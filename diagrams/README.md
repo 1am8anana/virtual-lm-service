@@ -31,7 +31,7 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | 19 | SD-07 | Sequence: the trainer writes a review standard | Accepted 2026-12-03 |
 | 20 | SD-08 | Sequence: start and watch a steering run | Accepted 2026-12-03 |
 | 21 | SD-09 | Sequence: one steering round | Accepted 2026-12-03 |
-| 22 | SD-10 | Sequence: release, retire, delete, and a refusal | Not drawn yet |
+| 22 | SD-10 | Sequence: release, retire, delete, and a refusal | Draft 1 |
 
 ## DFD-0: context diagram
 
@@ -116,6 +116,10 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 ## SD-09: one steering round
 
 ![SD-09, one steering round](SD-09-one-steering-round.svg)
+
+## SD-10: release, retire, delete, and a refusal
+
+![SD-10, release, retire, delete, and a refusal](SD-10-release-retire-delete-and-a-refusal.svg)
 
 ## How the diagrams are made
 
