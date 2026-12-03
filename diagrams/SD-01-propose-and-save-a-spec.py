@@ -42,7 +42,7 @@ for step, gap in [
 
 BOTTOM = Y["end"] + 30
 
-d = SequenceDiagram(width=int(D + HEAD_W / 2 + 60), height=int(BOTTOM + 246))
+d = SequenceDiagram(width=int(D + HEAD_W / 2 + 60), height=int(BOTTOM + 260))
 
 d.text(40, 38, "SD-01  Propose and save a spec", size=19, anchor="start",
        weight="bold")
@@ -187,12 +187,12 @@ key_text(103, key_y + 62, [
     "is in views-from-mockup.md.",
 ])
 
-d.text(40, key_y + 168,
-       "Sources: requirements v0.27, sections 7.1, 7.3, 7.5, 10.5, 11.1, "
-       "11.2, 11.5, 11.6, the build kit's flows.md (flows A1, C and H), "
-       "build-reference.md and views-from-mockup.md, and diagrams DFD-2.1, "
-       "FC-1, CD-2 and ER-1. What this diagram decided is in sections 7.5 "
-       "and 11.5 of v0.28.",
-       size=11.5, anchor="start", fill="#444444")
+d.text(40, key_y + 168, [
+    "Sources: requirements v0.27, sections 7.1, 7.3, 7.5, 10.5, 11.1, 11.2, "
+    "11.5, 11.6, the build kit's flows.md (flows A1, C and H), "
+    "build-reference.md and views-from-mockup.md, and diagrams DFD-2.1, "
+    "FC-1, CD-2 and ER-1.",
+    "What this diagram decided is in sections 7.5 and 11.5 of v0.28.",
+], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))

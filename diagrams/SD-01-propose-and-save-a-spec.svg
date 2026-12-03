@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1674" height="1774" viewBox="0 0 1674 1774" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
-<rect width="1674" height="1774" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1674" height="1788" viewBox="0 0 1674 1788" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1674" height="1788" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">SD-01  Propose and save a spec</text>
 <text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens, step by step, from the moment a teammate describes a service until its request and response are saved. UML sequence diagram. Accepted 2026-12-03.</text>
 <line x1="176" y1="148.0" x2="176" y2="1528" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
@@ -202,5 +202,6 @@
 <text x="103" y="1702" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A draft that has challenges: when the save would change its request or response, the view warns first, and step 12 must carry the teammate's agreement. Step 14 then also removes the challenges, the validation report and the steering run (ER-1).</text>
 <text x="103" y="1716" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Step 17 posts its line in the teammate's name, so that Claude answers at once. Step 21 shows nothing in the chat: Claude knows of the refusal when the teammate next writes.</text>
 <text x="103" y="1730" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: typing in the view, and a view that is replaced (SD-02). A write-spec that fails a check in step 3 is answered with the refusal, and no view opens (SD-10). What the view shows in each state is in views-from-mockup.md.</text>
-<text x="40" y="1766.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.27, sections 7.1, 7.3, 7.5, 10.5, 11.1, 11.2, 11.5, 11.6, the build kit's flows.md (flows A1, C and H), build-reference.md and views-from-mockup.md, and diagrams DFD-2.1, FC-1, CD-2 and ER-1. What this diagram decided is in sections 7.5 and 11.5 of v0.28.</text>
+<text x="40" y="1766" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.27, sections 7.1, 7.3, 7.5, 10.5, 11.1, 11.2, 11.5, 11.6, the build kit's flows.md (flows A1, C and H), build-reference.md and views-from-mockup.md, and diagrams DFD-2.1, FC-1, CD-2 and ER-1.</text>
+<text x="40" y="1780" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What this diagram decided is in sections 7.5 and 11.5 of v0.28.</text>
 </svg>
