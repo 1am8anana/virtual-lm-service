@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1842" height="1692" viewBox="0 0 1842 1692" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
-<rect width="1842" height="1692" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1842" height="1706" viewBox="0 0 1842 1706" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1842" height="1706" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">SD-04  Call a service</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens, step by step, when a service is used on one request: what is sent to the worker, who waits for whom, and what the caller is told when the worker gives no usable answer. UML sequence diagram. Draft 1.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens, step by step, when a service is used on one request: what is sent to the worker, who waits for whom, and what the caller is told when the worker gives no usable answer. UML sequence diagram. Accepted 2026-12-03.</text>
 <line x1="170" y1="148.0" x2="170" y2="1260" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="470" y1="148.0" x2="470" y2="1260" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="770" y1="148.0" x2="770" y2="1260" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
@@ -198,4 +198,5 @@
 <text x="103" y="1620" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not decided here: how a validation shares the line with calls, so that a call does not wait behind a hundred challenges. That is for SD-05.</text>
 <text x="103" y="1634" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: a call that fails a check in step 3 is answered with the refusal, and steps 4 to 13 do not happen (FC-1, SD-10).</text>
 <text x="40" y="1670" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.30, sections 6.4, 8.3, 10.3 (R-05), 10.5, 11.1, 11.2, 11.7, the build kit's flows.md (flows A8, G and L), and diagrams DFD-1, FC-1, FC-2 and CD-2.</text>
+<text x="40" y="1684" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What this diagram decided is in sections 6.4, 10.5 and 11.7 of v0.31.</text>
 </svg>

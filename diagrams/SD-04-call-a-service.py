@@ -46,14 +46,14 @@ NOTE_Y = BOTTOM + 26
 NOTE_H = 26 + 18 + 16 * 7
 
 d = SequenceDiagram(width=int(W + HEAD_W / 2 + 60),
-                    height=int(NOTE_Y + NOTE_H + 250))
+                    height=int(NOTE_Y + NOTE_H + 264))
 
 d.text(40, 38, "SD-04  Call a service", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "What happens, step by step, when a service is used on one "
        "request: what is sent to the worker, who waits for whom, and what "
        "the caller is told when the worker gives no usable answer. "
-       "UML sequence diagram. Draft 1.",
+       "UML sequence diagram. Accepted 2026-12-03.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- lifelines ------------------------------------------------------------
@@ -208,6 +208,7 @@ d.text(40, key_y + 168, [
     "Sources: requirements v0.30, sections 6.4, 8.3, 10.3 (R-05), 10.5, "
     "11.1, 11.2, 11.7, the build kit's flows.md (flows A8, G and L), and "
     "diagrams DFD-1, FC-1, FC-2 and CD-2.",
+    "What this diagram decided is in sections 6.4, 10.5 and 11.7 of v0.31.",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))
