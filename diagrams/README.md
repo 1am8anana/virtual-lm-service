@@ -15,7 +15,7 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | 3 | DFD-2.1 | Level 2 of process 1: design the spec | Accepted 2026-12-03 |
 | 4 | DFD-2.5 | Level 2 of process 5: validate against the challenges | Accepted 2026-12-03 |
 | 5 | DFD-2.6 | Level 2 of process 6: steer the instruction | Accepted 2026-12-03 |
-| 6 | FC-1 | Flowchart: can this call go ahead? | Not drawn yet |
+| 6 | FC-1 | Flowchart: can this call go ahead? | Draft 1 |
 | 7 | FC-2 | Flowchart: one validation | Not drawn yet |
 | 8 | FC-3 | Flowchart: one prompt-steering run | Not drawn yet |
 | 9 | UC-1 | Use cases | Not drawn yet |
@@ -53,9 +53,13 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 
 ![DFD-2.6, steer the instruction](DFD-2.6-steer.svg)
 
-## How the data flow diagrams are made
+## FC-1: can this call go ahead?
 
-Each data flow diagram is a short Python file that places the symbols and writes an SVG picture beside itself. `gane_sarson.py` draws the Gane & Sarson symbols. To redraw one after a change:
+![FC-1, can this call go ahead?](FC-1-can-this-call-go-ahead.svg)
+
+## How the diagrams are made
+
+Each data flow diagram and each flowchart is a short Python file that places the symbols and writes an SVG picture beside itself. `gane_sarson.py` draws the Gane & Sarson symbols, and `flowchart.py` adds the flowchart symbols. To redraw one after a change:
 
 ```bash
 python3 DFD-0-context.py
