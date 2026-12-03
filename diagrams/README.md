@@ -2,7 +2,7 @@
 
 The diagrams of the Virtual API Service Builder. They are the abstraction level of the product: the build follows them.
 
-They trace to the requirements, which are inside `virtual-api-service-build-kit.zip` at the top of this repository and are now at v0.34. Each diagram names the version and the sections it was drawn from.
+They trace to the requirements, which are inside `virtual-api-service-build-kit.zip` at the top of this repository and are now at v0.35. Each diagram names the version and the sections it was drawn from.
 
 ## The list
 
@@ -29,7 +29,7 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | 17 | SD-05 | Sequence: validate | Accepted 2026-12-03 |
 | 18 | SD-06 | Sequence: a validation that runs long | Accepted 2026-12-03 |
 | 19 | SD-07 | Sequence: the trainer writes a review standard | Accepted 2026-12-03 |
-| 20 | SD-08 | Sequence: start and watch a steering run | Draft 1 |
+| 20 | SD-08 | Sequence: start and watch a steering run | Accepted 2026-12-03 |
 | 21 | SD-09 | Sequence: one steering round | Not drawn yet |
 | 22 | SD-10 | Sequence: release, retire, delete, and a refusal | Not drawn yet |
 
