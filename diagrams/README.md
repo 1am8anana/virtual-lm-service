@@ -1,0 +1,50 @@
+# Diagrams
+
+The diagrams of the Virtual API Service Builder. They are the abstraction level of the product: the build follows them.
+
+They trace to the requirements, v0.18, which are inside `virtual-api-service-build-kit.zip` at the top of this repository.
+
+## The list
+
+Drawn one at a time, in this order. A diagram is binding once it is accepted.
+
+| # | Id | Diagram | Status |
+|---|---|---|---|
+| 1 | DFD-0 | Context diagram | Accepted 2026-12-03 |
+| 2 | DFD-1 | Level 1 | Draft 1 |
+| 3 | DFD-2.1 | Level 2 of process 1: design the spec | Not drawn yet |
+| 4 | DFD-2.5 | Level 2 of process 5: validate against the challenges | Not drawn yet |
+| 5 | DFD-2.6 | Level 2 of process 6: steer the instruction | Not drawn yet |
+| 6 | FC-1 | Flowchart: can this call go ahead? | Not drawn yet |
+| 7 | FC-2 | Flowchart: one validation | Not drawn yet |
+| 8 | FC-3 | Flowchart: one prompt-steering run | Not drawn yet |
+| 9 | UC-1 | Use cases | Not drawn yet |
+| 10 | CD-1 | Class diagram: domain classes | Not drawn yet |
+| 11 | CD-2 | Class diagram: the server's parts | Not drawn yet |
+| 12 | ER-1 | Entity-relationship diagram: data model | Not drawn yet |
+| 13 | SD-01 | Sequence: propose and save a spec | Not drawn yet |
+| 14 | SD-02 | Sequence: type in the view, then ask Claude | Not drawn yet |
+| 15 | SD-03 | Sequence: import challenges | Not drawn yet |
+| 16 | SD-04 | Sequence: call a service | Not drawn yet |
+| 17 | SD-05 | Sequence: validate | Not drawn yet |
+| 18 | SD-06 | Sequence: a validation that runs long | Not drawn yet |
+| 19 | SD-07 | Sequence: the trainer writes a review standard | Not drawn yet |
+| 20 | SD-08 | Sequence: start and watch a steering run | Not drawn yet |
+| 21 | SD-09 | Sequence: one steering round | Not drawn yet |
+| 22 | SD-10 | Sequence: release, retire, delete, and a refusal | Not drawn yet |
+
+## DFD-0: context diagram
+
+![DFD-0, context diagram](DFD-0-context.svg)
+
+## DFD-1: level 1
+
+![DFD-1, level 1](DFD-1-level-1.svg)
+
+## How the data flow diagrams are made
+
+Each data flow diagram is a short Python file that places the symbols and writes an SVG picture beside itself. `gane_sarson.py` draws the Gane & Sarson symbols. To redraw one after a change:
+
+```bash
+python3 DFD-0-context.py
+```

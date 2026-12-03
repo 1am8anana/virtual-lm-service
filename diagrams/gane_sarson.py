@@ -48,8 +48,13 @@ class Diagram:
 
     # ---- symbols --------------------------------------------------------
 
-    def entity(self, x, y, w, h, letter, name, note=None):
-        """External entity: a square with a shadow, a letter and a name."""
+    def entity(self, x, y, w, h, letter, name, note=None, name_size=15.5,
+               repeated=False):
+        """External entity: a square with a shadow, a letter and a name.
+
+        repeated marks an entity that is drawn more than once on the page,
+        with a line across its lower right corner.
+        """
         o = SHADOW_OFFSET
         self.items.append(
             f'<rect x="{x - o}" y="{y - o}" width="{w}" height="{h}" '
@@ -60,8 +65,13 @@ class Diagram:
         self.text(x + 9, y + 18, letter, size=13, anchor="start",
                   weight="bold", style="italic")
         cy = y + h / 2 - (9 if note else 0)
-        self.centred_text(x + w / 2, cy, name, 15.5, weight="bold",
+        self.centred_text(x + w / 2, cy, name, name_size, weight="bold",
                           style="italic")
+        if repeated:
+            self.items.append(
+                f'<line x1="{x + w - 20}" y1="{y + h}" x2="{x + w}" '
+                f'y2="{y + h - 20}" stroke="{INK}" stroke-width="1.3"/>'
+            )
         if note:
             names = name.split("\n")
             below = cy + len(names) * 9.5 + 14
@@ -79,14 +89,38 @@ class Diagram:
         self.text(x + w / 2, y + 19, number, size=13.5, style="italic")
         bottom = y + h
         if place:
+            lines = place.split("\n")
+            foot = 14 + 14 * len(lines)
             self.items.append(
-                f'<line x1="{x}" y1="{bottom - band}" x2="{x + w}" '
-                f'y2="{bottom - band}" stroke="{INK}" stroke-width="1.2"/>'
+                f'<line x1="{x}" y1="{bottom - foot}" x2="{x + w}" '
+                f'y2="{bottom - foot}" stroke="{INK}" stroke-width="1.2"/>'
             )
-            self.text(x + w / 2, bottom - 9.5, place, size=11.5,
-                      style="italic")
-            bottom -= band
+            self.text(x + w / 2, bottom - foot + 18, lines, size=11.5,
+                      style="italic", leading=14)
+            bottom -= foot
         self.centred_text(x + w / 2, (y + band + bottom) / 2, name, name_size)
+
+    def store(self, x, y, w, h, ident, name, repeated=False):
+        """Data store: a box open on the right, with its id in a cell.
+
+        repeated marks a store that is drawn more than once on the page,
+        with a second bar at its left end.
+        """
+        cell = 40
+        self.items.append(
+            f'<path d="M {x + w} {y} L {x} {y} L {x} {y + h} L {x + w} {y + h}" '
+            f'fill="#FFFFFF" stroke="{INK}" stroke-width="{LINE}"/>'
+            f'<line x1="{x + cell}" y1="{y}" x2="{x + cell}" y2="{y + h}" '
+            f'stroke="{INK}" stroke-width="1.2"/>'
+        )
+        if repeated:
+            self.items.append(
+                f'<line x1="{x + 6}" y1="{y}" x2="{x + 6}" y2="{y + h}" '
+                f'stroke="{INK}" stroke-width="1.2"/>'
+            )
+        left = x + (6 if repeated else 0)
+        self.centred_text((left + x + cell) / 2, y + h / 2, ident, 13)
+        self.centred_text(x + cell + 10, y + h / 2, name, 13.5, anchor="start")
 
     # ---- flows ----------------------------------------------------------
 
