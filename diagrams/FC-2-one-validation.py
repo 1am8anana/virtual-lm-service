@@ -59,7 +59,7 @@ d = Flowchart(width=int(FRAME_X + FRAME_W + 50), height=int(END + 37 + 250))
 
 d.text(40, 38, "FC-2  One validation", size=19, anchor="start", weight="bold")
 d.text(40, 59, "What happens from the moment a validation starts until its "
-       "results are ready. Flowchart. Draft 1.",
+       "results are ready. Flowchart. Accepted 2026-12-03.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- symbols --------------------------------------------------------------
@@ -265,7 +265,8 @@ key_text(103, key_y + 62, [
 
 d.text(40, key_y + 126,
        "Sources: requirements v0.22, sections 8.2 to 8.5, 9.1, 11.4, 11.6, "
-       "and diagram DFD-2.5.",
+       "and diagram DFD-2.5. What this diagram decided is in sections 8.3, "
+       "8.5 and 11.6 of v0.23.",
        size=11.5, anchor="start", fill="#444444")
 
 d.save(Path(__file__).with_suffix(".svg"))

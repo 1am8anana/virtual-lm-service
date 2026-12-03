@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1825" height="1773" viewBox="0 0 1825 1773" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
 <rect width="1825" height="1773" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">FC-2  One validation</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens from the moment a validation starts until its results are ready. Flowchart. Draft 1.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens from the moment a validation starts until its results are ready. Flowchart. Accepted 2026-12-03.</text>
 <rect x="752.5" y="88.0" width="320" height="74" rx="37.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
 <text x="912.5" y="113.52499999999999" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">A validation starts:</text>
 <text x="912.5" y="129.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">validate was called, or</text>
@@ -178,5 +178,5 @@
 <text x="103" y="1655.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A validation that stops gives no results. Called by validate, its report is marked “stopped” and says what could not be reached. Called by a steering run, the run ends as “failed” (FC-3).</text>
 <text x="103" y="1669.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A batch is sent to a reviewer twice at most. A result with the note “review could not be completed” has no verdict, so in a steering run the next round sends it to a reviewer again.</text>
 <text x="103" y="1683.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The worker is called exactly as call-service calls it. Not drawn: how long validate waits for the result before it answers “still running”, which SD-06 will show.</text>
-<text x="40" y="1719.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.22, sections 8.2 to 8.5, 9.1, 11.4, 11.6, and diagram DFD-2.5.</text>
+<text x="40" y="1719.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.22, sections 8.2 to 8.5, 9.1, 11.4, 11.6, and diagram DFD-2.5. What this diagram decided is in sections 8.3, 8.5 and 11.6 of v0.23.</text>
 </svg>
