@@ -2,7 +2,7 @@
 
 The diagrams of the Virtual API Service Builder. They are the abstraction level of the product: the build follows them.
 
-They trace to the requirements, v0.18, which are inside `virtual-api-service-build-kit.zip` at the top of this repository.
+They trace to the requirements, which are inside `virtual-api-service-build-kit.zip` at the top of this repository and are now at v0.19. Each diagram names the version and the sections it was drawn from.
 
 ## The list
 
@@ -11,9 +11,9 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | # | Id | Diagram | Status |
 |---|---|---|---|
 | 1 | DFD-0 | Context diagram | Accepted 2026-12-03 |
-| 2 | DFD-1 | Level 1 | Accepted 2026-12-03. One flow added with DFD-2.1, to be confirmed |
-| 3 | DFD-2.1 | Level 2 of process 1: design the spec | Draft 1 |
-| 4 | DFD-2.5 | Level 2 of process 5: validate against the challenges | Not drawn yet |
+| 2 | DFD-1 | Level 1 | Accepted 2026-12-03. One label changed with DFD-2.5, to be confirmed |
+| 3 | DFD-2.1 | Level 2 of process 1: design the spec | Accepted 2026-12-03 |
+| 4 | DFD-2.5 | Level 2 of process 5: validate against the challenges | Draft 1 |
 | 5 | DFD-2.6 | Level 2 of process 6: steer the instruction | Not drawn yet |
 | 6 | FC-1 | Flowchart: can this call go ahead? | Not drawn yet |
 | 7 | FC-2 | Flowchart: one validation | Not drawn yet |
@@ -44,6 +44,10 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 ## DFD-2.1: level 2 of process 1, design the spec
 
 ![DFD-2.1, design the spec](DFD-2.1-design-the-spec.svg)
+
+## DFD-2.5: level 2 of process 5, validate against the challenges
+
+![DFD-2.5, validate against the challenges](DFD-2.5-validate.svg)
 
 ## How the data flow diagrams are made
 

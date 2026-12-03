@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1826" height="1372" viewBox="0 0 1826 1372" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
 <rect width="1826" height="1372" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">DFD-1  Level 1</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Opens up box 0 of DFD-0 into six processes and four data stores. Gane &amp; Sarson notation. Accepted 2026-12-03. Added since, to be confirmed: process 1 reads the number of challenges.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Opens up box 0 of DFD-0 into six processes and four data stores. Gane &amp; Sarson notation. Accepted 2026-12-03. Changed since, to be confirmed: process 6 also hands process 5 the earlier verdicts.</text>
 <rect x="406" y="104" width="190" height="344" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="406" y1="132" x2="596" y2="132" stroke="#111111" stroke-width="1.2"/>
 <text x="501.0" y="123.0" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">1</text>
 <line x1="406" y1="392" x2="596" y2="392" stroke="#111111" stroke-width="1.2"/>
@@ -231,8 +231,8 @@
 <text x="1332.0" y="474.875" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">Worker's</text>
 <text x="1332.0" y="489.875" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">answer</text>
 <path d="M 1299 878 L 1299.0 828.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1299,818 1303.5,829.0 1294.5,829.0" fill="#111111"/>
-<text x="1290.0" y="844.875" font-size="12.5" text-anchor="end" font-weight="normal" font-style="italic" fill="#111111">Pass</text>
-<text x="1290.0" y="859.875" font-size="12.5" text-anchor="end" font-weight="normal" font-style="italic" fill="#111111">criteria</text>
+<text x="1290.0" y="844.875" font-size="12.5" text-anchor="end" font-weight="normal" font-style="italic" fill="#111111">Pass criteria,</text>
+<text x="1290.0" y="859.875" font-size="12.5" text-anchor="end" font-weight="normal" font-style="italic" fill="#111111">earlier verdicts</text>
 <path d="M 1323 818 L 1323.0 868.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1323,878 1318.5,867.0 1327.5,867.0" fill="#111111"/>
 <text x="1332.0" y="844.875" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">Results,</text>
 <text x="1332.0" y="859.875" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">digest</text>

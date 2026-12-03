@@ -77,12 +77,16 @@ class Diagram:
             below = cy + len(names) * 9.5 + 14
             self.text(x + w / 2, below, note, size=11.5, fill="#333333")
 
-    def process(self, x, y, w, h, number, name, place=None, name_size=14):
-        """Process: a rounded box. Number on top, name, and where it runs."""
+    def process(self, x, y, w, h, number, name, place=None, name_size=14,
+                fill="#FFFFFF"):
+        """Process: a rounded box. Number on top, name, and where it runs.
+
+        fill shades a process that is not part of this diagram.
+        """
         band = 28
         self.items.append(
             f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="14" '
-            f'fill="#FFFFFF" stroke="{INK}" stroke-width="{LINE}"/>'
+            f'fill="{fill}" stroke="{INK}" stroke-width="{LINE}"/>'
             f'<line x1="{x}" y1="{y + band}" x2="{x + w}" y2="{y + band}" '
             f'stroke="{INK}" stroke-width="1.2"/>'
         )

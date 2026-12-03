@@ -35,8 +35,8 @@ d = Diagram(width=X_OUT + ENTITY_W + 48, height=ROW_C + 344 + 150)
 
 d.text(40, 38, "DFD-1  Level 1", size=19, anchor="start", weight="bold")
 d.text(40, 59, "Opens up box 0 of DFD-0 into six processes and four data "
-       "stores. Gane & Sarson notation. Accepted 2026-12-03. Added since, "
-       "to be confirmed: process 1 reads the number of challenges.",
+       "stores. Gane & Sarson notation. Accepted 2026-12-03. Changed since, "
+       "to be confirmed: process 6 also hands process 5 the earlier verdicts.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- processes ------------------------------------------------------------
@@ -194,7 +194,8 @@ up_x, down_x = X_RUN + 83, X_RUN + 107
 d.flow([(up_x, ROW_B), (up_x, ROW_A + 344)], "Challenge\ninput", side="left")
 d.flow([(down_x, ROW_A + 344), (down_x, ROW_B)], "Worker's\nanswer",
        side="right")
-d.flow([(up_x, ROW_C), (up_x, ROW_B + 310)], "Pass\ncriteria", side="left")
+d.flow([(up_x, ROW_C), (up_x, ROW_B + 310)], "Pass criteria,\nearlier verdicts",
+       side="left")
 d.flow([(down_x, ROW_B + 310), (down_x, ROW_C)], "Results,\ndigest",
        side="right")
 
