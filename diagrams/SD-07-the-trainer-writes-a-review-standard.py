@@ -43,14 +43,14 @@ for step, gap in [
 
 BOTTOM = Y["end"] + 30
 
-d = SequenceDiagram(width=int(D + HEAD_W / 2 + 60), height=int(BOTTOM + 246))
+d = SequenceDiagram(width=int(D + HEAD_W / 2 + 60), height=int(BOTTOM + 260))
 
 d.text(40, 38, "SD-07  The trainer writes a review standard", size=19,
        anchor="start", weight="bold")
 d.text(40, 59, "What happens when a teammate lets the trainer write the "
        "review standard, outside a steering run: what the trainer is given, "
        "how often it is asked, and when the standard is saved. "
-       "UML sequence diagram. Draft 1.",
+       "UML sequence diagram. Accepted 2026-12-03.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- lifelines ------------------------------------------------------------
@@ -177,6 +177,7 @@ d.text(40, key_y + 168, [
     "Sources: requirements v0.33, sections 8.4, 9.5, 9.7, 10.5, 11.3, 11.6, "
     "the build kit's flows.md (flows I1 and I3), and diagrams DFD-2.6, FC-1, "
     "CD-2 and ER-1.",
+    "What this diagram decided is in sections 8.4 and 10.5 of v0.34.",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))

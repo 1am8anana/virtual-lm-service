@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1842" height="1468" viewBox="0 0 1842 1468" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
-<rect width="1842" height="1468" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1842" height="1482" viewBox="0 0 1842 1482" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1842" height="1482" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">SD-07  The trainer writes a review standard</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens when a teammate lets the trainer write the review standard, outside a steering run: what the trainer is given, how often it is asked, and when the standard is saved. UML sequence diagram. Draft 1.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens when a teammate lets the trainer write the review standard, outside a steering run: what the trainer is given, how often it is asked, and when the standard is saved. UML sequence diagram. Accepted 2026-12-03.</text>
 <line x1="170" y1="148.0" x2="170" y2="1222" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="470" y1="148.0" x2="470" y2="1222" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="770" y1="148.0" x2="770" y2="1222" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
@@ -173,4 +173,5 @@
 <text x="103" y="1410" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The knowledge is used for this one call and is not kept. The challenges and the knowledge leave the internal network in step 6, as with every call to the Claude API.</text>
 <text x="103" y="1424" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: the trainer writing a standard at the start of a steering run. That uses steps 4 to 9, and then the run goes on (SD-08).</text>
 <text x="40" y="1460" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.33, sections 8.4, 9.5, 9.7, 10.5, 11.3, 11.6, the build kit's flows.md (flows I1 and I3), and diagrams DFD-2.6, FC-1, CD-2 and ER-1.</text>
+<text x="40" y="1474" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What this diagram decided is in sections 8.4 and 10.5 of v0.34.</text>
 </svg>
