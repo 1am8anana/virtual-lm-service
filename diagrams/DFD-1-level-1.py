@@ -36,7 +36,7 @@ d = Diagram(width=X_OUT + ENTITY_W + 48, height=ROW_C + 344 + 150)
 d.text(40, 38, "DFD-1  Level 1", size=19, anchor="start", weight="bold")
 d.text(40, 59, "Opens up box 0 of DFD-0 into six processes and four data "
        "stores. Gane & Sarson notation. Accepted 2026-12-03. Changed since, "
-       "to be confirmed: process 6 also hands process 5 the earlier verdicts.",
+       "to be confirmed: the trainer's input also names the review standard and the instructions.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- processes ------------------------------------------------------------
@@ -182,7 +182,8 @@ left(store_out, run_in, SERVICES_C + 11,
 left(store_out, run_in, STEERING - 11, "Run state, rounds,\nknowledge")
 right(store_out, run_in, STEERING + 11, "Steering report", side="below")
 right(run_out, out_edge, ROW_C + 39,
-      "Description, spec, challenges,\nknowledge, digests")
+      "Description, spec, challenges,\nknowledge, review standard,\n"
+      "instructions, digests")
 left(run_out, out_edge, ROW_C + 85, "Instruction, diagnosis,\nreview standard")
 left(run_out, out_edge, ROW_C + 149, "Pass criteria, round\nlimit, knowledge")
 right(run_out, out_edge, ROW_C + 195,

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1826" height="1372" viewBox="0 0 1826 1372" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
 <rect width="1826" height="1372" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">DFD-1  Level 1</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Opens up box 0 of DFD-0 into six processes and four data stores. Gane &amp; Sarson notation. Accepted 2026-12-03. Changed since, to be confirmed: process 6 also hands process 5 the earlier verdicts.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Opens up box 0 of DFD-0 into six processes and four data stores. Gane &amp; Sarson notation. Accepted 2026-12-03. Changed since, to be confirmed: the trainer's input also names the review standard and the instructions.</text>
 <rect x="406" y="104" width="190" height="344" rx="14" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="406" y1="132" x2="596" y2="132" stroke="#111111" stroke-width="1.2"/>
 <text x="501.0" y="123.0" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">1</text>
 <line x1="406" y1="392" x2="596" y2="392" stroke="#111111" stroke-width="1.2"/>
@@ -211,8 +211,9 @@
 <path d="M 1006 1147 L 1206.0 1147.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1216,1147 1205.0,1151.5 1205.0,1142.5" fill="#111111"/>
 <text x="1111.0" y="1164.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Steering report</text>
 <path d="M 1406 917 L 1611.0 917.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1621,917 1610.0,921.5 1610.0,912.5" fill="#111111"/>
-<text x="1513.5" y="895.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Description, spec, challenges,</text>
-<text x="1513.5" y="910.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">knowledge, digests</text>
+<text x="1513.5" y="880.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Description, spec, challenges,</text>
+<text x="1513.5" y="895.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">knowledge, review standard,</text>
+<text x="1513.5" y="910.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">instructions, digests</text>
 <path d="M 1621 963 L 1416.0 963.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1406,963 1417.0,958.5 1417.0,967.5" fill="#111111"/>
 <text x="1513.5" y="941.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Instruction, diagnosis,</text>
 <text x="1513.5" y="956.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">review standard</text>

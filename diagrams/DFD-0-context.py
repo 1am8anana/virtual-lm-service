@@ -30,7 +30,8 @@ d = Diagram(width=RIGHT + ENTITY_W + 44, height=900)
 
 d.text(40, 38, "DFD-0  Context diagram", size=19, anchor="start", weight="bold")
 d.text(40, 59, "Virtual API Service Builder (working title). "
-       "Gane & Sarson notation. Accepted 2026-12-03.",
+       "Gane & Sarson notation. Accepted 2026-12-03. Changed since, to be "
+       "confirmed: the trainer's input also names the review standard and the instructions.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- symbols --------------------------------------------------------------
@@ -103,7 +104,8 @@ from_model(y[1], "Answer in the response shape")
 
 # e. Claude API
 y = flow_ys(ROW_3, 4)
-to_model(y[0], "Trainer's input: description, spec,\nchallenges, knowledge, digests")
+to_model(y[0], "Trainer's input: description, spec,\nchallenges, knowledge, review "
+         "standard,\ninstructions, digests")
 from_model(y[1], "Instruction, diagnosis,\nreview standard")
 to_model(y[2], "Reviewer's input: review standard,\nresponse fields, up to 10 results")
 from_model(y[3], "Verdicts, explanations,\nfailed fields, standard gaps")
