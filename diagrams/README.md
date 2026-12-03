@@ -2,7 +2,7 @@
 
 The diagrams of the Virtual API Service Builder. They are the abstraction level of the product: the build follows them.
 
-They trace to the requirements, which are inside `virtual-api-service-build-kit.zip` at the top of this repository and are now at v0.25. Each diagram names the version and the sections it was drawn from.
+They trace to the requirements, which are inside `virtual-api-service-build-kit.zip` at the top of this repository and are now at v0.26. Each diagram names the version and the sections it was drawn from.
 
 ## The list
 
@@ -20,7 +20,7 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | 8 | FC-3 | Flowchart: one prompt-steering run | Accepted 2026-12-03 |
 | 9 | UC-1 | Use cases | Accepted 2026-12-03 |
 | 10 | CD-1 | Class diagram: domain classes | Accepted 2026-12-03 |
-| 11 | CD-2 | Class diagram: the server's parts | Draft 1 |
+| 11 | CD-2 | Class diagram: the server's parts | Accepted 2026-12-03 |
 | 12 | ER-1 | Entity-relationship diagram: data model | Not drawn yet |
 | 13 | SD-01 | Sequence: propose and save a spec | Not drawn yet |
 | 14 | SD-02 | Sequence: type in the view, then ask Claude | Not drawn yet |
