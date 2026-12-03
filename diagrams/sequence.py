@@ -120,6 +120,21 @@ class SequenceDiagram(Diagram):
         self.text(x + 21, y + 15, tag, size=12, weight="bold")
         self._condition(x + 54, y + 16, condition)
 
+    def ref(self, x, y, w, h, lines):
+        """Steps that are drawn in another diagram: a frame marked "ref"."""
+        if isinstance(lines, str):
+            lines = [lines]
+        self.items.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#FFFFFF" '
+            f'stroke="{INK}" stroke-width="1.2"/>'
+            f'<path d="M {x} {y} L {x + 46} {y} L {x + 46} {y + 14} '
+            f'L {x + 38} {y + 22} L {x} {y + 22} Z" fill="#FFFFFF" '
+            f'stroke="{INK}" stroke-width="1.2"/>'
+        )
+        self.text(x + 21, y + 15, "ref", size=12, weight="bold")
+        first = y + h / 2 + 4 - 7 * (len(lines) - 1)
+        self.text(x + w / 2, first, lines, size=12.5, leading=14)
+
     def divider(self, x, w, y, condition):
         """Between the cases of a frame."""
         self.items.append(

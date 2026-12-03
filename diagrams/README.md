@@ -23,7 +23,7 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | 11 | CD-2 | Class diagram: the server's parts | Accepted 2026-12-03 |
 | 12 | ER-1 | Entity-relationship diagram: data model | Accepted 2026-12-03 |
 | 13 | SD-01 | Sequence: propose and save a spec | Accepted 2026-12-03 |
-| 14 | SD-02 | Sequence: type in the view, then ask Claude | Not drawn yet |
+| 14 | SD-02 | Sequence: type in the view, then ask Claude | Draft 1 |
 | 15 | SD-03 | Sequence: import challenges | Not drawn yet |
 | 16 | SD-04 | Sequence: call a service | Not drawn yet |
 | 17 | SD-05 | Sequence: validate | Not drawn yet |
@@ -84,6 +84,10 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 ## SD-01: propose and save a spec
 
 ![SD-01, propose and save a spec](SD-01-propose-and-save-a-spec.svg)
+
+## SD-02: type in the view, then ask Claude
+
+![SD-02, type in the view, then ask Claude](SD-02-type-in-the-view-then-ask-claude.svg)
 
 ## How the diagrams are made
 
