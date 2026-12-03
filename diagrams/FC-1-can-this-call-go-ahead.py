@@ -104,7 +104,7 @@ d.note(note_right, R6, 400, "What each call needs on the service", [
     "every other call: nothing",
 ])
 d.note(note_right, R7, 400, "What each call must carry", [
-    "import-challenges: at most 100 rows, and every row",
+    "import-challenges: 1 to 100 rows, and every row",
     "  fits the request and the response",
     "call-service, HTTP: a request that fits the request schema",
     "every other call: nothing more to check",

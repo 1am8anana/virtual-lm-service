@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1628" height="1342" viewBox="0 0 1628 1342" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
-<rect width="1628" height="1342" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1628" height="1356" viewBox="0 0 1628 1356" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1628" height="1356" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">SD-03  Import challenges</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens, step by step, from the moment a teammate attaches a file of challenges until the rows are stored on the service, or refused. UML sequence diagram. Draft 1.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens, step by step, from the moment a teammate attaches a file of challenges until the rows are stored on the service, or refused. UML sequence diagram. Accepted 2026-12-03.</text>
 <line x1="190" y1="148.0" x2="190" y2="1096" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="610" y1="148.0" x2="610" y2="1096" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="1030" y1="148.0" x2="1030" y2="1096" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
@@ -150,4 +150,5 @@
 <text x="103" y="1284" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Step 10 gives only the first five rows, so that the answer stays small with 100 challenges. read-challenges gives them all. The instruction and the review standard stay as they are.</text>
 <text x="103" y="1298" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: a name with no saved spec is refused in step 2 already. The other refusals of step 8, such as a service that is not a draft or a run that is going, are in FC-1 and SD-10.</text>
 <text x="40" y="1334" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.29, sections 8.1, 10.3 (R-06), 10.6, 11.1, 11.2, 11.6, the build kit's flows.md (flows A3 and G), and diagrams DFD-1, FC-1 and ER-1.</text>
+<text x="40" y="1348" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What this diagram decided is in sections 8.1, 11.2 and 11.6 of v0.30.</text>
 </svg>
