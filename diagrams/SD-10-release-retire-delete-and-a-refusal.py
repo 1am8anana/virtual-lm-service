@@ -44,13 +44,13 @@ NOTE_Y = BOTTOM + 26
 NOTE_H = 26 + 18 + 16 * 7
 
 d = SequenceDiagram(width=int(D + HEAD_W / 2 + 60),
-                    height=int(NOTE_Y + NOTE_H + 250))
+                    height=int(NOTE_Y + NOTE_H + 264))
 
 d.text(40, 38, "SD-10  Release, retire, delete, and a refusal", size=19,
        anchor="start", weight="bold")
 d.text(40, 59, "What happens when a teammate asks for one of the three "
        "actions that cannot be undone, and what a refusal looks like, for "
-       "this tool and for every other. UML sequence diagram. Draft 1.",
+       "this tool and for every other. UML sequence diagram. Accepted 2026-12-03.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- lifelines ------------------------------------------------------------
@@ -197,6 +197,7 @@ d.text(40, key_y + 168, [
     "Sources: requirements v0.36, sections 6.1 to 6.3, 7.5, 10.1, 10.6, "
     "11.1, 11.3, 11.5, 11.6, the build kit's flows.md (flows A9, E and G) "
     "and build-reference.md, and diagrams FC-1, ER-1, SD-01, SD-04 and SD-08.",
+    "What this diagram decided is in sections 6.2, 7.5, 10.1, 11.1, 11.3 and 11.5 of v0.37.",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))

@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1628" height="1308" viewBox="0 0 1628 1308" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
-<rect width="1628" height="1308" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1628" height="1322" viewBox="0 0 1628 1322" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1628" height="1322" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">SD-10  Release, retire, delete, and a refusal</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens when a teammate asks for one of the three actions that cannot be undone, and what a refusal looks like, for this tool and for every other. UML sequence diagram. Draft 1.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens when a teammate asks for one of the three actions that cannot be undone, and what a refusal looks like, for this tool and for every other. UML sequence diagram. Accepted 2026-12-03.</text>
 <line x1="190" y1="148.0" x2="190" y2="876" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="610" y1="148.0" x2="610" y2="876" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="1030" y1="148.0" x2="1030" y2="876" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
@@ -150,4 +150,5 @@
 <text x="103" y="1236" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">After a delete, a progress view of the service shows “Replaced”, with the reason (SD-08). A schema UI keeps the state of its proposal. A proposal that is still open can be saved, which creates the service anew (SD-01).</text>
 <text x="103" y="1250" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: the refusals of the other tools. They differ only in the check that fails. Flow G of the kit lists them.</text>
 <text x="40" y="1286" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.36, sections 6.1 to 6.3, 7.5, 10.1, 10.6, 11.1, 11.3, 11.5, 11.6, the build kit's flows.md (flows A9, E and G) and build-reference.md, and diagrams FC-1, ER-1, SD-01, SD-04 and SD-08.</text>
+<text x="40" y="1300" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What this diagram decided is in sections 6.2, 7.5, 10.1, 11.1, 11.3 and 11.5 of v0.37.</text>
 </svg>
