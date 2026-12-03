@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="1468" viewBox="0 0 1740 1468" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1740" height="1468" fill="#FFFFFF"/>
+<text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">DD-1  Deployment: what runs where</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Which machines there are, what runs on each of them, and how they reach each other. UML deployment diagram. Draft 1.</text>
+<rect x="40" y="92" width="1660" height="200" rx="10" fill="#FAFAFA" stroke="#777777" stroke-width="1.3"/>
+<text x="58" y="117.0" font-size="14" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">The internet</text>
+<polygon points="180,150 192,138 1682,138 1670,150" fill="#EFEFEF" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/><polygon points="1670,150 1682,138 1682,252 1670,264" fill="#EFEFEF" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/><rect x="180" y="150" width="1490" height="114" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="925.0" y="205.0" font-size="15" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Anthropic</text>
+<text x="925.0" y="223.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">the company that runs Claude</text>
+<rect x="200" y="162" width="240" height="90" fill="#E9E9E9" stroke="#111111" stroke-width="1.4"/>
+<text x="212" y="184.0" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Claude</text>
+<text x="212" y="203.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">the conversation Claude:</text>
+<text x="212" y="219.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">reads the chat, calls the tools</text>
+<rect x="1390" y="162" width="240" height="90" fill="#E9E9E9" stroke="#111111" stroke-width="1.4"/>
+<text x="1402" y="184.0" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Claude API</text>
+<text x="1402" y="203.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">plays the trainer</text>
+<text x="1402" y="219.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">and the reviewers</text>
+<rect x="40" y="352" width="1660" height="688" rx="10" fill="#FAFAFA" stroke="#777777" stroke-width="1.3"/>
+<text x="58" y="377.0" font-size="14" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">The internal network</text>
+<polygon points="80,420 92,408 812,408 800,420" fill="#EFEFEF" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/><polygon points="800,420 812,408 812,998 800,1010" fill="#EFEFEF" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/><rect x="80" y="420" width="720" height="590" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="98" y="448.0" font-size="15" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">A teammate's computer</text>
+<text x="98" y="466.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">one for each teammate</text>
+<rect x="100" y="484" width="420" height="214" fill="#E9E9E9" stroke="#111111" stroke-width="1.4"/>
+<text x="112" y="506.0" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Claude desktop app</text>
+<text x="112" y="525.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">where the teammate chats</text>
+<rect x="122" y="548" width="376" height="126" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="134" y="570.0" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">The two views</text>
+<text x="134" y="589.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Schema UI and Steering progress view.</text>
+<text x="134" y="605.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Pages that the app loads from the product's</text>
+<text x="134" y="621.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">server and shows in the chat. They call the</text>
+<text x="134" y="637.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">server through the app</text>
+<rect x="100" y="760" width="250" height="76" fill="#E9E9E9" stroke="#111111" stroke-width="1.4"/>
+<text x="112" y="782.0" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Local bridge</text>
+<text x="112" y="801.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">mcp-remote, started by the app</text>
+<rect x="100" y="886" width="250" height="76" fill="#E9E9E9" stroke="#111111" stroke-width="1.4"/>
+<text x="112" y="908.0" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Postman or cURL</text>
+<text x="112" y="927.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">for testing a service over HTTP</text>
+<rect x="560" y="760" width="200" height="202" fill="#E9E9E9" stroke="#111111" stroke-width="1.4"/>
+<text x="572" y="782.0" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">SSH client</text>
+<text x="572" y="801.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">keeps the port-forward</text>
+<text x="572" y="817.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">open: port P of this</text>
+<text x="572" y="833.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">computer leads to port P</text>
+<text x="572" y="849.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">of the internal server</text>
+<rect x="548" y="484" width="232" height="108" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="562" y="508.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Set once, by each teammate</text>
+<text x="562" y="530.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">in the app's configuration:</text>
+<text x="562" y="546.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">the bridge, the address of the</text>
+<text x="562" y="562.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">forwarded port, and the</text>
+<text x="562" y="578.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">teammate's name</text>
+<polygon points="980,420 992,408 1682,408 1670,420" fill="#EFEFEF" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/><polygon points="1670,420 1682,408 1682,998 1670,1010" fill="#EFEFEF" stroke="#111111" stroke-width="1.6" stroke-linejoin="round"/><rect x="980" y="420" width="690" height="590" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="998" y="448.0" font-size="15" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">The internal server</text>
+<text x="998" y="466.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">one machine, used for UAT</text>
+<rect x="1000" y="494" width="230" height="110" fill="#E9E9E9" stroke="#111111" stroke-width="1.4"/>
+<text x="1012" y="516.0" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">llama-cpp</text>
+<text x="1012" y="535.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">serves the worker's model,</text>
+<text x="1012" y="551.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">on a port of its own</text>
+<rect x="1000" y="760" width="170" height="202" fill="#E9E9E9" stroke="#111111" stroke-width="1.4"/>
+<text x="1012" y="782.0" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">SSH service</text>
+<text x="1012" y="801.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">the only way in:</text>
+<text x="1012" y="817.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">teammates sign in with</text>
+<text x="1012" y="833.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">an account (R-02)</text>
+<rect x="1300" y="708" width="330" height="190" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="1312" y="730.0" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">The product's server</text>
+<text x="1312" y="749.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">one process, with the twelve parts of CD-2.</text>
+<text x="1312" y="765.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Listens on this machine's own address only,</text>
+<text x="1324" y="781.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">on port P:</text>
+<text x="1312" y="797.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">MCP on /mcp, for the tools and the views</text>
+<text x="1312" y="813.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">POST /services/{name}, for testing</text>
+<text x="1312" y="829.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Its settings and the Claude API key are</text>
+<text x="1324" y="845.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">kept on this machine, outside the code</text>
+<rect x="1300" y="928" width="330" height="62" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="1312" y="950.0" font-size="13.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">The database</text>
+<text x="1312" y="969.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">SQLite, one file (ER-1)</text>
+<path d="M 320.0 484 L 320.0 262.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="320.0,252 324.5,263.0 315.5,263.0" fill="#111111"/>
+<rect x="327.0" y="315" width="369.9" height="18" fill="#FFFFFF" opacity="0.92"/>
+<text x="332.0" y="327" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">HTTPS: the chat, every tool call and every answer of a tool</text>
+<path d="M 225.0 698 L 225.0 750.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="225.0,760 220.5,749.0 229.5,749.0" fill="#111111"/>
+<rect x="232.0" y="721.0" width="247.89999999999998" height="18" fill="#FFFFFF" opacity="0.92"/>
+<text x="237.0" y="733.0" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">starts it, and hands it every tool call</text>
+<path d="M 350 798.0 L 550.0 798.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="560,798.0 549.0,802.5 549.0,793.5" fill="#111111"/>
+<rect x="398.15" y="762.0" width="113.69999999999999" height="33" fill="#FFFFFF" opacity="0.92"/>
+<text x="455.0" y="774.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">MCP over HTTP, to</text>
+<text x="455.0" y="789.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">localhost:P/mcp</text>
+<path d="M 350 924.0 L 550.0 924.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="560,924.0 549.0,928.5 549.0,919.5" fill="#111111"/>
+<rect x="389.0" y="888.0" width="132.0" height="33" fill="#FFFFFF" opacity="0.92"/>
+<text x="455.0" y="900.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">HTTP, to localhost:P</text>
+<text x="455.0" y="915.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">/services/{name}</text>
+<path d="M 760 861.0 L 990.0 861.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1000,861.0 989.0,865.5 989.0,856.5" fill="#111111"/>
+<rect x="842.2" y="825.0" width="107.6" height="33" fill="#FFFFFF" opacity="0.92"/>
+<text x="896.0" y="837.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">SSH, encrypted:</text>
+<text x="896.0" y="852.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">the port-forward</text>
+<path d="M 1170 861.0 L 1290.0 861.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1300,861.0 1289.0,865.5 1289.0,856.5" fill="#111111"/>
+<rect x="1190.35" y="825.0" width="89.3" height="33" fill="#FFFFFF" opacity="0.92"/>
+<text x="1235.0" y="837.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">HTTP, on this</text>
+<text x="1235.0" y="852.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">machine only</text>
+<path d="M 1465.0 898 L 1465.0 918.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1465.0,928 1460.5,917.0 1469.5,917.0" fill="#111111"/>
+<rect x="1472.0" y="905.0" width="107.6" height="18" fill="#FFFFFF" opacity="0.92"/>
+<text x="1477.0" y="917.0" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">reads and writes</text>
+<path d="M 1370 708 L 1370 557.0 Q 1370 549.0 1362 549.0 L 1240.0 549.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1230,549.0 1241.0,544.5 1241.0,553.5" fill="#111111"/>
+<rect x="1255.35" y="513.0" width="89.3" height="33" fill="#FFFFFF" opacity="0.92"/>
+<text x="1300.0" y="525.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">HTTP, on this</text>
+<text x="1300.0" y="540.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">machine</text>
+<path d="M 1510.0 708 L 1510.0 262.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1510.0,252 1514.5,263.0 1505.5,263.0" fill="#111111"/>
+<rect x="1108.7" y="315" width="394.29999999999995" height="18" fill="#FFFFFF" opacity="0.92"/>
+<text x="1498.0" y="327" font-size="12" text-anchor="end" font-weight="normal" font-style="italic" fill="#111111">HTTPS, with the API key: the trainer's and the reviewers' calls</text>
+<rect x="40" y="1066" width="810" height="124" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="54" y="1090.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">What each machine needs</text>
+<text x="54" y="1112.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A teammate's computer: the Claude desktop app, Node.js to run the bridge, and an SSH client.</text>
+<text x="66" y="1128.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Nothing of the product is installed there. The two views are pages that come from the server.</text>
+<text x="54" y="1144.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The internal server: the product's server with its database file, llama-cpp with the worker's model,</text>
+<text x="66" y="1160.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">and a way out to the Claude API on the internet.</text>
+<text x="54" y="1176.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Anthropic: nothing of the product. Claude and the Claude API are used as they are.</text>
+<rect x="880" y="1066" width="820" height="124" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="894" y="1090.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">What leaves the internal network</text>
+<text x="894" y="1112.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">To Claude, through the app: what the teammate types and attaches, and every answer of the product's tools,</text>
+<text x="906" y="1128.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">such as specs, challenges, results and reports.</text>
+<text x="894" y="1144.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">To the Claude API, from the server: what the trainer and the reviewers are given (requirements 8.5 and 9.5).</text>
+<text x="894" y="1160.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Calls to the worker never leave the internal server.</text>
+<text x="894" y="1176.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Nothing comes in from the internet. Both connections to Anthropic are opened from inside.</text>
+<line x1="40" y1="1228" x2="1700" y2="1228" stroke="#BBBBBB" stroke-width="1"/>
+<text x="40" y="1256.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Key</text>
+<polygon points="103,1246 109,1240 161,1240 155,1246" fill="#EFEFEF" stroke="#111111" stroke-width="1.3" stroke-linejoin="round"/><polygon points="155,1246 161,1240 161,1268 155,1274" fill="#EFEFEF" stroke="#111111" stroke-width="1.3" stroke-linejoin="round"/><rect x="103" y="1246" width="52" height="28" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="173" y="1254" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A machine, or a place</text>
+<text x="173" y="1268" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">where programs run</text>
+<rect x="330" y="1244" width="52" height="28" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="394" y="1254" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A part of the product, drawn</text>
+<text x="394" y="1268" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">where it runs or is kept</text>
+<rect x="590" y="1244" width="52" height="28" fill="#E9E9E9" stroke="#111111" stroke-width="1.4"/>
+<text x="654" y="1254" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not a part of the product:</text>
+<text x="654" y="1268" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">the product needs it</text>
+<path d="M 832 1258 L 878.0 1258.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="888,1258 877.0,1262.5 877.0,1253.5" fill="#111111"/>
+<text x="900" y="1254" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A connection. The arrow points away from the</text>
+<text x="900" y="1268" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">side that opens it. Answers come back on it</text>
+<rect x="1180" y="1244" width="52" height="28" rx="7" fill="#FAFAFA" stroke="#777777" stroke-width="1.3"/>
+<text x="1244" y="1254" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A network</text>
+<rect x="1340" y="1244" width="52" height="28" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="1404" y="1254" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">What the lines</text>
+<text x="1404" y="1268" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">cannot show</text>
+<text x="103" y="1312" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Read it from the left. A teammate chats in the Claude desktop app. Claude decides to call a tool, the app hands the call to the bridge, and the bridge sends it through the SSH port-forward to the product's server. The answer comes back the same way.</text>
+<text x="103" y="1326" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The product's server listens on the internal server's own address only. So SSH is the only way in, for Claude and for testing over HTTP alike, and both come in on one port. There is no login besides SSH in UAT (R-02).</text>
+<text x="103" y="1340" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">P stands for the port, which is chosen in the build. llama-cpp has a port of its own, and the two must differ. The server's settings hold both, and the worker's address.</text>
+<text x="103" y="1354" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The teammate's name reaches the server in a header that the bridge adds to every call. The server stores it as text where it records who created a service.</text>
+<text x="103" y="1368" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Secrets: the Claude API key is an environment variable on the internal server. The SSH password stays with the teammates. Neither is written into a file of the product.</text>
+<text x="103" y="1382" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Drawn as the kit assumes, and to be confirmed by the user: llama-cpp runs on the internal server itself. That the server can reach the internet is confirmed (R-03). The spike tries the Claude API itself.</text>
+<text x="103" y="1396" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: what the server is made of (CD-2), how the server is kept running, backups of the database file, and Route B, a public address for the server, which is not used in UAT (requirements 10.4).</text>
+<text x="40" y="1432" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.39, sections 10.1 to 10.6, 11.5, 11.6, 11.7, the build kit's build-reference.md (section 6) and implementation-brief.md (sections 4 and 5), and diagrams DFD-0, CD-2 and SD-04.</text>
+</svg>

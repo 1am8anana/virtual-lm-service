@@ -32,6 +32,7 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | 20 | SD-08 | Sequence: start and watch a steering run | Accepted 2026-12-03 |
 | 21 | SD-09 | Sequence: one steering round | Accepted 2026-12-03 |
 | 22 | SD-10 | Sequence: release, retire, delete, and a refusal | Accepted 2026-12-03 |
+| 23 | DD-1 | Deployment: what runs where | Draft 1 |
 
 ## DFD-0: context diagram
 
@@ -121,9 +122,13 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 
 ![SD-10, release, retire, delete, and a refusal](SD-10-release-retire-delete-and-a-refusal.svg)
 
+## DD-1: deployment, what runs where
+
+![DD-1, deployment, what runs where](DD-1-deployment.svg)
+
 ## How the diagrams are made
 
-Each diagram is a short Python file that places the symbols and writes an SVG picture beside itself. `gane_sarson.py` draws the Gane & Sarson symbols, `flowchart.py` adds the flowchart symbols, `usecase.py` adds the UML use case symbols, `classdiagram.py` adds the UML class symbols, `er.py` adds the tables and the crow's foot marks, and `sequence.py` adds the UML sequence symbols. To redraw one after a change:
+Each diagram is a short Python file that places the symbols and writes an SVG picture beside itself. `gane_sarson.py` draws the Gane & Sarson symbols, `flowchart.py` adds the flowchart symbols, `usecase.py` adds the UML use case symbols, `classdiagram.py` adds the UML class symbols, `er.py` adds the tables and the crow's foot marks, `sequence.py` adds the UML sequence symbols, and `deployment.py` adds the UML deployment symbols. To redraw one after a change:
 
 ```bash
 python3 DFD-0-context.py
