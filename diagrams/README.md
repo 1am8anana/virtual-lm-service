@@ -18,7 +18,7 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | 6 | FC-1 | Flowchart: can this call go ahead? | Accepted 2026-12-03 |
 | 7 | FC-2 | Flowchart: one validation | Accepted 2026-12-03 |
 | 8 | FC-3 | Flowchart: one prompt-steering run | Accepted 2026-12-03 |
-| 9 | UC-1 | Use cases | Not drawn yet |
+| 9 | UC-1 | Use cases | Draft 1 |
 | 10 | CD-1 | Class diagram: domain classes | Not drawn yet |
 | 11 | CD-2 | Class diagram: the server's parts | Not drawn yet |
 | 12 | ER-1 | Entity-relationship diagram: data model | Not drawn yet |
@@ -65,9 +65,13 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 
 ![FC-3, one prompt-steering run](FC-3-one-steering-run.svg)
 
+## UC-1: use cases
+
+![UC-1, use cases](UC-1-use-cases.svg)
+
 ## How the diagrams are made
 
-Each data flow diagram and each flowchart is a short Python file that places the symbols and writes an SVG picture beside itself. `gane_sarson.py` draws the Gane & Sarson symbols, and `flowchart.py` adds the flowchart symbols. To redraw one after a change:
+Each diagram is a short Python file that places the symbols and writes an SVG picture beside itself. `gane_sarson.py` draws the Gane & Sarson symbols, `flowchart.py` adds the flowchart symbols, and `usecase.py` adds the UML use case symbols. To redraw one after a change:
 
 ```bash
 python3 DFD-0-context.py
