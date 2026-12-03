@@ -48,7 +48,7 @@ d.text(40, 38, "SD-01  Propose and save a spec", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "What happens, step by step, from the moment a teammate "
        "describes a service until its request and response are saved. "
-       "UML sequence diagram. Draft 1.",
+       "UML sequence diagram. Accepted 2026-12-03.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- lifelines ------------------------------------------------------------
@@ -191,7 +191,8 @@ d.text(40, key_y + 168,
        "Sources: requirements v0.27, sections 7.1, 7.3, 7.5, 10.5, 11.1, "
        "11.2, 11.5, 11.6, the build kit's flows.md (flows A1, C and H), "
        "build-reference.md and views-from-mockup.md, and diagrams DFD-2.1, "
-       "FC-1, CD-2 and ER-1.",
+       "FC-1, CD-2 and ER-1. What this diagram decided is in sections 7.5 "
+       "and 11.5 of v0.28.",
        size=11.5, anchor="start", fill="#444444")
 
 d.save(Path(__file__).with_suffix(".svg"))
