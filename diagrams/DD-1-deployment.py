@@ -284,9 +284,9 @@ key_text(103, key_y + 62, [
     "Secrets: the Claude API key is an environment variable on the internal "
     "server. The SSH password stays with the teammates. Neither is written "
     "into a file of the product.",
-    "Drawn as the kit assumes, and to be confirmed by the user: llama-cpp "
-    "runs on the internal server itself. That the server can reach the "
-    "internet is confirmed (R-03). The spike tries the Claude API itself.",
+    "Confirmed by the user: llama-cpp runs on the internal server itself, "
+    "and the server can reach the internet (R-03). The spike tries the "
+    "Claude API itself.",
     "Not drawn: what the server is made of (CD-2), how the server is kept "
     "running, backups of the database file, and Route B, a public address "
     "for the server, which is not used in UAT (requirements 10.4).",
@@ -297,7 +297,8 @@ d.text(40, key_y + 182, [
     "the build kit's build-reference.md (section 6) and "
     "implementation-brief.md (sections 4 and 5), and diagrams DFD-0, CD-2 "
     "and SD-04.",
-    "What this diagram decided is in sections 10.4 and 11.7 of v0.40.",
+    "What this diagram decided is in sections 10.4 and 11.7 of v0.40. "
+    "Where llama-cpp runs was confirmed in v0.41.",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))
