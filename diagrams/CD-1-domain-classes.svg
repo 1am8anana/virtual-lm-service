@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1722" height="1259" viewBox="0 0 1722 1259" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
 <rect width="1722" height="1259" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">CD-1  Domain classes</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">The kinds of thing the product keeps, what it knows about each, and how they belong together. UML class diagram. Draft 1.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">The kinds of thing the product keeps, what it knows about each, and how they belong together. UML class diagram. Accepted 2026-12-03.</text>
 <rect x="50" y="100" width="262" height="142" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="50" y1="134" x2="312" y2="134" stroke="#111111" stroke-width="1.2"/>
 <text x="181.0" y="122.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Proposal</text>
 <text x="62" y="153.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">id</text>
@@ -173,5 +173,5 @@
 <text x="1364" y="1097" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">lines cannot show</text>
 <text x="103" y="1141" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Read a line from one class to the other with the number at the far end: a service has 0 to 100 challenges, and a result is for 1 challenge.</text>
 <text x="103" y="1155" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: what the classes do, which is in CD-2, and the tables behind them, which are in ER-1. The worker, the trainer and the reviewers are not classes: they are outside the product (UC-1).</text>
-<text x="40" y="1191.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.24, sections 2, 5, 6.1, 7.3, 7.5, 8.1 to 8.5, 9.3 to 9.7, 11.6, the sample data of the build kit, and diagrams FC-2 and FC-3.</text>
+<text x="40" y="1191.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.24, sections 2, 5, 6.1, 7.3, 7.5, 8.1 to 8.5, 9.3 to 9.7, 11.6, the sample data of the build kit, and diagrams FC-2 and FC-3. What this diagram decided is in sections 8.3, 9.4 and 9.7 of v0.25.</text>
 </svg>

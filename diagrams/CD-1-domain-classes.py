@@ -137,7 +137,8 @@ d = ClassDiagram(width=int(right(5) + 50), height=int(BOTTOM + 250))
 
 d.text(40, 38, "CD-1  Domain classes", size=19, anchor="start", weight="bold")
 d.text(40, 59, "The kinds of thing the product keeps, what it knows about "
-       "each, and how they belong together. UML class diagram. Draft 1.",
+       "each, and how they belong together. UML class diagram. "
+       "Accepted 2026-12-03.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- classes --------------------------------------------------------------
@@ -310,7 +311,8 @@ key_text(103, key_y + 62, [
 d.text(40, key_y + 112,
        "Sources: requirements v0.24, sections 2, 5, 6.1, 7.3, 7.5, 8.1 to 8.5, "
        "9.3 to 9.7, 11.6, the sample data of the build kit, and diagrams FC-2 "
-       "and FC-3.",
+       "and FC-3. What this diagram decided is in sections 8.3, 9.4 and 9.7 "
+       "of v0.25.",
        size=11.5, anchor="start", fill="#444444")
 
 d.save(Path(__file__).with_suffix(".svg"))
