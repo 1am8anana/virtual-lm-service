@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1842" height="1468" viewBox="0 0 1842 1468" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1842" height="1468" fill="#FFFFFF"/>
+<text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">SD-07  The trainer writes a review standard</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens when a teammate lets the trainer write the review standard, outside a steering run: what the trainer is given, how often it is asked, and when the standard is saved. UML sequence diagram. Draft 1.</text>
+<line x1="170" y1="148.0" x2="170" y2="1222" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="470" y1="148.0" x2="470" y2="1222" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="770" y1="148.0" x2="770" y2="1222" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="1070" y1="148.0" x2="1070" y2="1222" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="1370" y1="148.0" x2="1370" y2="1222" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="1670" y1="148.0" x2="1670" y2="1222" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="58.0" y="96.0" width="224" height="52" fill="#E9E9E9" stroke="#111111" stroke-width="1.6"/>
+<text x="170" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Teammate</text>
+<text x="170" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">the user</text>
+<rect x="358.0" y="96.0" width="224" height="52" fill="#E9E9E9" stroke="#111111" stroke-width="1.6"/>
+<text x="470" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Conversation Claude</text>
+<text x="470" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">in the Claude desktop app</text>
+<rect x="658.0" y="96.0" width="224" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="770" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Server</text>
+<text x="770" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">the ways in, Operations, Call checks</text>
+<rect x="958.0" y="96.0" width="224" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1070" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Trainer</text>
+<text x="1070" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">a role the Claude API plays</text>
+<rect x="1258.0" y="96.0" width="224" height="52" fill="#E9E9E9" stroke="#111111" stroke-width="1.6"/>
+<text x="1370" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Claude API</text>
+<text x="1370" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">through the Claude API client</text>
+<rect x="1558.0" y="96.0" width="224" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1670" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Store</text>
+<text x="1670" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">and the database</text>
+<line x1="170" y1="202" x2="461" y2="202" stroke="#111111" stroke-width="1.4"/>
+<polygon points="459,197 470,202 459,207" fill="#111111"/>
+<rect x="248.0" y="164" width="144.0" height="31" fill="#FFFFFF"/>
+<text x="320.0" y="176" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“Let the trainer write</text>
+<text x="320.0" y="190" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the review standard.”</text>
+<circle cx="194" cy="202" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="194" y="206.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">1</text>
+<line x1="470" y1="262" x2="761" y2="262" stroke="#111111" stroke-width="1.4"/>
+<polygon points="759,257 770,262 759,267" fill="#111111"/>
+<rect x="491.0" y="224" width="258.0" height="31" fill="#FFFFFF"/>
+<text x="620.0" y="236" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">write-review-standard (name, no standard,</text>
+<text x="620.0" y="250" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">knowledge: what Claude knows of the task)</text>
+<circle cx="494" cy="262" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="494" y="266.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">2</text>
+<rect x="632.0" y="285.0" width="276" height="58" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="770" y="305.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">reads the service from the Store, and</text>
+<text x="770" y="319.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">makes the checks of FC-1: a draft, no</text>
+<text x="770" y="333.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">run going, and it has challenges</text>
+<circle cx="632.0" cy="314" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="632.0" y="318.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">3</text>
+<line x1="770" y1="390" x2="1061" y2="390" stroke="#111111" stroke-width="1.4"/>
+<polygon points="1059,385 1070,390 1059,395" fill="#111111"/>
+<rect x="803.0" y="352" width="234.0" height="31" fill="#FFFFFF"/>
+<text x="920.0" y="364" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">hands over the description, the spec,</text>
+<text x="920.0" y="378" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the challenges and the knowledge</text>
+<circle cx="794" cy="390" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="794" y="394.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">4</text>
+<rect x="932.0" y="418.0" width="276" height="44" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1070" y="438.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">builds one fresh call: the fixed rules for</text>
+<text x="1070" y="452.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">writing a standard, and these four items</text>
+<circle cx="932.0" cy="440" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="932.0" y="444.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">5</text>
+<line x1="1070" y1="502" x2="1361" y2="502" stroke="#111111" stroke-width="1.4"/>
+<polygon points="1359,497 1370,502 1359,507" fill="#111111"/>
+<rect x="1139.0" y="464" width="162.0" height="31" fill="#FFFFFF"/>
+<text x="1220.0" y="476" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the call: write a review</text>
+<text x="1220.0" y="490" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">standard for this service</text>
+<circle cx="1094" cy="502" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1094" y="506.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">6</text>
+<line x1="1370" y1="554" x2="1070" y2="554" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 1081 549 L 1070 554 L 1081 559" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1157.0" y="530" width="126.0" height="17" fill="#FFFFFF"/>
+<text x="1220.0" y="542" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the answer, as text</text>
+<circle cx="1346" cy="554" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1346" y="558.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">7</text>
+<rect x="932.0" y="575.0" width="276" height="58" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1070" y="595.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">checks that the answer is usable. If it is</text>
+<text x="1070" y="609.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">not, or none came in time, sends the</text>
+<text x="1070" y="623.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">call once more, and only once</text>
+<circle cx="932.0" cy="604" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="932.0" y="608.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">8</text>
+<rect x="44.0" y="656" width="1752.0" height="536" fill="none" stroke="#111111" stroke-width="1.2"/><path d="M 44.0 656 L 90.0 656 L 90.0 670 L 82.0 678 L 44.0 678 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="65.0" y="671.0" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">alt</text>
+<rect x="98.0" y="659" width="324.0" height="18" fill="#FFFFFF"/>
+<text x="104.0" y="672.0" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">a usable answer came, on the first or the second try</text>
+<line x1="1070" y1="714" x2="770" y2="714" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 781 709 L 770 714 L 781 719" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="857.0" y="690" width="126.0" height="17" fill="#FFFFFF"/>
+<text x="920.0" y="702" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the review standard</text>
+<circle cx="1046" cy="714" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1046" y="718.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">9</text>
+<rect x="632.0" y="736.0" width="276" height="44" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="770" y="756.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">makes the checks of step 3 again,</text>
+<text x="770" y="770.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">because the call took time</text>
+<circle cx="632.0" cy="758" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="632.0" y="762.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">10</text>
+<line x1="770" y1="820" x2="1661" y2="820" stroke="#111111" stroke-width="1.4"/>
+<polygon points="1659,815 1670,820 1659,825" fill="#111111"/>
+<rect x="911.0" y="796" width="618.0" height="17" fill="#FFFFFF"/>
+<text x="1220.0" y="808" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">saves the standard on the service, in place of the earlier one, and records that the trainer wrote it</text>
+<circle cx="794" cy="820" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="794" y="824.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">11</text>
+<line x1="770" y1="880" x2="470" y2="880" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 481 875 L 470 880 L 481 885" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="527.0" y="842" width="186.0" height="31" fill="#FFFFFF"/>
+<text x="620.0" y="854" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">saved: the review standard,</text>
+<text x="620.0" y="868" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">and that the trainer wrote it</text>
+<circle cx="746" cy="880" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="746" y="884.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">12</text>
+<line x1="470" y1="942" x2="170" y2="942" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 181 937 L 170 942 L 181 947" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="188.0" y="904" width="264.0" height="31" fill="#FFFFFF"/>
+<text x="320.0" y="916" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“The trainer wrote this review standard: …</text>
+<text x="320.0" y="930" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Please check that it judges as you would.”</text>
+<circle cx="446" cy="942" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="446" y="946.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">13</text>
+<line x1="44.0" y1="972" x2="1796.0" y2="972" stroke="#111111" stroke-width="1.2" stroke-dasharray="7 5"/>
+<rect x="98.0" y="979" width="216.0" height="18" fill="#FFFFFF"/>
+<text x="104.0" y="992.0" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">no usable answer came on two tries</text>
+<line x1="1070" y1="1040" x2="770" y2="1040" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 781 1035 L 770 1040 L 781 1045" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="866.0" y="1002" width="108.0" height="31" fill="#FFFFFF"/>
+<text x="920.0" y="1014" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the failure, and</text>
+<text x="920.0" y="1028" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">what went wrong</text>
+<circle cx="1046" cy="1040" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1046" y="1044.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">14</text>
+<line x1="770" y1="1102" x2="470" y2="1102" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 481 1097 L 470 1102 L 481 1107" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="518.0" y="1064" width="204.0" height="31" fill="#FFFFFF"/>
+<text x="620.0" y="1076" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the failure, with its reason and</text>
+<text x="620.0" y="1090" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the next step. Nothing was saved</text>
+<circle cx="746" cy="1102" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="746" y="1106.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">15</text>
+<line x1="470" y1="1164" x2="170" y2="1164" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 181 1159 L 170 1164 L 181 1169" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="176.0" y="1126" width="288.0" height="31" fill="#FFFFFF"/>
+<text x="320.0" y="1138" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“The trainer could not write a standard.</text>
+<text x="320.0" y="1152" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Shall I try again, or will you say the rules?”</text>
+<circle cx="446" cy="1164" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="446" y="1168.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">16</text>
+<line x1="40" y1="1270" x2="1802" y2="1270" stroke="#BBBBBB" stroke-width="1"/>
+<text x="40" y="1298.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Key</text>
+<rect x="103" y="1286" width="52" height="28" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/><line x1="129" y1="1314" x2="129" y2="1326" stroke="#777777" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="167" y="1296" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A part of the product, and</text>
+<text x="167" y="1310" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">its time, which runs down</text>
+<rect x="350" y="1286" width="52" height="28" fill="#E9E9E9" stroke="#111111" stroke-width="1.4"/>
+<text x="414" y="1296" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not a part of</text>
+<text x="414" y="1310" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">the product</text>
+<line x1="530" y1="1300" x2="577" y2="1300" stroke="#111111" stroke-width="1.4"/>
+<polygon points="575,1295 586,1300 575,1305" fill="#111111"/>
+<rect x="552.0" y="1276" width="12.0" height="17" fill="#FFFFFF"/>
+<text x="558.0" y="1288" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="598" y="1296" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Asks, calls</text>
+<text x="598" y="1310" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">or sends</text>
+<line x1="700" y1="1300" x2="756" y2="1300" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 745 1295 L 756 1300 L 745 1305" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="722.0" y="1276" width="12.0" height="17" fill="#FFFFFF"/>
+<text x="728.0" y="1288" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="768" y="1296" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Answers</text>
+<rect x="858" y="1287" width="52" height="26" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="922" y="1296" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Something a participant</text>
+<text x="922" y="1310" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">does by itself</text>
+<circle cx="1096" cy="1300" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1096" y="1304.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">1</text>
+<text x="1116" y="1296" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The order</text>
+<text x="1116" y="1310" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">of the steps</text>
+<rect x="1222" y="1286" width="62" height="30" fill="none" stroke="#111111" stroke-width="1.2"/><path d="M 1222 1286 L 1268 1286 L 1268 1300 L 1260 1308 L 1222 1308 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1243" y="1301.0" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">alt</text>
+<text x="1296" y="1296" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Only one of the two cases happens.</text>
+<text x="1296" y="1310" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Each case is named in bold</text>
+<text x="103" y="1354" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">With a standard in the call, steps 4 to 10 do not happen: the text is saved as it is written, and the record says that the chat side wrote it (flows I1 and I3).</text>
+<text x="103" y="1368" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A usable answer has ended normally, which means it was not cut off and not refused, and it is not empty. Whatever goes wrong on the first try, there is one more try, and no third.</text>
+<text x="103" y="1382" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The call waits for the trainer. The time limit for one call to the Claude API is a server setting, and it must leave room for two tries inside the 240 seconds that Claude allows one tool call.</text>
+<text x="103" y="1396" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Saving asks for no agreement and removes nothing: the validation report and the steering run each recorded the standard they used (ER-1). If a check fails in step 10, nothing is saved, and the call is refused.</text>
+<text x="103" y="1410" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The knowledge is used for this one call and is not kept. The challenges and the knowledge leave the internal network in step 6, as with every call to the Claude API.</text>
+<text x="103" y="1424" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: the trainer writing a standard at the start of a steering run. That uses steps 4 to 9, and then the run goes on (SD-08).</text>
+<text x="40" y="1460" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.33, sections 8.4, 9.5, 9.7, 10.5, 11.3, 11.6, the build kit's flows.md (flows I1 and I3), and diagrams DFD-2.6, FC-1, CD-2 and ER-1.</text>
+</svg>
