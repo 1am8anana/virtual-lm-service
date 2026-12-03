@@ -25,7 +25,7 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | 13 | SD-01 | Sequence: propose and save a spec | Accepted 2026-12-03 |
 | 14 | SD-02 | Sequence: type in the view, then ask Claude | Accepted 2026-12-03 |
 | 15 | SD-03 | Sequence: import challenges | Accepted 2026-12-03 |
-| 16 | SD-04 | Sequence: call a service | Not drawn yet |
+| 16 | SD-04 | Sequence: call a service | Draft 1 |
 | 17 | SD-05 | Sequence: validate | Not drawn yet |
 | 18 | SD-06 | Sequence: a validation that runs long | Not drawn yet |
 | 19 | SD-07 | Sequence: the trainer writes a review standard | Not drawn yet |
@@ -92,6 +92,10 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 ## SD-03: import challenges
 
 ![SD-03, import challenges](SD-03-import-challenges.svg)
+
+## SD-04: call a service
+
+![SD-04, call a service](SD-04-call-a-service.svg)
 
 ## How the diagrams are made
 

@@ -1,0 +1,201 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1842" height="1692" viewBox="0 0 1842 1692" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1842" height="1692" fill="#FFFFFF"/>
+<text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">SD-04  Call a service</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens, step by step, when a service is used on one request: what is sent to the worker, who waits for whom, and what the caller is told when the worker gives no usable answer. UML sequence diagram. Draft 1.</text>
+<line x1="170" y1="148.0" x2="170" y2="1260" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="470" y1="148.0" x2="470" y2="1260" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="770" y1="148.0" x2="770" y2="1260" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="1070" y1="148.0" x2="1070" y2="1260" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="1370" y1="148.0" x2="1370" y2="1260" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="1670" y1="148.0" x2="1670" y2="1260" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="58.0" y="96.0" width="224" height="52" fill="#E9E9E9" stroke="#111111" stroke-width="1.6"/>
+<text x="170" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Teammate</text>
+<text x="170" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">the user</text>
+<rect x="358.0" y="96.0" width="224" height="52" fill="#E9E9E9" stroke="#111111" stroke-width="1.6"/>
+<text x="470" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Conversation Claude</text>
+<text x="470" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">in the Claude desktop app</text>
+<rect x="658.0" y="96.0" width="224" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="770" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Server</text>
+<text x="770" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">the ways in, Operations, Call checks</text>
+<rect x="958.0" y="96.0" width="224" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1070" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Run a service</text>
+<text x="1070" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">the one core function</text>
+<rect x="1258.0" y="96.0" width="224" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1370" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Worker client</text>
+<text x="1370" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">holds the waiting line</text>
+<rect x="1558.0" y="96.0" width="224" height="52" fill="#E9E9E9" stroke="#111111" stroke-width="1.6"/>
+<text x="1670" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Worker</text>
+<text x="1670" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">llama-cpp, with the model</text>
+<line x1="170" y1="202" x2="461" y2="202" stroke="#111111" stroke-width="1.4"/>
+<polygon points="459,197 470,202 459,207" fill="#111111"/>
+<rect x="197.0" y="164" width="246.0" height="31" fill="#FFFFFF"/>
+<text x="320.0" y="176" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“Try it with the subject ‘Charged twice</text>
+<text x="320.0" y="190" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">this month’ and this body: …”</text>
+<circle cx="194" cy="202" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="194" y="206.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">1</text>
+<line x1="470" y1="262" x2="761" y2="262" stroke="#111111" stroke-width="1.4"/>
+<polygon points="759,257 770,262 759,267" fill="#111111"/>
+<rect x="569.0" y="224" width="102.0" height="31" fill="#FFFFFF"/>
+<text x="620.0" y="236" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">call-service</text>
+<text x="620.0" y="250" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">(name, request)</text>
+<circle cx="494" cy="262" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="494" y="266.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">2</text>
+<rect x="632.0" y="285.0" width="276" height="58" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="770" y="305.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">reads the service from the Store, and</text>
+<text x="770" y="319.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">makes the checks of FC-1. The last of</text>
+<text x="770" y="333.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">them: the request fits the request schema</text>
+<circle cx="632.0" cy="314" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="632.0" y="318.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">3</text>
+<line x1="770" y1="390" x2="1061" y2="390" stroke="#111111" stroke-width="1.4"/>
+<polygon points="1059,385 1070,390 1059,395" fill="#111111"/>
+<rect x="821.0" y="352" width="198.0" height="31" fill="#FFFFFF"/>
+<text x="920.0" y="364" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">hands over the instruction, the</text>
+<text x="920.0" y="378" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">request and the response schema</text>
+<circle cx="794" cy="390" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="794" y="394.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">4</text>
+<line x1="1070" y1="482" x2="1361" y2="482" stroke="#111111" stroke-width="1.4"/>
+<polygon points="1359,477 1370,482 1359,487" fill="#111111"/>
+<rect x="1094.0" y="416" width="252.0" height="59" fill="#FFFFFF"/>
+<text x="1220.0" y="428" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">one request for the worker:</text>
+<text x="1220.0" y="442" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the instruction as the system message,</text>
+<text x="1220.0" y="456" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the request as the user message, and the</text>
+<text x="1220.0" y="470" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">response schema as the structured output</text>
+<circle cx="1094" cy="482" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1094" y="486.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">5</text>
+<rect x="1232.0" y="505.0" width="276" height="58" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1370" y="525.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">waits in the line, first come, first</text>
+<text x="1370" y="539.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">served, until the worker can take</text>
+<text x="1370" y="553.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">one more request</text>
+<circle cx="1232.0" cy="534" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1232.0" y="538.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">6</text>
+<line x1="1370" y1="612" x2="1661" y2="612" stroke="#111111" stroke-width="1.4"/>
+<polygon points="1659,607 1670,612 1659,617" fill="#111111"/>
+<rect x="1433.0" y="574" width="174.0" height="31" fill="#FFFFFF"/>
+<text x="1520.0" y="586" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">sends the request. The time</text>
+<text x="1520.0" y="600" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">limit counts from here</text>
+<circle cx="1394" cy="612" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1394" y="616.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">7</text>
+<rect x="44.0" y="646" width="1752.0" height="584" fill="none" stroke="#111111" stroke-width="1.2"/><path d="M 44.0 646 L 90.0 646 L 90.0 660 L 82.0 668 L 44.0 668 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="65.0" y="661.0" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">alt</text>
+<rect x="98.0" y="649" width="204.0" height="18" fill="#FFFFFF"/>
+<text x="104.0" y="662.0" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">the worker gives a usable answer</text>
+<line x1="1670" y1="708" x2="1370" y2="708" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 1381 703 L 1370 708 L 1381 713" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1442.0" y="684" width="156.0" height="17" fill="#FFFFFF"/>
+<text x="1520.0" y="696" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the answer, as JSON text</text>
+<circle cx="1646" cy="708" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1646" y="712.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">8</text>
+<line x1="1370" y1="756" x2="1070" y2="756" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 1081 751 L 1070 756 L 1081 761" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1184.0" y="732" width="72.0" height="17" fill="#FFFFFF"/>
+<text x="1220.0" y="744" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the answer</text>
+<circle cx="1346" cy="756" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1346" y="760.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">9</text>
+<rect x="932.0" y="778.0" width="276" height="44" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1070" y="798.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">reads the answer, and checks it</text>
+<text x="1070" y="812.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">against the response schema</text>
+<circle cx="932.0" cy="800" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="932.0" y="804.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">10</text>
+<line x1="1070" y1="856" x2="770" y2="856" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 781 851 L 770 856 L 781 861" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="878.0" y="832" width="84.0" height="17" fill="#FFFFFF"/>
+<text x="920.0" y="844" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the response</text>
+<circle cx="1046" cy="856" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1046" y="860.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">11</text>
+<line x1="770" y1="918" x2="470" y2="918" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 481 913 L 470 918 L 481 923" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="551.0" y="880" width="138.0" height="31" fill="#FFFFFF"/>
+<text x="620.0" y="892" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the service's status,</text>
+<text x="620.0" y="906" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">and the response</text>
+<circle cx="746" cy="918" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="746" y="922.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">12</text>
+<line x1="470" y1="980" x2="170" y2="980" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 181 975 L 170 980 L 181 985" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="176.0" y="942" width="288.0" height="31" fill="#FFFFFF"/>
+<text x="320.0" y="954" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“The service is Drafted. It answered: category</text>
+<text x="320.0" y="968" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">billing, priority medium, needs human no.”</text>
+<circle cx="446" cy="980" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="446" y="984.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">13</text>
+<line x1="44.0" y1="1010" x2="1796.0" y2="1010" stroke="#111111" stroke-width="1.2" stroke-dasharray="7 5"/>
+<rect x="98.0" y="1017" width="342.0" height="18" fill="#FFFFFF"/>
+<text x="104.0" y="1030.0" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">the worker cannot be reached, or gives no usable answer</text>
+<line x1="1070" y1="1078" x2="770" y2="1078" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 781 1073 L 770 1078 L 781 1083" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="848.0" y="1040" width="144.0" height="31" fill="#FFFFFF"/>
+<text x="920.0" y="1052" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the failure, and which</text>
+<text x="920.0" y="1066" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">of the two it is</text>
+<circle cx="1046" cy="1078" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1046" y="1082.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">14</text>
+<line x1="770" y1="1140" x2="470" y2="1140" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 481 1135 L 470 1140 L 481 1145" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="542.0" y="1102" width="156.0" height="31" fill="#FFFFFF"/>
+<text x="620.0" y="1114" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the failure, with its</text>
+<text x="620.0" y="1128" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">reason and the next step</text>
+<circle cx="746" cy="1140" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="746" y="1144.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">15</text>
+<line x1="470" y1="1202" x2="170" y2="1202" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 181 1197 L 170 1202 L 181 1207" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="188.0" y="1164" width="264.0" height="31" fill="#FFFFFF"/>
+<text x="320.0" y="1176" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“The service could not answer: the worker</text>
+<text x="320.0" y="1190" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">did not reply in time. Try again shortly.”</text>
+<circle cx="446" cy="1202" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="446" y="1206.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">16</text>
+<rect x="44.0" y="1286" width="500" height="156" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="58.0" y="1310.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">The two failures of a call</text>
+<text x="58.0" y="1332.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The worker cannot be reached: there is no connection to it, or it sends an</text>
+<text x="70.0" y="1348.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">error in place of an answer. The Worker client notices it.</text>
+<text x="58.0" y="1364.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">No usable answer: the answer does not come within the time limit, which</text>
+<text x="70.0" y="1380.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">the Worker client notices. Or it does not fit the response schema, which</text>
+<text x="70.0" y="1396.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Run a service notices in step 10.</text>
+<text x="58.0" y="1412.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Nothing is tried a second time. An answer that does not fit is never</text>
+<text x="70.0" y="1428.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">passed on to the caller.</text>
+<rect x="584.0" y="1286" width="520" height="156" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="598.0" y="1310.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">What the HTTP endpoint answers, by status code</text>
+<text x="598.0" y="1332.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">200  the service's name, its status and the response</text>
+<text x="598.0" y="1348.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">400  the body is not JSON, or it does not fit the request schema</text>
+<text x="598.0" y="1364.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">404  no service has this name</text>
+<text x="598.0" y="1380.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">409  the service cannot be used as it is: it is retired, or has no instruction</text>
+<text x="598.0" y="1396.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">502  the worker gave no usable answer</text>
+<text x="598.0" y="1412.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">503  the worker could not be reached</text>
+<text x="598.0" y="1428.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Every answer but 200 carries the reason and the next step, as a refusal does.</text>
+<line x1="40" y1="1480" x2="1802" y2="1480" stroke="#BBBBBB" stroke-width="1"/>
+<text x="40" y="1508.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Key</text>
+<rect x="103" y="1496" width="52" height="28" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/><line x1="129" y1="1524" x2="129" y2="1536" stroke="#777777" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="167" y="1506" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A part of the product, and</text>
+<text x="167" y="1520" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">its time, which runs down</text>
+<rect x="350" y="1496" width="52" height="28" fill="#E9E9E9" stroke="#111111" stroke-width="1.4"/>
+<text x="414" y="1506" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not a part of</text>
+<text x="414" y="1520" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">the product</text>
+<line x1="530" y1="1510" x2="577" y2="1510" stroke="#111111" stroke-width="1.4"/>
+<polygon points="575,1505 586,1510 575,1515" fill="#111111"/>
+<rect x="552.0" y="1486" width="12.0" height="17" fill="#FFFFFF"/>
+<text x="558.0" y="1498" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="598" y="1506" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Asks, calls</text>
+<text x="598" y="1520" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">or sends</text>
+<line x1="700" y1="1510" x2="756" y2="1510" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 745 1505 L 756 1510 L 745 1515" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="722.0" y="1486" width="12.0" height="17" fill="#FFFFFF"/>
+<text x="728.0" y="1498" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="768" y="1506" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Answers</text>
+<rect x="858" y="1497" width="52" height="26" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="922" y="1506" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Something a participant</text>
+<text x="922" y="1520" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">does by itself</text>
+<circle cx="1096" cy="1510" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1096" y="1514.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">1</text>
+<text x="1116" y="1506" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The order</text>
+<text x="1116" y="1520" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">of the steps</text>
+<rect x="1222" y="1496" width="62" height="30" fill="none" stroke="#111111" stroke-width="1.2"/><path d="M 1222 1496 L 1268 1496 L 1268 1510 L 1260 1518 L 1222 1518 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1243" y="1511.0" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">alt</text>
+<text x="1296" y="1506" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Only one of the two cases happens.</text>
+<text x="1296" y="1520" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Each case is named in bold</text>
+<rect x="1530" y="1496" width="52" height="28" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="1594" y="1506" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">What the arrows</text>
+<text x="1594" y="1520" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">cannot show</text>
+<text x="103" y="1564" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Over HTTP there is no Claude. cURL or Postman sends POST /services/{name}, with the request as its body, in place of steps 1 and 2, and gets the answer of step 12 or of step 15. Steps 3 to 11 are the same operation (CD-2).</text>
+<text x="103" y="1578" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A call stores nothing. The Store is only read, in step 3: for the checks, and for what step 4 hands over. While a run is going on the service, a call gets the instruction that the draft has at that moment.</text>
+<text x="103" y="1592" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The time limit for one answer is a server setting, and so is the number of requests the worker takes at once. Waiting in the line does not count: a busy worker makes a call slow, and does not make it fail.</text>
+<text x="103" y="1606" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The worker is called in exactly this way for every challenge of a validation (FC-2). So a validation shows what a call will give.</text>
+<text x="103" y="1620" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not decided here: how a validation shares the line with calls, so that a call does not wait behind a hundred challenges. That is for SD-05.</text>
+<text x="103" y="1634" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: a call that fails a check in step 3 is answered with the refusal, and steps 4 to 13 do not happen (FC-1, SD-10).</text>
+<text x="40" y="1670" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.30, sections 6.4, 8.3, 10.3 (R-05), 10.5, 11.1, 11.2, 11.7, the build kit's flows.md (flows A8, G and L), and diagrams DFD-1, FC-1, FC-2 and CD-2.</text>
+</svg>

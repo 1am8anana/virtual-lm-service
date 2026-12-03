@@ -135,6 +135,22 @@ class SequenceDiagram(Diagram):
         first = y + h / 2 + 4 - 7 * (len(lines) - 1)
         self.text(x + w / 2, first, lines, size=12.5, leading=14)
 
+    def note(self, x, y, w, title, lines):
+        """What the arrows cannot show: a dashed box. A line that starts
+        with two spaces is set in a little. Returns the height."""
+        h = 26 + 18 + 16 * len(lines)
+        self.items.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="#FFFFFF" '
+            f'stroke="{SOFT}" stroke-width="1.1" stroke-dasharray="5 4"/>'
+        )
+        self.text(x + 14, y + 24, title, size=12.5, anchor="start",
+                  weight="bold")
+        for i, line in enumerate(lines):
+            indent = 12 if line.startswith("  ") else 0
+            self.text(x + 14 + indent, y + 46 + 16 * i, line.strip(), size=12,
+                      anchor="start")
+        return h
+
     def divider(self, x, w, y, condition):
         """Between the cases of a frame."""
         self.items.append(
