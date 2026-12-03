@@ -18,7 +18,7 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | 6 | FC-1 | Flowchart: can this call go ahead? | Accepted 2026-12-03 |
 | 7 | FC-2 | Flowchart: one validation | Accepted 2026-12-03 |
 | 8 | FC-3 | Flowchart: one prompt-steering run | Accepted 2026-12-03 |
-| 9 | UC-1 | Use cases | Draft 1 |
+| 9 | UC-1 | Use cases | Accepted 2026-12-03 |
 | 10 | CD-1 | Class diagram: domain classes | Not drawn yet |
 | 11 | CD-2 | Class diagram: the server's parts | Not drawn yet |
 | 12 | ER-1 | Entity-relationship diagram: data model | Not drawn yet |

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1790" height="1358" viewBox="0 0 1790 1358" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
 <rect width="1790" height="1358" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">UC-1  Use cases</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Everything the product does for a teammate, and who else takes part. UML use case diagram. Draft 1.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Everything the product does for a teammate, and who else takes part. UML use case diagram. Accepted 2026-12-03.</text>
 <rect x="230" y="92" width="1336" height="1016" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
 <text x="898.0" y="119.0" font-size="15" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Virtual API Service Builder</text>
 <rect x="256" y="140" width="1284" height="150" rx="10" fill="#FAFAFA" stroke="#777777" stroke-width="1.3"/>
