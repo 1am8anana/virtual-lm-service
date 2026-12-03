@@ -2,7 +2,7 @@
 
 The diagrams of the Virtual API Service Builder. They are the abstraction level of the product: the build follows them.
 
-They trace to the requirements, which are inside `virtual-api-service-build-kit.zip` at the top of this repository and are now at v0.39. Each diagram names the version and the sections it was drawn from.
+They trace to the requirements, which are inside `virtual-api-service-build-kit.zip` at the top of this repository and are now at v0.40. Each diagram names the version and the sections it was drawn from.
 
 ## The list
 
@@ -32,7 +32,13 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | 20 | SD-08 | Sequence: start and watch a steering run | Accepted 2026-12-03 |
 | 21 | SD-09 | Sequence: one steering round | Accepted 2026-12-03 |
 | 22 | SD-10 | Sequence: release, retire, delete, and a refusal | Accepted 2026-12-03 |
-| 23 | DD-1 | Deployment: what runs where | Draft 1 |
+| 23 | DD-1 | Deployment: what runs where | Accepted 2026-12-03 |
+| 24 | ST-1 | State diagram: a service | Not drawn |
+| 25 | ST-2 | State diagram: a proposal | Not drawn |
+| 26 | ST-3 | State diagram: a validation | Not drawn |
+| 27 | ST-4 | State diagram: a steering run | Not drawn |
+
+**The four state diagrams wait.** The user chose on 2026-12-03 to build first. Until they are drawn, the states and what moves between them are in the requirements: section 6.2 for a service, 7.5 for a proposal, 8.3 for a validation, and 9.7 for a steering run. Diagrams FC-1, FC-2 and FC-3 show the same rules as steps.
 
 ## DFD-0: context diagram
 

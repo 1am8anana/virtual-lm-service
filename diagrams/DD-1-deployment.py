@@ -68,12 +68,12 @@ def middle(box):
 NOTE_Y = BOTTOM + 26
 NOTE_H = 26 + 18 + 16 * 5
 
-d = DeploymentDiagram(width=W, height=int(NOTE_Y + NOTE_H + 278))
+d = DeploymentDiagram(width=W, height=int(NOTE_Y + NOTE_H + 292))
 
 d.text(40, 38, "DD-1  Deployment: what runs where", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "Which machines there are, what runs on each of them, and how "
-       "they reach each other. UML deployment diagram. Draft 1.",
+       "they reach each other. UML deployment diagram. Accepted 2026-12-03.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- the internet ---------------------------------------------------------
@@ -297,6 +297,7 @@ d.text(40, key_y + 182, [
     "the build kit's build-reference.md (section 6) and "
     "implementation-brief.md (sections 4 and 5), and diagrams DFD-0, CD-2 "
     "and SD-04.",
+    "What this diagram decided is in sections 10.4 and 11.7 of v0.40.",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))
