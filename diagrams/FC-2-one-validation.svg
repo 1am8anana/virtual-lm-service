@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1825" height="1773" viewBox="0 0 1825 1773" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1825" height="1773" fill="#FFFFFF"/>
+<text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">FC-2  One validation</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens from the moment a validation starts until its results are ready. Flowchart. Draft 1.</text>
+<rect x="752.5" y="88.0" width="320" height="74" rx="37.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="912.5" y="113.52499999999999" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">A validation starts:</text>
+<text x="912.5" y="129.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">validate was called, or</text>
+<text x="912.5" y="145.92499999999998" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">a steering run asks for one</text>
+<rect x="50.0" y="200" width="1725.0" height="426.0" rx="10" fill="#FAFAFA" stroke="#777777" stroke-width="1.3"/>
+<text x="68.0" y="226.0" font-size="14" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">For every challenge</text>
+<rect x="82.0" y="250.0" width="236" height="56" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="200" y="274.625" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">The challenge's input</text>
+<text x="200" y="290.825" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">is sent to the worker</text>
+<polygon points="200,356.0 318.0,416 200,476.0 82.0,416" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="200" y="412.625" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Could the worker</text>
+<text x="200" y="428.825" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">be reached?</text>
+<polygon points="485,356.0 603.0,416 485,476.0 367.0,416" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="485" y="404.52500000000003" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Is there an answer,</text>
+<text x="485" y="420.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">in time, that fits the</text>
+<text x="485" y="436.925" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">response schema?</text>
+<polygon points="770,356.0 888.0,416 770,476.0 652.0,416" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="770" y="404.52500000000003" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Does the answer</text>
+<text x="770" y="420.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">equal the expected</text>
+<text x="770" y="436.925" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">output?</text>
+<polygon points="1055,356.0 1173.0,416 1055,476.0 937.0,416" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1055" y="412.625" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Do the pass criteria</text>
+<text x="1055" y="428.825" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">ask for review?</text>
+<polygon points="1340,356.0 1458.0,416 1340,476.0 1222.0,416" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1340" y="404.52500000000003" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Did a reviewer judge</text>
+<text x="1340" y="420.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">this same answer earlier</text>
+<text x="1340" y="436.925" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">in the steering run?</text>
+<rect x="1507.0" y="381.0" width="236" height="70" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1625" y="413.5" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Waits for a reviewer</text>
+<text x="1625" y="430.5" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">with the fields that differ</text>
+<rect x="82.0" y="533.0" width="236" height="56" rx="28.0" fill="#E9E9E9" stroke="#111111" stroke-width="1.6"/>
+<text x="200" y="565.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">The validation stops</text>
+<rect x="367.0" y="526.0" width="236" height="70" rx="12" fill="#E9E9E9" stroke="#111111" stroke-width="1.6"/>
+<text x="485" y="551.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Failed</text>
+<text x="485" y="568.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">no usable answer:</text>
+<text x="485" y="583.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">too late, or it does not fit</text>
+<rect x="652.0" y="526.0" width="236" height="70" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="770" y="558.5" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Passed</text>
+<text x="770" y="575.5" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">exact match</text>
+<rect x="937.0" y="526.0" width="236" height="70" rx="12" fill="#E9E9E9" stroke="#111111" stroke-width="1.6"/>
+<text x="1055" y="551.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Failed</text>
+<text x="1055" y="568.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">not an exact match,</text>
+<text x="1055" y="583.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">with the fields that differ</text>
+<rect x="1222.0" y="526.0" width="236" height="70" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1340" y="551.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Earlier verdict kept</text>
+<text x="1340" y="568.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Passed or Failed,</text>
+<text x="1340" y="583.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">as the reviewer judged</text>
+<rect x="712.5" y="676.0" width="400" height="60" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="912.5" y="702.625" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">The challenges that wait for a reviewer</text>
+<text x="912.5" y="718.825" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">are split into batches of up to 10</text>
+<text x="1134.5" y="694.0" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">When no challenge waits, there are no batches and no</text>
+<text x="1134.5" y="709.0" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">reviewer is called. In exact match mode this is always so.</text>
+<rect x="50.0" y="776.0" width="1725.0" height="514.0" rx="10" fill="#FAFAFA" stroke="#777777" stroke-width="1.3"/>
+<text x="68.0" y="802.0" font-size="14" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">For every batch</text>
+<text x="68.0" y="820.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Batches can run at the same time</text>
+<rect x="82.0" y="1014.0" width="236" height="64" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="200" y="1034.5249999999999" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">The batch is sent to one</text>
+<text x="200" y="1050.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">reviewer, to be judged against</text>
+<text x="200" y="1066.925" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the review standard</text>
+<polygon points="485,986.0 603.0,1046.0 485,1106.0 367.0,1046.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="485" y="1034.5249999999999" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Did an answer come</text>
+<text x="485" y="1050.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">that passes the</text>
+<text x="485" y="1066.925" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">six checks?</text>
+<polygon points="770,986.0 888.0,1046.0 770,1106.0 652.0,1046.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="770" y="1042.625" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Was this the</text>
+<text x="770" y="1058.825" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">first try?</text>
+<polygon points="1055,986.0 1173.0,1046.0 1055,1106.0 937.0,1046.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1055" y="1042.625" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Could the reviewer be</text>
+<text x="1055" y="1058.825" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">reached on the second try?</text>
+<rect x="1222.0" y="1018.0" width="236" height="56" rx="28.0" fill="#E9E9E9" stroke="#111111" stroke-width="1.6"/>
+<text x="1340" y="1050.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">The validation stops</text>
+<rect x="367.0" y="1156.0" width="236" height="70" rx="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="485" y="1181.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Passed or Failed</text>
+<text x="485" y="1198.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">each challenge of the batch,</text>
+<text x="485" y="1213.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">by the reviewer's verdict</text>
+<rect x="937.0" y="1156.0" width="236" height="70" rx="12" fill="#E9E9E9" stroke="#111111" stroke-width="1.6"/>
+<text x="1055" y="1181.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Failed</text>
+<text x="1055" y="1198.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">every challenge of the batch:</text>
+<text x="1055" y="1213.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“review could not be completed”</text>
+<rect x="692.5" y="1340.0" width="440" height="64" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="912.5" y="1368.625" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Build the digest: the pass count, and for each failed</text>
+<text x="912.5" y="1384.825" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">challenge the reason and the failed fields</text>
+<rect x="732.5" y="1449.0" width="360" height="74" rx="37.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="912.5" y="1474.5249999999999" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">The validation is finished.</text>
+<text x="912.5" y="1490.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Its results and its digest go to the</text>
+<text x="912.5" y="1506.925" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">validation report, or back to steering</text>
+<rect x="365" y="226.0" width="372" height="104" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="379" y="250.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Not reached, or no usable answer?</text>
+<text x="379" y="270.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not reached: no connection to the worker, or an</text>
+<text x="395" y="286.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">error in place of an answer.</text>
+<text x="379" y="302.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">No usable answer: the worker is there, but this</text>
+<text x="395" y="318.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">answer came too late or does not fit.</text>
+<line x1="485" y1="330.0" x2="485" y2="356.0" stroke="#777777" stroke-width="1.3" stroke-dasharray="2 4"/>
+<rect x="1175" y="242.0" width="330" height="88" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="1189" y="266.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Only in a steering run</text>
+<text x="1189" y="286.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Steering hands over the answers and the</text>
+<text x="1189" y="302.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">verdicts of its earlier rounds. With validate</text>
+<text x="1189" y="318.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">alone, the answer here is always no.</text>
+<line x1="1340" y1="330.0" x2="1340" y2="356.0" stroke="#777777" stroke-width="1.3" stroke-dasharray="2 4"/>
+<rect x="355" y="820.0" width="410" height="136" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="369" y="844.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">The six checks on a reviewer's answer</text>
+<text x="369" y="864.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">1. The call ended normally: not cut off, not refused</text>
+<text x="369" y="880.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">2. Exactly one entry for each challenge of the batch</text>
+<text x="369" y="896.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">3. The verdict reads pass or fail, whatever the capitals</text>
+<text x="369" y="912.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">4. A pass has no failed fields, a fail has at least one</text>
+<text x="369" y="928.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">5. Every failed field is a response field that really differs</text>
+<text x="369" y="944.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">6. The explanation is not empty. It is cut at 300 characters</text>
+<line x1="485" y1="956.0" x2="485" y2="986.0" stroke="#777777" stroke-width="1.3" stroke-dasharray="2 4"/>
+<path d="M 912.5 162 L 912.5 190.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="912.5,200 908.0,189.0 917.0,189.0" fill="#111111"/>
+<path d="M 912.5 626.0 L 912.5 666.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="912.5,676.0 908.0,665.0 917.0,665.0" fill="#111111"/>
+<path d="M 912.5 736.0 L 912.5 766.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="912.5,776.0 908.0,765.0 917.0,765.0" fill="#111111"/>
+<path d="M 912.5 1290.0 L 912.5 1330.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="912.5,1340.0 908.0,1329.0 917.0,1329.0" fill="#111111"/>
+<path d="M 912.5 1404.0 L 912.5 1439.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="912.5,1449.0 908.0,1438.0 917.0,1438.0" fill="#111111"/>
+<path d="M 200 306 L 200.0 346.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="200,356.0 195.5,345.0 204.5,345.0" fill="#111111"/>
+<path d="M 318.0 416 L 357.0 416.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="367.0,416 356.0,420.5 356.0,411.5" fill="#111111"/>
+<text x="342.5" y="409.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Yes</text>
+<path d="M 603.0 416 L 642.0 416.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="652.0,416 641.0,420.5 641.0,411.5" fill="#111111"/>
+<text x="627.5" y="409.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Yes</text>
+<path d="M 888.0 416 L 927.0 416.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="937.0,416 926.0,420.5 926.0,411.5" fill="#111111"/>
+<text x="912.5" y="409.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">No</text>
+<path d="M 1173.0 416 L 1212.0 416.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1222.0,416 1211.0,420.5 1211.0,411.5" fill="#111111"/>
+<text x="1197.5" y="409.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">Yes</text>
+<path d="M 1458.0 416 L 1497.0 416.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1507.0,416 1496.0,420.5 1496.0,411.5" fill="#111111"/>
+<text x="1482.5" y="409.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">No</text>
+<path d="M 200 476.0 L 200.0 523.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="200,533 195.5,522.0 204.5,522.0" fill="#111111"/>
+<text x="209.0" y="508.875" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">No</text>
+<path d="M 485 476.0 L 485.0 516.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="485,526.0 480.5,515.0 489.5,515.0" fill="#111111"/>
+<text x="494.0" y="505.375" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">No</text>
+<path d="M 770 476.0 L 770.0 516.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="770,526.0 765.5,515.0 774.5,515.0" fill="#111111"/>
+<text x="779.0" y="505.375" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">Yes</text>
+<path d="M 1055 476.0 L 1055.0 516.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1055,526.0 1050.5,515.0 1059.5,515.0" fill="#111111"/>
+<text x="1064.0" y="505.375" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">No</text>
+<path d="M 1340 476.0 L 1340.0 516.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1340,526.0 1335.5,515.0 1344.5,515.0" fill="#111111"/>
+<text x="1349.0" y="505.375" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">Yes</text>
+<path d="M 318.0 1046.0 L 357.0 1046.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="367.0,1046.0 356.0,1050.5 356.0,1041.5" fill="#111111"/>
+<path d="M 603.0 1046.0 L 642.0 1046.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="652.0,1046.0 641.0,1050.5 641.0,1041.5" fill="#111111"/>
+<text x="627.5" y="1039.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">No</text>
+<path d="M 888.0 1046.0 L 927.0 1046.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="937.0,1046.0 926.0,1050.5 926.0,1041.5" fill="#111111"/>
+<text x="912.5" y="1039.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">No</text>
+<path d="M 1173.0 1046.0 L 1212.0 1046.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1222.0,1046.0 1211.0,1050.5 1211.0,1041.5" fill="#111111"/>
+<text x="1197.5" y="1039.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">No</text>
+<path d="M 485 1106.0 L 485.0 1146.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="485,1156.0 480.5,1145.0 489.5,1145.0" fill="#111111"/>
+<text x="494.0" y="1135.375" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">Yes</text>
+<path d="M 1055 1106.0 L 1055.0 1146.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1055,1156.0 1050.5,1145.0 1059.5,1145.0" fill="#111111"/>
+<text x="1064.0" y="1135.375" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">Yes</text>
+<path d="M 770 1106.0 L 770 1252.0 Q 770 1260.0 762 1260.0 L 208 1260.0 Q 200 1260.0 200 1252.0 L 200.0 1088.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="200,1078.0 204.5,1089.0 195.5,1089.0" fill="#111111"/>
+<text x="779.0" y="1179.875" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">Yes: the batch is</text>
+<text x="779.0" y="1194.875" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">sent once more</text>
+<line x1="40" y1="1571.0" x2="1785" y2="1571.0" stroke="#BBBBBB" stroke-width="1"/>
+<text x="40" y="1599.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Key</text>
+<rect x="103.0" y="1588.0" width="56" height="26" rx="13.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="131" y="1605.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="170" y="1597.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The start or the end of the</text>
+<text x="170" y="1611.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">validation. Grey: it stops early</text>
+<rect x="372" y="1587.0" width="52" height="28" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="436" y="1597.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A step: something</text>
+<text x="436" y="1611.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">that is done</text>
+<polygon points="588,1584.0 617.0,1601.0 588,1618.0 559.0,1601.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="588" y="1605.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="628" y="1597.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A check, answered</text>
+<text x="628" y="1611.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">yes or no</text>
+<rect x="764" y="1587.0" width="52" height="28" rx="9" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="828" y="1597.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">How one challenge ends.</text>
+<text x="828" y="1611.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Grey: it failed</text>
+<rect x="1000" y="1587.0" width="52" height="28" rx="7" fill="#FAFAFA" stroke="#777777" stroke-width="1.3"/>
+<text x="1064" y="1597.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A frame: what is inside is done</text>
+<text x="1064" y="1611.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">for every challenge, or every batch</text>
+<rect x="1290" y="1587.0" width="52" height="28" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="1354" y="1597.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A note on the check</text>
+<text x="1354" y="1611.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">it is joined to</text>
+<path d="M 1520 1601.0 L 1562.0 1601.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="1572,1601.0 1561.0,1605.5 1561.0,1596.5" fill="#111111"/>
+<text x="1584" y="1597.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The next step,</text>
+<text x="1584" y="1611.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">or the outcome</text>
+<text x="103" y="1655.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A validation that stops gives no results. Called by validate, its report is marked “stopped” and says what could not be reached. Called by a steering run, the run ends as “failed” (FC-3).</text>
+<text x="103" y="1669.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A batch is sent to a reviewer twice at most. A result with the note “review could not be completed” has no verdict, so in a steering run the next round sends it to a reviewer again.</text>
+<text x="103" y="1683.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The worker is called exactly as call-service calls it. Not drawn: how long validate waits for the result before it answers “still running”, which SD-06 will show.</text>
+<text x="40" y="1719.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.22, sections 8.2 to 8.5, 9.1, 11.4, 11.6, and diagram DFD-2.5.</text>
+</svg>

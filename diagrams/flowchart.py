@@ -37,6 +37,30 @@ class Flowchart(Diagram):
         )
         self.centred_text(cx, cy, lines, size)
 
+    def result(self, cx, cy, w, h, title, lines, fill="#FFFFFF"):
+        """How one challenge ends: a box with round corners. The title is
+        bold, and the lines under it say why."""
+        self.items.append(
+            f'<rect x="{cx - w / 2}" y="{cy - h / 2}" width="{w}" height="{h}" '
+            f'rx="12" fill="{fill}" stroke="{INK}" stroke-width="{LINE}"/>'
+        )
+        if isinstance(lines, str):
+            lines = lines.split("\n")
+        top = cy - (18 + 15 * len(lines)) / 2
+        self.text(cx, top + 14, title, size=13.5, weight="bold")
+        self.text(cx, top + 31, lines, size=12, leading=15)
+
+    def frame(self, x, y, w, h, title, subtitle=None):
+        """What is inside is done once for each item the title names."""
+        self.items.append(
+            f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="10" '
+            f'fill="#FAFAFA" stroke="{NOTE_INK}" stroke-width="1.3"/>'
+        )
+        self.text(x + 18, y + 26, title, size=14, anchor="start", weight="bold")
+        if subtitle:
+            self.text(x + 18, y + 44, subtitle, size=12, anchor="start",
+                      fill="#444444")
+
     def note(self, right, cy, w, title, lines):
         """A table that belongs to a check: a dashed box, placed by its right
         edge and its centre height. A line that starts with two spaces is the

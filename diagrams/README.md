@@ -16,7 +16,7 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | 4 | DFD-2.5 | Level 2 of process 5: validate against the challenges | Accepted 2026-12-03 |
 | 5 | DFD-2.6 | Level 2 of process 6: steer the instruction | Accepted 2026-12-03 |
 | 6 | FC-1 | Flowchart: can this call go ahead? | Accepted 2026-12-03 |
-| 7 | FC-2 | Flowchart: one validation | Not drawn yet |
+| 7 | FC-2 | Flowchart: one validation | Draft 1 |
 | 8 | FC-3 | Flowchart: one prompt-steering run | Not drawn yet |
 | 9 | UC-1 | Use cases | Not drawn yet |
 | 10 | CD-1 | Class diagram: domain classes | Not drawn yet |
@@ -56,6 +56,10 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 ## FC-1: can this call go ahead?
 
 ![FC-1, can this call go ahead?](FC-1-can-this-call-go-ahead.svg)
+
+## FC-2: one validation
+
+![FC-2, one validation](FC-2-one-validation.svg)
 
 ## How the diagrams are made
 
