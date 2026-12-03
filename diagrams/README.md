@@ -29,7 +29,7 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | 17 | SD-05 | Sequence: validate | Accepted 2026-12-03 |
 | 18 | SD-06 | Sequence: a validation that runs long | Accepted 2026-12-03 |
 | 19 | SD-07 | Sequence: the trainer writes a review standard | Accepted 2026-12-03 |
-| 20 | SD-08 | Sequence: start and watch a steering run | Not drawn yet |
+| 20 | SD-08 | Sequence: start and watch a steering run | Draft 1 |
 | 21 | SD-09 | Sequence: one steering round | Not drawn yet |
 | 22 | SD-10 | Sequence: release, retire, delete, and a refusal | Not drawn yet |
 
@@ -108,6 +108,10 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 ## SD-07: the trainer writes a review standard
 
 ![SD-07, the trainer writes a review standard](SD-07-the-trainer-writes-a-review-standard.svg)
+
+## SD-08: start and watch a steering run
+
+![SD-08, start and watch a steering run](SD-08-start-and-watch-a-steering-run.svg)
 
 ## How the diagrams are made
 

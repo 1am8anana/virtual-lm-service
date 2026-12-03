@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1842" height="1630" viewBox="0 0 1842 1630" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1842" height="1630" fill="#FFFFFF"/>
+<text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">SD-08  Start and watch a steering run</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">How a steering run is started, how the progress view follows it, and how the teammate and Claude learn how it ended. UML sequence diagram. Draft 1.</text>
+<line x1="170" y1="148.0" x2="170" y2="1384" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="470" y1="148.0" x2="470" y2="1384" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="1070" y1="148.0" x2="1070" y2="1384" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="1370" y1="148.0" x2="1370" y2="1384" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="1670" y1="148.0" x2="1670" y2="1384" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="770" y1="578.0" x2="770" y2="1384" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="58.0" y="96.0" width="224" height="52" fill="#E9E9E9" stroke="#111111" stroke-width="1.6"/>
+<text x="170" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Teammate</text>
+<text x="170" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">the user</text>
+<rect x="358.0" y="96.0" width="224" height="52" fill="#E9E9E9" stroke="#111111" stroke-width="1.6"/>
+<text x="470" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Conversation Claude</text>
+<text x="470" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">in the Claude desktop app</text>
+<rect x="958.0" y="96.0" width="224" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1070" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Server</text>
+<text x="1070" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">the ways in, Operations, Call checks</text>
+<rect x="1258.0" y="96.0" width="224" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1370" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Steering engine</text>
+<text x="1370" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">drives the run (FC-3)</text>
+<rect x="1558.0" y="96.0" width="224" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1670" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Store</text>
+<text x="1670" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">and the database</text>
+<line x1="170" y1="202" x2="461" y2="202" stroke="#111111" stroke-width="1.4"/>
+<polygon points="459,197 470,202 459,207" fill="#111111"/>
+<rect x="221.0" y="164" width="198.0" height="31" fill="#FFFFFF"/>
+<text x="320.0" y="176" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“Run prompt-steering with exact</text>
+<text x="320.0" y="190" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">match, 3 rounds at most.”</text>
+<circle cx="194" cy="202" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="194" y="206.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">1</text>
+<line x1="470" y1="262" x2="1061" y2="262" stroke="#111111" stroke-width="1.4"/>
+<polygon points="1059,257 1070,262 1059,267" fill="#111111"/>
+<rect x="587.0" y="224" width="366.0" height="31" fill="#FFFFFF"/>
+<text x="770.0" y="236" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">steering (name, pass criteria: exact match, round limit: 3,</text>
+<text x="770.0" y="250" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">knowledge: none in this case)</text>
+<circle cx="494" cy="262" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="494" y="266.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">2</text>
+<rect x="925.0" y="286.0" width="290" height="44" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1070" y="306.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">makes the checks of FC-1: a draft, no</text>
+<text x="1070" y="320.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">run going, and it has challenges</text>
+<circle cx="925.0" cy="308" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="925.0" y="312.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">3</text>
+<line x1="1070" y1="374" x2="1661" y2="374" stroke="#111111" stroke-width="1.4"/>
+<polygon points="1659,369 1670,374 1659,379" fill="#111111"/>
+<rect x="1154.0" y="336" width="432.0" height="31" fill="#FFFFFF"/>
+<text x="1370.0" y="348" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">removes the earlier steering run of the service, and adds the new one,</text>
+<text x="1370.0" y="362" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">in the state “waiting”, with its settings and the draft's instruction</text>
+<circle cx="1094" cy="374" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1094" y="378.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">4</text>
+<line x1="1070" y1="430" x2="1361" y2="430" stroke="#111111" stroke-width="1.4"/>
+<polygon points="1359,425 1370,430 1359,435" fill="#111111"/>
+<rect x="1145.0" y="392" width="150.0" height="31" fill="#FFFFFF"/>
+<text x="1220.0" y="404" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">hands over the run, and</text>
+<text x="1220.0" y="418" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">does not wait for it</text>
+<circle cx="1094" cy="430" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1094" y="434.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">5</text>
+<line x1="1070" y1="490" x2="470" y2="490" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 481 485 L 470 490 L 481 495" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="611.0" y="452" width="318.0" height="31" fill="#FFFFFF"/>
+<text x="770.0" y="464" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“started”: words for Claude, and data for the view:</text>
+<text x="770.0" y="478" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the run's id and its settings</text>
+<circle cx="1046" cy="490" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1046" y="494.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">6</text>
+<line x1="470" y1="552" x2="649.0" y2="552" stroke="#111111" stroke-width="1.4"/>
+<polygon points="647.0,547 658.0,552 647.0,557" fill="#111111"/>
+<rect x="495.0" y="514" width="138.0" height="31" fill="#FFFFFF"/>
+<text x="564.0" y="526" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">opens the view, as in</text>
+<text x="564.0" y="540" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">SD-01, steps 7 to 9</text>
+<circle cx="494" cy="552" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="494" y="556.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">7</text>
+<rect x="658.0" y="526.0" width="224" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="770" y="549.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Steering progress view</text>
+<text x="770" y="566.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">a view, shown in the chat</text>
+<line x1="470" y1="618" x2="170" y2="618" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 181 613 L 170 618 L 181 623" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="182.0" y="580" width="276.0" height="31" fill="#FFFFFF"/>
+<text x="320.0" y="592" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“Started. It can take a few minutes. You can</text>
+<text x="320.0" y="606" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">watch it here, or ask me about it later.”</text>
+<circle cx="446" cy="618" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="446" y="622.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">8</text>
+<rect x="620" y="652" width="600" height="218" fill="none" stroke="#111111" stroke-width="1.2"/><path d="M 620 652 L 666 652 L 666 666 L 658 674 L 620 674 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="641" y="667.0" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">loop</text>
+<rect x="674" y="655" width="264.0" height="18" fill="#FFFFFF"/>
+<text x="680" y="668.0" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">every few seconds, until the run has ended</text>
+<rect x="1258.0" y="652" width="524" height="218" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/><path d="M 1258.0 652 L 1304.0 652 L 1304.0 666 L 1296.0 674 L 1258.0 674 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1279.0" y="667.0" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">ref</text>
+<text x="1520.0" y="744.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">The run goes on meanwhile (FC-3):</text>
+<text x="1520.0" y="758.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">it waits its turn, then come the baseline and the rounds.</text>
+<text x="1520.0" y="772.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">One round is SD-09. Every step writes its part to the</text>
+<text x="1520.0" y="786.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">steering report as soon as it is done.</text>
+<line x1="770" y1="726" x2="1061" y2="726" stroke="#111111" stroke-width="1.4"/>
+<polygon points="1059,721 1070,726 1059,731" fill="#111111"/>
+<rect x="818.0" y="688" width="204.0" height="31" fill="#FFFFFF"/>
+<text x="920.0" y="700" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">poll-steering, which only a view</text>
+<text x="920.0" y="714" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">can call (the run's id)</text>
+<circle cx="794" cy="726" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="794" y="730.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">9</text>
+<line x1="1070" y1="784" x2="770" y2="784" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 781 779 L 770 784 L 781 789" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="854.0" y="746" width="132.0" height="31" fill="#FFFFFF"/>
+<text x="920.0" y="758" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the steering report,</text>
+<text x="920.0" y="772" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">as it is now</text>
+<circle cx="1046" cy="784" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1046" y="788.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">10</text>
+<rect x="625.0" y="808.0" width="290" height="44" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="770" y="828.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">shows where the run is: “Waiting”, then</text>
+<text x="770" y="842.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“Round 2 of 3, step 3 of 5”, and the chart</text>
+<circle cx="625.0" cy="830" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="625.0" y="834.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">11</text>
+<line x1="1370" y1="928" x2="1661" y2="928" stroke="#111111" stroke-width="1.4"/>
+<polygon points="1659,923 1670,928 1659,933" fill="#111111"/>
+<rect x="1385.0" y="890" width="270.0" height="31" fill="#FFFFFF"/>
+<text x="1520.0" y="902" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">writes the ending to the report, saves the</text>
+<text x="1520.0" y="916" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">kept instruction, and marks the run “ended”</text>
+<circle cx="1394" cy="928" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1394" y="932.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">12</text>
+<rect x="625.0" y="954.0" width="290" height="44" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="770" y="974.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the report says “ended”: shows “All passed”,</text>
+<text x="770" y="988.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the chart and the button, and stops asking</text>
+<circle cx="625.0" cy="976" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="625.0" y="980.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">13</text>
+<line x1="770" y1="1040" x2="479" y2="1040" stroke="#111111" stroke-width="1.4"/>
+<polygon points="481,1035 470,1040 481,1045" fill="#111111"/>
+<rect x="518.0" y="1002" width="204.0" height="31" fill="#FFFFFF"/>
+<text x="620.0" y="1014" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">tells Claude, in the background,</text>
+<text x="620.0" y="1028" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">how the run ended</text>
+<circle cx="746" cy="1040" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="746" y="1044.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">14</text>
+<line x1="170" y1="1096" x2="761" y2="1096" stroke="#111111" stroke-width="1.4"/>
+<polygon points="759,1091 770,1096 759,1101" fill="#111111"/>
+<rect x="377.0" y="1072" width="186.0" height="17" fill="#FFFFFF"/>
+<text x="470.0" y="1084" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">presses “Explain this result”</text>
+<circle cx="194" cy="1096" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="194" y="1100.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">15</text>
+<line x1="770" y1="1156" x2="479" y2="1156" stroke="#111111" stroke-width="1.4"/>
+<polygon points="481,1151 470,1156 481,1161" fill="#111111"/>
+<rect x="515.0" y="1118" width="210.0" height="31" fill="#FFFFFF"/>
+<text x="620.0" y="1130" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">posts the question into the chat,</text>
+<text x="620.0" y="1144" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">in the teammate's name</text>
+<circle cx="746" cy="1156" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="746" y="1160.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">16</text>
+<line x1="470" y1="1210" x2="1061" y2="1210" stroke="#111111" stroke-width="1.4"/>
+<polygon points="1059,1205 1070,1210 1059,1215" fill="#111111"/>
+<rect x="683.0" y="1186" width="174.0" height="17" fill="#FFFFFF"/>
+<text x="770.0" y="1198" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">read-steering-report (name)</text>
+<circle cx="494" cy="1210" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="494" y="1214.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">17</text>
+<line x1="1070" y1="1258" x2="470" y2="1258" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 481 1253 L 470 1258 L 481 1263" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="707.0" y="1234" width="126.0" height="17" fill="#FFFFFF"/>
+<text x="770.0" y="1246" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the steering report</text>
+<circle cx="1046" cy="1258" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1046" y="1262.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">18</text>
+<line x1="470" y1="1334" x2="170" y2="1334" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 181 1329 L 170 1334 L 181 1339" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="182.0" y="1282" width="276.0" height="45" fill="#FFFFFF"/>
+<text x="320.0" y="1294" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“All 5 challenges pass now. Your instruction</text>
+<text x="320.0" y="1308" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">passed 2 of 5. Round 3 reached 5, so the</text>
+<text x="320.0" y="1322" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">draft now uses its instruction.”</text>
+<circle cx="446" cy="1334" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="446" y="1338.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">19</text>
+<line x1="40" y1="1432" x2="1802" y2="1432" stroke="#BBBBBB" stroke-width="1"/>
+<text x="40" y="1460.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Key</text>
+<rect x="103" y="1448" width="52" height="28" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/><line x1="129" y1="1476" x2="129" y2="1488" stroke="#777777" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="167" y="1458" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A part of the product, and</text>
+<text x="167" y="1472" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">its time, which runs down</text>
+<rect x="350" y="1448" width="52" height="28" fill="#E9E9E9" stroke="#111111" stroke-width="1.4"/>
+<text x="414" y="1458" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not a part of</text>
+<text x="414" y="1472" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">the product</text>
+<line x1="530" y1="1462" x2="577" y2="1462" stroke="#111111" stroke-width="1.4"/>
+<polygon points="575,1457 586,1462 575,1467" fill="#111111"/>
+<rect x="552.0" y="1438" width="12.0" height="17" fill="#FFFFFF"/>
+<text x="558.0" y="1450" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="598" y="1458" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Asks, calls</text>
+<text x="598" y="1472" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">or sends</text>
+<line x1="700" y1="1462" x2="756" y2="1462" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 745 1457 L 756 1462 L 745 1467" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="722.0" y="1438" width="12.0" height="17" fill="#FFFFFF"/>
+<text x="728.0" y="1450" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="768" y="1458" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Answers</text>
+<rect x="858" y="1449" width="52" height="26" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="922" y="1458" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Something a participant</text>
+<text x="922" y="1472" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">does by itself</text>
+<circle cx="1096" cy="1462" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1096" y="1466.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">1</text>
+<text x="1116" y="1458" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The order</text>
+<text x="1116" y="1472" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">of the steps</text>
+<rect x="1222" y="1448" width="62" height="30" fill="none" stroke="#111111" stroke-width="1.2"/><path d="M 1222 1448 L 1268 1448 L 1268 1462 L 1260 1470 L 1222 1470 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1243" y="1463.0" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">loop</text>
+<text x="1296" y="1458" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The steps inside are repeated,</text>
+<text x="1296" y="1472" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">as the words in bold say</text>
+<rect x="1500" y="1448" width="62" height="30" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/><path d="M 1500 1448 L 1546 1448 L 1546 1462 L 1538 1470 L 1500 1470 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1521" y="1463.0" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">ref</text>
+<text x="1531.0" y="1467.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="1574" y="1458" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Steps that are drawn</text>
+<text x="1574" y="1472" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">in another diagram</text>
+<text x="103" y="1516" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">steering answers at once. The run goes on inside the server and does not need the view: a teammate who closes the conversation can ask later, and Claude reads the report with read-steering-report.</text>
+<text x="103" y="1530" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">poll-steering gives the view what read-steering-report gives Claude. The view asks every few seconds, by the same server setting as the schema UI. A view that is loaded again asks at once, so it shows the present state.</text>
+<text x="103" y="1544" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">One steering run at a time on the whole server. Until its turn comes, the run is in the state “waiting”, and the view says so. From step 4 on, a run is going on the service (FC-1, FC-3).</text>
+<text x="103" y="1558" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Step 14 shows nothing in the chat: Claude knows how the run ended when the teammate next writes. Step 16 is a message in the chat, and Claude answers it at once.</text>
+<text x="103" y="1572" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A run that is no longer kept: a newer run was started, the challenges were changed, or the service was deleted. poll-steering then says so, and why. The view shows “Replaced” with that reason, and no button.</text>
+<text x="103" y="1586" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: what the run does (FC-3, SD-09). A steering call that fails a check in step 3 is answered with the refusal, and no view opens (SD-10).</text>
+<text x="40" y="1622" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.34, sections 9.3, 9.4, 9.6, 9.7, 10.5, 10.6, 11.3 to 11.5, the build kit's flows.md (flows A5, B and J), build-reference.md and views-from-mockup.md, and diagrams DFD-2.6, FC-1, FC-3, CD-2, ER-1 and SD-01.</text>
+</svg>
