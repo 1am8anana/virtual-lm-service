@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="1446" viewBox="0 0 1740 1446" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
-<rect width="1740" height="1446" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="1460" viewBox="0 0 1740 1460" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1740" height="1460" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">ER-1  The data model</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">The tables behind the domain classes of CD-1, their keys, how their rows belong together, and what is removed when. Entity-relationship diagram, crow's foot notation. Draft 1.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">The tables behind the domain classes of CD-1, their keys, how their rows belong together, and what is removed when. Entity-relationship diagram, crow's foot notation. Accepted 2026-12-03.</text>
 <rect x="60" y="100" width="460" height="161" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><rect x="60" y="100" width="460" height="32" fill="#EFEFEF" stroke="#111111" stroke-width="1.6"/>
 <text x="290.0" y="121.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">proposal</text>
 <text x="72" y="150.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">PK</text>
@@ -251,5 +251,6 @@
 <text x="103" y="1366" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A JSON column holds a value that is always read and written in one piece: a schema, a challenge's input, an answer, a digest. The six reasons and the five endings are the ones of CD-1.</text>
 <text x="103" y="1380" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The database is SQLite, in one file on the server. Only the Store of CD-2 touches it, so another database can take its place later without a change to the other parts.</text>
 <text x="103" y="1394" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: the indexes, and the server's settings, which are not kept in the database.</text>
-<text x="40" y="1430.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.26, sections 5, 6.2, 7.5, 8.1, 8.3, 9.4, 9.7, 10.5, 11.6, the build kit's diagram-brief.md and implementation-brief.md, and diagrams DFD-1, DFD-2.1, FC-1, CD-1 and CD-2.</text>
+<text x="40" y="1430" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.26, sections 5, 6.2, 7.5, 8.1, 8.3, 9.4, 9.7, 10.5, 11.6, the build kit's diagram-brief.md and implementation-brief.md, and diagrams DFD-1, DFD-2.1, FC-1, CD-1 and CD-2.</text>
+<text x="40" y="1444" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What this diagram decided is in sections 7.5, 8.1, 8.3, 10.6 and 11.6 of v0.27.</text>
 </svg>

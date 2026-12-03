@@ -128,12 +128,13 @@ ROW_3 = validation_bottom + 96
 BOTTOM = ROW_3 + table_height(RESULT)
 NOTES = BOTTOM + 52
 
-d = ERDiagram(width=int(right(3) + 60), height=int(NOTES + 172 + 226))
+d = ERDiagram(width=int(right(3) + 60), height=int(NOTES + 172 + 240))
 
 d.text(40, 38, "ER-1  The data model", size=19, anchor="start", weight="bold")
 d.text(40, 59, "The tables behind the domain classes of CD-1, their keys, how "
        "their rows belong together, and what is removed when. "
-       "Entity-relationship diagram, crow's foot notation. Draft 1.",
+       "Entity-relationship diagram, crow's foot notation. "
+       "Accepted 2026-12-03.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- tables ---------------------------------------------------------------
@@ -286,11 +287,13 @@ key_text(103, key_y + 62, [
     "in the database.",
 ])
 
-d.text(40, key_y + 140,
-       "Sources: requirements v0.26, sections 5, 6.2, 7.5, 8.1, 8.3, 9.4, 9.7, "
-       "10.5, 11.6, the build kit's diagram-brief.md and "
-       "implementation-brief.md, and diagrams DFD-1, DFD-2.1, FC-1, CD-1 and "
-       "CD-2.",
-       size=11.5, anchor="start", fill="#444444")
+d.text(40, key_y + 140, [
+    "Sources: requirements v0.26, sections 5, 6.2, 7.5, 8.1, 8.3, 9.4, 9.7, "
+    "10.5, 11.6, the build kit's diagram-brief.md and "
+    "implementation-brief.md, and diagrams DFD-1, DFD-2.1, FC-1, CD-1 and "
+    "CD-2.",
+    "What this diagram decided is in sections 7.5, 8.1, 8.3, 10.6 and 11.6 "
+    "of v0.27.",
+], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))
