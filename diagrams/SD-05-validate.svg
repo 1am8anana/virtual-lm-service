@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1952" height="1544" viewBox="0 0 1952 1544" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
-<rect width="1952" height="1544" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1952" height="1558" viewBox="0 0 1952 1558" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1952" height="1558" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">SD-05  Validate</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens, step by step, when a teammate asks for a validation in review mode, and it finishes while the call is still waiting. UML sequence diagram. Draft 1.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens, step by step, when a teammate asks for a validation in review mode, and it finishes while the call is still waiting. UML sequence diagram. Accepted 2026-12-03.</text>
 <line x1="160" y1="148.0" x2="160" y2="1298" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="430" y1="148.0" x2="430" y2="1298" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="700" y1="148.0" x2="700" y2="1298" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
@@ -178,4 +178,5 @@
 <text x="103" y="1486" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Step 7 can also bring “no usable answer”. That challenge fails, and the validation goes on. Everything else that can go wrong, and the second try for a batch, is in FC-2.</text>
 <text x="103" y="1500" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: steps 6 to 12 inside a steering run, where the validation belongs to the run and verdicts from earlier rounds are kept (SD-09).</text>
 <text x="40" y="1536" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.31, sections 8.2 to 8.5, 10.5, 10.6, 11.1, 11.2, 11.4, the build kit's flows.md (flows A4 and I2), and diagrams DFD-2.5, FC-1, FC-2, CD-2, ER-1 and SD-04.</text>
+<text x="40" y="1550" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What this diagram decided is in sections 8.3, 8.5 and 10.5 of v0.32.</text>
 </svg>

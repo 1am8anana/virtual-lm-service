@@ -40,12 +40,12 @@ for step, gap in [
 
 BOTTOM = Y[16] + 50
 
-d = SequenceDiagram(width=int(D + HEAD_W / 2 + 60), height=int(BOTTOM + 246))
+d = SequenceDiagram(width=int(D + HEAD_W / 2 + 60), height=int(BOTTOM + 260))
 
 d.text(40, 38, "SD-05  Validate", size=19, anchor="start", weight="bold")
 d.text(40, 59, "What happens, step by step, when a teammate asks for a "
        "validation in review mode, and it finishes while the call is still "
-       "waiting. UML sequence diagram. Draft 1.",
+       "waiting. UML sequence diagram. Accepted 2026-12-03.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- lifelines ------------------------------------------------------------
@@ -187,6 +187,7 @@ d.text(40, key_y + 168, [
     "Sources: requirements v0.31, sections 8.2 to 8.5, 10.5, 10.6, 11.1, "
     "11.2, 11.4, the build kit's flows.md (flows A4 and I2), and diagrams "
     "DFD-2.5, FC-1, FC-2, CD-2, ER-1 and SD-04.",
+    "What this diagram decided is in sections 8.3, 8.5 and 10.5 of v0.32.",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))
