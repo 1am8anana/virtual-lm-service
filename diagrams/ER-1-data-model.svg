@@ -1,0 +1,255 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="1446" viewBox="0 0 1740 1446" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1740" height="1446" fill="#FFFFFF"/>
+<text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">ER-1  The data model</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">The tables behind the domain classes of CD-1, their keys, how their rows belong together, and what is removed when. Entity-relationship diagram, crow's foot notation. Draft 1.</text>
+<rect x="60" y="100" width="460" height="161" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><rect x="60" y="100" width="460" height="32" fill="#EFEFEF" stroke="#111111" stroke-width="1.6"/>
+<text x="290.0" y="121.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">proposal</text>
+<text x="72" y="150.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">PK</text>
+<text x="114" y="150.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">id</text>
+<text x="298" y="150.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">number</text>
+<text x="114" y="167.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">service_name</text>
+<text x="298" y="167.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text. Not a key: see the line</text>
+<text x="114" y="184.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">description</text>
+<text x="298" y="184.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text</text>
+<text x="114" y="201.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">request_schema</text>
+<text x="298" y="201.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">JSON Schema</text>
+<text x="114" y="218.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">response_schema</text>
+<text x="298" y="218.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">JSON Schema</text>
+<text x="114" y="235.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">unsaved_edits</text>
+<text x="298" y="235.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">JSON, or none</text>
+<text x="114" y="252.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">state</text>
+<text x="298" y="252.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">open, saved or replaced</text>
+<rect x="640" y="100" width="460" height="229" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><rect x="640" y="100" width="460" height="32" fill="#EFEFEF" stroke="#111111" stroke-width="1.6"/>
+<text x="870.0" y="121.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">service</text>
+<text x="652" y="150.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">PK</text>
+<text x="694" y="150.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">name</text>
+<text x="878" y="150.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text: task@project.version</text>
+<text x="694" y="167.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">description</text>
+<text x="878" y="167.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text</text>
+<text x="694" y="184.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">status</text>
+<text x="878" y="184.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">drafted, released or retired</text>
+<text x="694" y="201.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">request_schema</text>
+<text x="878" y="201.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">JSON Schema</text>
+<text x="694" y="218.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">response_schema</text>
+<text x="878" y="218.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">JSON Schema</text>
+<text x="694" y="235.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">instruction</text>
+<text x="878" y="235.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text, or none</text>
+<text x="694" y="252.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">instruction_written_by</text>
+<text x="878" y="252.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">user or steering</text>
+<text x="694" y="269.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">review_standard</text>
+<text x="878" y="269.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text, or none</text>
+<text x="694" y="286.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">review_standard_written_by</text>
+<text x="878" y="286.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">chat side or trainer</text>
+<text x="694" y="303.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">created_by</text>
+<text x="878" y="303.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">the teammate's name, as text</text>
+<text x="694" y="320.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">created_at</text>
+<text x="878" y="320.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">time</text>
+<rect x="60" y="425" width="460" height="127" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><rect x="60" y="425" width="460" height="32" fill="#EFEFEF" stroke="#111111" stroke-width="1.6"/>
+<text x="290.0" y="446.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">challenge</text>
+<text x="72" y="475.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">PK</text>
+<text x="114" y="475.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">id</text>
+<text x="298" y="475.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">number</text>
+<text x="72" y="492.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">FK</text>
+<text x="114" y="492.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">service_name</text>
+<text x="298" y="492.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">its service</text>
+<text x="114" y="509.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">number</text>
+<text x="298" y="509.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">1 to 100, in the order imported</text>
+<text x="114" y="526.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">input</text>
+<text x="298" y="526.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">JSON. Fits the request</text>
+<text x="114" y="543.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">expected_output</text>
+<text x="298" y="543.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">JSON. Fits the response</text>
+<rect x="640" y="425" width="460" height="263" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><rect x="640" y="425" width="460" height="32" fill="#EFEFEF" stroke="#111111" stroke-width="1.6"/>
+<text x="870.0" y="446.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">validation</text>
+<text x="652" y="475.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">PK</text>
+<text x="694" y="475.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">id</text>
+<text x="878" y="475.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">number</text>
+<text x="652" y="492.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">FK</text>
+<text x="694" y="492.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">report_of_service</text>
+<text x="878" y="492.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">filled for a validation report</text>
+<text x="652" y="509.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">FK</text>
+<text x="694" y="509.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">baseline_of_run</text>
+<text x="878" y="509.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">filled for a baseline</text>
+<text x="652" y="526.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">FK</text>
+<text x="694" y="526.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">validation_of_round</text>
+<text x="878" y="526.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">filled for a round's validation</text>
+<text x="694" y="543.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">state</text>
+<text x="878" y="543.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">running, finished or stopped</text>
+<text x="694" y="560.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">pass_criteria</text>
+<text x="878" y="560.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">exact match or review</text>
+<text x="694" y="577.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">instruction_tested</text>
+<text x="878" y="577.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text. A copy</text>
+<text x="694" y="594.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">review_standard_used</text>
+<text x="878" y="594.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text, or none. A copy</text>
+<text x="694" y="611.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">batches_done</text>
+<text x="878" y="611.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">number</text>
+<text x="694" y="628.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">batches_total</text>
+<text x="878" y="628.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">number</text>
+<text x="694" y="645.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">started_at</text>
+<text x="878" y="645.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">time</text>
+<text x="694" y="662.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">stopped_because</text>
+<text x="878" y="662.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text, or none</text>
+<text x="694" y="679.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">digest</text>
+<text x="878" y="679.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">JSON, or none</text>
+<rect x="1220" y="425" width="460" height="229" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><rect x="1220" y="425" width="460" height="32" fill="#EFEFEF" stroke="#111111" stroke-width="1.6"/>
+<text x="1450.0" y="446.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">steering_run</text>
+<text x="1232" y="475.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">PK</text>
+<text x="1274" y="475.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">id</text>
+<text x="1458" y="475.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">number</text>
+<text x="1232" y="492.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">FK</text>
+<text x="1274" y="492.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">service_name</text>
+<text x="1458" y="492.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">its service. One run for each</text>
+<text x="1274" y="509.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">state</text>
+<text x="1458" y="509.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">waiting, running or ended</text>
+<text x="1274" y="526.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">ending</text>
+<text x="1458" y="526.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">one of the five, or none</text>
+<text x="1274" y="543.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">pass_criteria</text>
+<text x="1458" y="543.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">exact match or review</text>
+<text x="1274" y="560.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">round_limit</text>
+<text x="1458" y="560.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">number</text>
+<text x="1274" y="577.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">knowledge</text>
+<text x="1458" y="577.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text, or none</text>
+<text x="1274" y="594.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">review_standard_used</text>
+<text x="1458" y="594.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text, or none. A copy</text>
+<text x="1274" y="611.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">starting_instruction</text>
+<text x="1458" y="611.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text, or none. A copy</text>
+<text x="1274" y="628.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">kept_round</text>
+<text x="1458" y="628.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">number. None: the starting one</text>
+<text x="1274" y="645.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">started_at</text>
+<text x="1458" y="645.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">time. Sets the waiting order</text>
+<rect x="60" y="784" width="460" height="212" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><rect x="60" y="784" width="460" height="32" fill="#EFEFEF" stroke="#111111" stroke-width="1.6"/>
+<text x="290.0" y="805.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">result</text>
+<text x="72" y="834.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">PK FK</text>
+<text x="114" y="834.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">validation_id</text>
+<text x="298" y="834.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">its validation</text>
+<text x="72" y="851.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">PK FK</text>
+<text x="114" y="851.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">challenge_id</text>
+<text x="298" y="851.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">its challenge</text>
+<text x="114" y="868.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">answer</text>
+<text x="298" y="868.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">JSON, or none</text>
+<text x="114" y="885.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">passed</text>
+<text x="298" y="885.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">yes or no</text>
+<text x="114" y="902.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">why</text>
+<text x="298" y="902.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">one of the six reasons</text>
+<text x="114" y="919.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">fields_that_differ</text>
+<text x="298" y="919.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">JSON list</text>
+<text x="114" y="936.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">review_verdict</text>
+<text x="298" y="936.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">pass or fail, or none</text>
+<text x="114" y="953.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">review_explanation</text>
+<text x="298" y="953.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text, 300 characters at most</text>
+<text x="114" y="970.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">review_failed_fields</text>
+<text x="298" y="970.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">JSON list, or none</text>
+<text x="114" y="987.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">review_standard_gap</text>
+<text x="298" y="987.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text, or none</text>
+<rect x="1220" y="784" width="460" height="144" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><rect x="1220" y="784" width="460" height="32" fill="#EFEFEF" stroke="#111111" stroke-width="1.6"/>
+<text x="1450.0" y="805.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">round</text>
+<text x="1232" y="834.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">PK</text>
+<text x="1274" y="834.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">id</text>
+<text x="1458" y="834.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">number</text>
+<text x="1232" y="851.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">FK</text>
+<text x="1274" y="851.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">run_id</text>
+<text x="1458" y="851.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">its steering run</text>
+<text x="1274" y="868.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">number</text>
+<text x="1458" y="868.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">1 up to the round limit</text>
+<text x="1274" y="885.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">instruction</text>
+<text x="1458" y="885.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text. Written by the trainer</text>
+<text x="1274" y="902.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">diagnosis</text>
+<text x="1458" y="902.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">JSON, or none</text>
+<text x="1274" y="919.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">step</text>
+<text x="1458" y="919.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">1 to 5: the step it has reached</text>
+<path d="M 520 176 L 640 176" fill="none" stroke="#111111" stroke-width="1.3" stroke-dasharray="6 4"/>
+<path d="M 520.0 169.0 L 533.0 176.0 L 520.0 183.0" fill="none" stroke="#111111" stroke-width="1.4"/><circle cx="538.0" cy="176.0" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<line x1="632.0" y1="183.0" x2="632.0" y2="169.0" stroke="#111111" stroke-width="1.4"/><circle cx="621.0" cy="176.0" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="580.0" y="150" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">is for the</text>
+<text x="580.0" y="164" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">name of</text>
+<path d="M 740.0 329 L 740.0 365 Q 740.0 373 732.0 373 L 298.0 373 Q 290.0 373 290.0 381 L 290.0 425" fill="none" stroke="#111111" stroke-width="1.3"/>
+<line x1="747.0" y1="337.0" x2="733.0" y2="337.0" stroke="#111111" stroke-width="1.4"/><line x1="747.0" y1="343.0" x2="733.0" y2="343.0" stroke="#111111" stroke-width="1.4"/>
+<path d="M 283.0 425.0 L 290.0 412.0 L 297.0 425.0" fill="none" stroke="#111111" stroke-width="1.4"/><circle cx="290.0" cy="407.0" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="304.0" y="395" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">its challenges, 100 at most</text>
+<path d="M 870.0 329 L 870.0 425" fill="none" stroke="#111111" stroke-width="1.3"/>
+<line x1="877.0" y1="337.0" x2="863.0" y2="337.0" stroke="#111111" stroke-width="1.4"/><line x1="877.0" y1="343.0" x2="863.0" y2="343.0" stroke="#111111" stroke-width="1.4"/>
+<line x1="863.0" y1="417.0" x2="877.0" y2="417.0" stroke="#111111" stroke-width="1.4"/><circle cx="870.0" cy="406.0" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="884.0" y="395" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">its validation report</text>
+<path d="M 1000.0 329 L 1000.0 365 Q 1000.0 373 1008.0 373 L 1442.0 373 Q 1450.0 373 1450.0 381 L 1450.0 425" fill="none" stroke="#111111" stroke-width="1.3"/>
+<line x1="1007.0" y1="337.0" x2="993.0" y2="337.0" stroke="#111111" stroke-width="1.4"/><line x1="1007.0" y1="343.0" x2="993.0" y2="343.0" stroke="#111111" stroke-width="1.4"/>
+<line x1="1443.0" y1="417.0" x2="1457.0" y2="417.0" stroke="#111111" stroke-width="1.4"/><circle cx="1450.0" cy="406.0" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="1464.0" y="395" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">its latest steering run</text>
+<path d="M 1220 501 L 1100 501" fill="none" stroke="#111111" stroke-width="1.3"/>
+<line x1="1212.0" y1="508.0" x2="1212.0" y2="494.0" stroke="#111111" stroke-width="1.4"/><line x1="1206.0" y1="508.0" x2="1206.0" y2="494.0" stroke="#111111" stroke-width="1.4"/>
+<line x1="1108.0" y1="494.0" x2="1108.0" y2="508.0" stroke="#111111" stroke-width="1.4"/><circle cx="1119.0" cy="501.0" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="1160.0" y="487.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">its baseline</text>
+<path d="M 1450.0 654 L 1450.0 784" fill="none" stroke="#111111" stroke-width="1.3"/>
+<line x1="1457.0" y1="662.0" x2="1443.0" y2="662.0" stroke="#111111" stroke-width="1.4"/><line x1="1457.0" y1="668.0" x2="1443.0" y2="668.0" stroke="#111111" stroke-width="1.4"/>
+<path d="M 1443.0 784.0 L 1450.0 771.0 L 1457.0 784.0" fill="none" stroke="#111111" stroke-width="1.4"/><circle cx="1450.0" cy="766.0" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="1464.0" y="754" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">its rounds, up to the round limit</text>
+<path d="M 1220 844 L 1008.0 844 Q 1000.0 844 1000.0 836 L 1000.0 688" fill="none" stroke="#111111" stroke-width="1.3"/>
+<line x1="1212.0" y1="851.0" x2="1212.0" y2="837.0" stroke="#111111" stroke-width="1.4"/><line x1="1206.0" y1="851.0" x2="1206.0" y2="837.0" stroke="#111111" stroke-width="1.4"/>
+<line x1="1007.0" y1="696.0" x2="993.0" y2="696.0" stroke="#111111" stroke-width="1.4"/><circle cx="1000.0" cy="707.0" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="1034.0" y="834" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">its validation, steps 3 and 4</text>
+<path d="M 740.0 688 L 740.0 896 Q 740.0 904 732.0 904 L 520 904" fill="none" stroke="#111111" stroke-width="1.3"/>
+<line x1="747.0" y1="696.0" x2="733.0" y2="696.0" stroke="#111111" stroke-width="1.4"/><line x1="747.0" y1="702.0" x2="733.0" y2="702.0" stroke="#111111" stroke-width="1.4"/>
+<path d="M 520.0 897.0 L 533.0 904.0 L 520.0 911.0" fill="none" stroke="#111111" stroke-width="1.4"/><circle cx="538.0" cy="904.0" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="548" y="894" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">its results, one for each challenge</text>
+<path d="M 290.0 552 L 290.0 784" fill="none" stroke="#111111" stroke-width="1.3"/>
+<line x1="297.0" y1="560.0" x2="283.0" y2="560.0" stroke="#111111" stroke-width="1.4"/><line x1="297.0" y1="566.0" x2="283.0" y2="566.0" stroke="#111111" stroke-width="1.4"/>
+<path d="M 283.0 784.0 L 290.0 771.0 L 297.0 784.0" fill="none" stroke="#111111" stroke-width="1.4"/><circle cx="290.0" cy="766.0" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="304.0" y="754" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">the results it has</text>
+<rect x="1220" y="100" width="460" height="172" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="1234" y="124.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Where the twelve classes of CD-1 are kept</text>
+<text x="1234" y="146.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Seven classes are a table each.</text>
+<text x="1234" y="162.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The other five are kept as columns of the row they</text>
+<text x="1246" y="178.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">belong to:</text>
+<text x="1234" y="194.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Schema: two columns of service, and two of proposal.</text>
+<text x="1234" y="210.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Instruction: two columns of service.</text>
+<text x="1234" y="226.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Review standard: two columns of service.</text>
+<text x="1234" y="242.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Digest: one column of validation.</text>
+<text x="1234" y="258.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Review: the four review columns of result.</text>
+<rect x="60" y="1048" width="795.0" height="172" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="74" y="1072.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">What is removed, and when</text>
+<text x="74" y="1094.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A draft is deleted: the service goes, with its challenges, its validation report and its</text>
+<text x="86" y="1110.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">steering run. Its proposals stay. A released or retired service is never deleted.</text>
+<text x="74" y="1126.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Challenges are imported, or are cleared by a saved spec: the earlier challenges go, and with</text>
+<text x="86" y="1142.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">them the validation report and the steering run. The instruction and the review standard stay.</text>
+<text x="74" y="1158.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">validate is called: the earlier validation report goes at once, with its results.</text>
+<text x="74" y="1174.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">steering is called: the earlier run goes at once, with its rounds, their validations and results.</text>
+<text x="74" y="1190.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A proposal is never removed. A saved or a replaced one stays, so that its view can still show</text>
+<text x="86" y="1206.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">how it ended.</text>
+<rect x="885.0" y="1048" width="795.0" height="172" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="899.0" y="1072.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Rules the lines cannot show</text>
+<text x="899.0" y="1094.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A validation has one owner: exactly one of its three FK columns is filled.</text>
+<text x="899.0" y="1110.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">One open proposal for each service name. A challenge's number is unique in its service.</text>
+<text x="899.0" y="1126.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A kept verdict is a copy. A result whose why is “earlier verdict kept” holds its own review</text>
+<text x="911.0" y="1142.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">columns. It is found by comparing the answer with the answers to the same challenge in the</text>
+<text x="911.0" y="1158.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">earlier validations of the run.</text>
+<text x="899.0" y="1174.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A run is going on a service while its steering run has not ended, or its validation report is</text>
+<text x="911.0" y="1190.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">running. After a restart, such a steering run is marked failed and such a report stopped.</text>
+<text x="899.0" y="1206.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">There is no table of teammates. created_by is the name that comes with the call.</text>
+<line x1="40" y1="1268" x2="1700" y2="1268" stroke="#BBBBBB" stroke-width="1"/>
+<text x="40" y="1296.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Key</text>
+<rect x="103" y="1282" width="52" height="34" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/><rect x="103" y="1282" width="52" height="12" fill="#EFEFEF" stroke="#111111" stroke-width="1.4"/>
+<text x="167" y="1294" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A table. One line for each column:</text>
+<text x="167" y="1308" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">its name, and what it holds</text>
+<text x="398" y="1295.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">PK</text>
+<text x="398" y="1309.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">FK</text>
+<text x="424" y="1294" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The key: it names one row of the table</text>
+<text x="424" y="1308" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Points to the key of a row in another table</text>
+<path d="M 700 1298 L 756 1298" fill="none" stroke="#111111" stroke-width="1.3"/>
+<line x1="748.0" y1="1305.0" x2="748.0" y2="1291.0" stroke="#111111" stroke-width="1.4"/><line x1="742.0" y1="1305.0" x2="742.0" y2="1291.0" stroke="#111111" stroke-width="1.4"/>
+<text x="768" y="1294" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Exactly one row</text>
+<text x="768" y="1308" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">at this end</text>
+<path d="M 888 1298 L 944 1298" fill="none" stroke="#111111" stroke-width="1.3"/>
+<line x1="936.0" y1="1305.0" x2="936.0" y2="1291.0" stroke="#111111" stroke-width="1.4"/><circle cx="925.0" cy="1298.0" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="956" y="1294" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">No row or one row</text>
+<text x="956" y="1308" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">at this end</text>
+<path d="M 1092 1298 L 1148 1298" fill="none" stroke="#111111" stroke-width="1.3"/>
+<path d="M 1148.0 1305.0 L 1135.0 1298.0 L 1148.0 1291.0" fill="none" stroke="#111111" stroke-width="1.4"/><circle cx="1130.0" cy="1298.0" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="1160" y="1294" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">No row, one row or</text>
+<text x="1160" y="1308" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">many at this end</text>
+<line x1="1306" y1="1298" x2="1362" y2="1298" stroke="#111111" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="1374" y="1294" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Matched by name. The service may not</text>
+<text x="1374" y="1308" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">exist yet, so the database cannot check it</text>
+<text x="103" y="1352" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Read a line from one table to the other, with the mark at the far end: a service has no challenge, one or many, and a challenge belongs to exactly one service.</text>
+<text x="103" y="1366" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A JSON column holds a value that is always read and written in one piece: a schema, a challenge's input, an answer, a digest. The six reasons and the five endings are the ones of CD-1.</text>
+<text x="103" y="1380" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The database is SQLite, in one file on the server. Only the Store of CD-2 touches it, so another database can take its place later without a change to the other parts.</text>
+<text x="103" y="1394" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: the indexes, and the server's settings, which are not kept in the database.</text>
+<text x="40" y="1430.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.26, sections 5, 6.2, 7.5, 8.1, 8.3, 9.4, 9.7, 10.5, 11.6, the build kit's diagram-brief.md and implementation-brief.md, and diagrams DFD-1, DFD-2.1, FC-1, CD-1 and CD-2.</text>
+</svg>
