@@ -27,7 +27,7 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | 15 | SD-03 | Sequence: import challenges | Accepted 2026-12-03 |
 | 16 | SD-04 | Sequence: call a service | Accepted 2026-12-03 |
 | 17 | SD-05 | Sequence: validate | Accepted 2026-12-03 |
-| 18 | SD-06 | Sequence: a validation that runs long | Not drawn yet |
+| 18 | SD-06 | Sequence: a validation that runs long | Draft 1 |
 | 19 | SD-07 | Sequence: the trainer writes a review standard | Not drawn yet |
 | 20 | SD-08 | Sequence: start and watch a steering run | Not drawn yet |
 | 21 | SD-09 | Sequence: one steering round | Not drawn yet |
@@ -100,6 +100,10 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 ## SD-05: validate
 
 ![SD-05, validate](SD-05-validate.svg)
+
+## SD-06: a validation that runs long
+
+![SD-06, a validation that runs long](SD-06-a-validation-that-runs-long.svg)
 
 ## How the diagrams are made
 

@@ -1,0 +1,206 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1674" height="1678" viewBox="0 0 1674 1678" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1674" height="1678" fill="#FFFFFF"/>
+<text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">SD-06  A validation that runs long</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens when a validation is not finished by the time validate has waited as long as it may, and how its report is read later. UML sequence diagram. Draft 1.</text>
+<line x1="176" y1="148.0" x2="176" y2="1432" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="506" y1="148.0" x2="506" y2="1432" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="836" y1="148.0" x2="836" y2="1432" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="1166" y1="148.0" x2="1166" y2="1432" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="1496" y1="148.0" x2="1496" y2="1432" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<rect x="58.0" y="96.0" width="236" height="52" fill="#E9E9E9" stroke="#111111" stroke-width="1.6"/>
+<text x="176" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Teammate</text>
+<text x="176" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">the user</text>
+<rect x="388.0" y="96.0" width="236" height="52" fill="#E9E9E9" stroke="#111111" stroke-width="1.6"/>
+<text x="506" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Conversation Claude</text>
+<text x="506" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">in the Claude desktop app</text>
+<rect x="718.0" y="96.0" width="236" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="836" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Server</text>
+<text x="836" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">the ways in, Operations, Call checks</text>
+<rect x="1048.0" y="96.0" width="236" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1166" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Validation</text>
+<text x="1166" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">one validation, as in FC-2</text>
+<rect x="1378.0" y="96.0" width="236" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="1496" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Store</text>
+<text x="1496" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">and the database</text>
+<line x1="176" y1="202" x2="497" y2="202" stroke="#111111" stroke-width="1.4"/>
+<polygon points="495,197 506,202 495,207" fill="#111111"/>
+<rect x="224.0" y="164" width="234.0" height="31" fill="#FFFFFF"/>
+<text x="341.0" y="176" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“Validate invoice-extract@finance.2.0</text>
+<text x="341.0" y="190" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">with review.” It has 100 challenges</text>
+<circle cx="200" cy="202" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="200" y="206.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">1</text>
+<line x1="506" y1="262" x2="827" y2="262" stroke="#111111" stroke-width="1.4"/>
+<polygon points="825,257 836,262 825,267" fill="#111111"/>
+<rect x="578.0" y="224" width="186.0" height="31" fill="#FFFFFF"/>
+<text x="671.0" y="236" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">validate</text>
+<text x="671.0" y="250" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">(name, pass criteria: review)</text>
+<circle cx="530" cy="262" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="530" y="266.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">2</text>
+<rect x="698.0" y="293.0" width="276" height="30" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="836" y="313.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">makes the checks of FC-1</text>
+<circle cx="698.0" cy="308" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="698.0" y="312.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">3</text>
+<line x1="836" y1="374" x2="1157" y2="374" stroke="#111111" stroke-width="1.4"/>
+<polygon points="1155,369 1166,374 1155,379" fill="#111111"/>
+<rect x="863.0" y="336" width="276.0" height="31" fill="#FFFFFF"/>
+<text x="1001.0" y="348" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">starts the validation, as in SD-05, step 4,</text>
+<text x="1001.0" y="362" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">and waits for it, for the fixed time at most</text>
+<circle cx="860" cy="374" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="860" y="378.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">4</text>
+<line x1="1166" y1="436" x2="1487" y2="436" stroke="#111111" stroke-width="1.4"/>
+<polygon points="1485,431 1496,436 1485,441" fill="#111111"/>
+<rect x="1199.0" y="398" width="264.0" height="31" fill="#FFFFFF"/>
+<text x="1331.0" y="410" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">removes the earlier validation report, and</text>
+<text x="1331.0" y="424" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">adds the new one, marked “running”</text>
+<circle cx="1190" cy="436" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1190" y="440.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">5</text>
+<rect x="1048.0" y="458" width="566" height="180" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/><path d="M 1048.0 458 L 1094.0 458 L 1094.0 472 L 1086.0 480 L 1048.0 480 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1069.0" y="473.0" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">ref</text>
+<text x="1331.0" y="531.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">SD-05, steps 6 to 12, go on meanwhile:</text>
+<text x="1331.0" y="545.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the worker answers the 100 challenges, one after another,</text>
+<text x="1331.0" y="559.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">and then the reviewers judge the answers that do not match.</text>
+<text x="1331.0" y="573.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">This takes longer than validate waits.</text>
+<rect x="698.0" y="470.0" width="276" height="44" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="836" y="490.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the fixed time is over, and the validation</text>
+<text x="836" y="504.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">has not finished: stops waiting for it</text>
+<circle cx="698.0" cy="492" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="698.0" y="496.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">6</text>
+<line x1="836" y1="554" x2="506" y2="554" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 517 549 L 506 554 L 517 559" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="521.0" y="516" width="300.0" height="31" fill="#FFFFFF"/>
+<text x="671.0" y="528" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“still running”: since when, and that the report</text>
+<text x="671.0" y="542" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">can be read with read-validation-report</text>
+<circle cx="812" cy="554" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="812" y="558.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">7</text>
+<line x1="506" y1="616" x2="176" y2="616" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 187 611 L 176 616 L 187 621" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="206.0" y="578" width="270.0" height="31" fill="#FFFFFF"/>
+<text x="341.0" y="590" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“The validation is still running. Ask me in</text>
+<text x="341.0" y="604" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">a moment and I'll read the report.”</text>
+<circle cx="482" cy="616" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="482" y="620.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">8</text>
+<line x1="1166" y1="690" x2="1487" y2="690" stroke="#111111" stroke-width="1.4"/>
+<polygon points="1485,685 1496,690 1485,695" fill="#111111"/>
+<rect x="1193.0" y="652" width="276.0" height="31" fill="#FFFFFF"/>
+<text x="1331.0" y="664" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">stores every result and the digest, and</text>
+<text x="1331.0" y="678" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">marks the report “finished” (SD-05, step 13)</text>
+<circle cx="1190" cy="690" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1190" y="694.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">9</text>
+<line x1="176" y1="748" x2="497" y2="748" stroke="#111111" stroke-width="1.4"/>
+<polygon points="495,743 506,748 495,753" fill="#111111"/>
+<rect x="296.0" y="724" width="90.0" height="17" fill="#FFFFFF"/>
+<text x="341.0" y="736" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“Is it done?”</text>
+<circle cx="200" cy="748" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="200" y="752.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">10</text>
+<line x1="506" y1="798" x2="827" y2="798" stroke="#111111" stroke-width="1.4"/>
+<polygon points="825,793 836,798 825,803" fill="#111111"/>
+<rect x="578.0" y="774" width="186.0" height="17" fill="#FFFFFF"/>
+<text x="671.0" y="786" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">read-validation-report (name)</text>
+<circle cx="530" cy="798" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="530" y="802.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">11</text>
+<line x1="836" y1="850" x2="1487" y2="850" stroke="#111111" stroke-width="1.4"/>
+<polygon points="1485,845 1496,850 1485,855" fill="#111111"/>
+<rect x="1034.0" y="826" width="264.0" height="17" fill="#FFFFFF"/>
+<text x="1166.0" y="838" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">reads the validation report of the service</text>
+<circle cx="860" cy="850" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="860" y="854.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">12</text>
+<line x1="1496" y1="896" x2="836" y2="896" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 847 891 L 836 896 L 847 901" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1085.0" y="872" width="162.0" height="17" fill="#FFFFFF"/>
+<text x="1166.0" y="884" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the report, and its state</text>
+<circle cx="1472" cy="896" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1472" y="900.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">13</text>
+<rect x="44.0" y="930" width="924.0" height="472" fill="none" stroke="#111111" stroke-width="1.2"/><path d="M 44.0 930 L 90.0 930 L 90.0 944 L 82.0 952 L 44.0 952 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="65.0" y="945.0" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">alt</text>
+<rect x="98.0" y="933" width="156.0" height="18" fill="#FFFFFF"/>
+<text x="104.0" y="946.0" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">the report is “finished”</text>
+<line x1="836" y1="992" x2="506" y2="992" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 517 987 L 506 992 L 517 997" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="602.0" y="968" width="138.0" height="17" fill="#FFFFFF"/>
+<text x="671.0" y="980" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the validation report</text>
+<circle cx="812" cy="992" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="812" y="996.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">14</text>
+<line x1="506" y1="1054" x2="176" y2="1054" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 187 1049 L 176 1054 L 187 1059" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="212.0" y="1016" width="258.0" height="31" fill="#FFFFFF"/>
+<text x="341.0" y="1028" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“62 of 100 challenges passed: 55 by exact</text>
+<text x="341.0" y="1042" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">match and 7 by review.” and a table</text>
+<circle cx="482" cy="1054" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="482" y="1058.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">15</text>
+<line x1="44.0" y1="1084" x2="968.0" y2="1084" stroke="#111111" stroke-width="1.2" stroke-dasharray="7 5"/>
+<rect x="98.0" y="1091" width="342.0" height="18" fill="#FFFFFF"/>
+<text x="104.0" y="1104.0" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">it is still “running”: the teammate asked before step 9</text>
+<line x1="836" y1="1152" x2="506" y2="1152" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 517 1147 L 506 1152 L 517 1157" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="569.0" y="1114" width="204.0" height="31" fill="#FFFFFF"/>
+<text x="671.0" y="1126" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“still running”: since when, and</text>
+<text x="671.0" y="1140" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">how many batches are done</text>
+<circle cx="812" cy="1152" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="812" y="1156.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">16</text>
+<line x1="506" y1="1214" x2="176" y2="1214" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 187 1209 L 176 1214 L 187 1219" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="224.0" y="1176" width="234.0" height="31" fill="#FFFFFF"/>
+<text x="341.0" y="1188" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“Not finished yet. The reviewers have</text>
+<text x="341.0" y="1202" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">judged 2 of 5 batches.”</text>
+<circle cx="482" cy="1214" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="482" y="1218.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">17</text>
+<line x1="44.0" y1="1244" x2="968.0" y2="1244" stroke="#111111" stroke-width="1.2" stroke-dasharray="7 5"/>
+<rect x="98.0" y="1251" width="240.0" height="18" fill="#FFFFFF"/>
+<text x="104.0" y="1264.0" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">it is “stopped”: step 9 did not happen</text>
+<line x1="836" y1="1312" x2="506" y2="1312" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 517 1307 L 506 1312 L 517 1317" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="605.0" y="1274" width="132.0" height="31" fill="#FFFFFF"/>
+<text x="671.0" y="1286" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“stopped”, and why.</text>
+<text x="671.0" y="1300" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">There are no results</text>
+<circle cx="812" cy="1312" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="812" y="1316.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">18</text>
+<line x1="506" y1="1374" x2="176" y2="1374" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 187 1369 L 176 1374 L 187 1379" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="212.0" y="1336" width="258.0" height="31" fill="#FFFFFF"/>
+<text x="341.0" y="1348" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“The validation stopped: the worker could</text>
+<text x="341.0" y="1362" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">not be reached. Shall I run it again?”</text>
+<circle cx="482" cy="1374" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="482" y="1378.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">19</text>
+<line x1="40" y1="1480" x2="1634" y2="1480" stroke="#BBBBBB" stroke-width="1"/>
+<text x="40" y="1508.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Key</text>
+<rect x="103" y="1496" width="52" height="28" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/><line x1="129" y1="1524" x2="129" y2="1536" stroke="#777777" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="167" y="1506" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A part of the product, and</text>
+<text x="167" y="1520" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">its time, which runs down</text>
+<rect x="336" y="1496" width="52" height="28" fill="#E9E9E9" stroke="#111111" stroke-width="1.4"/>
+<text x="400" y="1506" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not a part of</text>
+<text x="400" y="1520" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">the product</text>
+<line x1="498" y1="1510" x2="545" y2="1510" stroke="#111111" stroke-width="1.4"/>
+<polygon points="543,1505 554,1510 543,1515" fill="#111111"/>
+<rect x="520.0" y="1486" width="12.0" height="17" fill="#FFFFFF"/>
+<text x="526.0" y="1498" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="566" y="1506" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Asks, calls</text>
+<text x="566" y="1520" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">or sends</text>
+<line x1="650" y1="1510" x2="706" y2="1510" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 695 1505 L 706 1510 L 695 1515" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="672.0" y="1486" width="12.0" height="17" fill="#FFFFFF"/>
+<text x="678.0" y="1498" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="718" y="1506" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Answers</text>
+<rect x="788" y="1497" width="52" height="26" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="852" y="1506" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Something a participant</text>
+<text x="852" y="1520" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">does by itself</text>
+<circle cx="1012" cy="1510" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1012" y="1514.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">1</text>
+<text x="1032" y="1506" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The order</text>
+<text x="1032" y="1520" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">of the steps</text>
+<rect x="1124" y="1496" width="62" height="30" fill="none" stroke="#111111" stroke-width="1.2"/><path d="M 1124 1496 L 1170 1496 L 1170 1510 L 1162 1518 L 1124 1518 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1145" y="1511.0" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">alt</text>
+<text x="1198" y="1506" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Only one of the cases happens.</text>
+<text x="1198" y="1520" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Each case is named in bold</text>
+<rect x="1392" y="1496" width="62" height="30" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/><path d="M 1392 1496 L 1438 1496 L 1438 1510 L 1430 1518 L 1392 1518 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1413" y="1511.0" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">ref</text>
+<text x="1423.0" y="1515.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="1466" y="1506" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Steps that are drawn</text>
+<text x="1466" y="1520" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">in another diagram</text>
+<text x="103" y="1564" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The fixed time that validate waits is a server setting, safely under the 240 seconds that Claude allows one tool call. After step 7 the validation goes on inside the server, with nobody waiting for it.</text>
+<text x="103" y="1578" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Nobody is told when a long validation finishes. It has no view, and the server cannot write into the chat. The teammate asks, and Claude reads the report.</text>
+<text x="103" y="1592" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">From step 5 until the report is finished or stopped, a run is going on the service. Reads and calls are allowed. Everything else is refused, a second validate too (FC-1).</text>
+<text x="103" y="1606" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A validation cannot be stopped early. It ends by itself: finished, or stopped because the worker or a reviewer could not be reached, or because the server restarted (FC-2, ER-1).</text>
+<text x="103" y="1620" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">read-validation-report has a fourth answer: the service has no validation report. It was never validated, or its challenges were imported or cleared since.</text>
+<text x="103" y="1634" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: what goes on inside the validation (SD-05), and a validation inside a steering run, which no call waits for (SD-09).</text>
+<text x="40" y="1670" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.32, sections 8.3, 10.5, 11.2 to 11.4, 11.6, the build kit's flows.md (flow M), and diagrams DFD-2.5, FC-1, FC-2, CD-2, ER-1 and SD-05.</text>
+</svg>
