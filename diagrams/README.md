@@ -20,7 +20,7 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | 8 | FC-3 | Flowchart: one prompt-steering run | Accepted 2026-12-03 |
 | 9 | UC-1 | Use cases | Accepted 2026-12-03 |
 | 10 | CD-1 | Class diagram: domain classes | Accepted 2026-12-03 |
-| 11 | CD-2 | Class diagram: the server's parts | Not drawn yet |
+| 11 | CD-2 | Class diagram: the server's parts | Draft 1 |
 | 12 | ER-1 | Entity-relationship diagram: data model | Not drawn yet |
 | 13 | SD-01 | Sequence: propose and save a spec | Not drawn yet |
 | 14 | SD-02 | Sequence: type in the view, then ask Claude | Not drawn yet |
@@ -72,6 +72,10 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 ## CD-1: domain classes
 
 ![CD-1, domain classes](CD-1-domain-classes.svg)
+
+## CD-2: the server's parts
+
+![CD-2, the server's parts](CD-2-the-servers-parts.svg)
 
 ## How the diagrams are made
 

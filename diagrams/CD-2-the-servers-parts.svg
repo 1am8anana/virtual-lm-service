@@ -1,0 +1,241 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1688" height="1930" viewBox="0 0 1688 1930" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1688" height="1930" fill="#FFFFFF"/>
+<text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">CD-2  The server's parts</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">The parts the product is built from, what each one does, and which part calls which. UML class diagram. Draft 1.</text>
+<rect x="72" y="88" width="1158" height="242" rx="10" fill="#FAFAFA" stroke="#777777" stroke-width="1.3"/>
+<text x="90" y="113.0" font-size="14" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">In the Claude desktop app</text>
+<rect x="476" y="130" width="736" height="182" rx="10" fill="#FFFFFF" stroke="#777777" stroke-width="1.3"/>
+<text x="494" y="155.0" font-size="14" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">The two views of the MCP App</text>
+<rect x="494" y="170" width="300" height="124" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="494" y1="218" x2="794" y2="218" stroke="#111111" stroke-width="1.2"/>
+<text x="644.0" y="192.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Schema UI</text>
+<text x="644.0" y="208.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">opened by write-spec</text>
+<text x="506" y="237.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">shows a proposed spec as fields</text>
+<text x="506" y="253.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">lets the teammate type and change them</text>
+<text x="506" y="269.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">sends unsaved edits as they are typed</text>
+<text x="506" y="285.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">saves when Save schema is pressed</text>
+<rect x="894" y="170" width="300" height="124" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="894" y1="218" x2="1194" y2="218" stroke="#111111" stroke-width="1.2"/>
+<text x="1044.0" y="192.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Steering progress view</text>
+<text x="1044.0" y="208.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">opened by steering</text>
+<text x="906" y="237.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">asks for the run's state again and again</text>
+<text x="906" y="253.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">shows waiting, the steps before round 1,</text>
+<text x="920" y="269.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">the rounds and the ending</text>
+<text x="906" y="285.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">offers “Explain this result”</text>
+<rect x="94" y="200" width="300" height="64" fill="#E9E9E9" stroke="#111111" stroke-width="1.2"/>
+<text x="244.0" y="229.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">The conversation Claude</text>
+<text x="244.0" y="246.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">asks on the teammate's behalf</text>
+<rect x="1294" y="200" width="300" height="64" fill="#E9E9E9" stroke="#111111" stroke-width="1.2"/>
+<text x="1444.0" y="229.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">An HTTP client</text>
+<text x="1444.0" y="246.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">such as Postman or cURL</text>
+<rect x="50" y="388" width="1588" height="1154" rx="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.3"/>
+<text x="844.0" y="415.0" font-size="15" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">The server: one process</text>
+<rect x="72" y="434" width="1544" height="200" rx="10" fill="#FAFAFA" stroke="#777777" stroke-width="1.3"/>
+<text x="90" y="459.0" font-size="14" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">The ways in</text>
+<rect x="72" y="1304" width="1544" height="216" rx="10" fill="#FAFAFA" stroke="#777777" stroke-width="1.3"/>
+<text x="90" y="1329.0" font-size="14" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">The ways out</text>
+<rect x="94" y="474" width="300" height="140" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="94" y1="522" x2="394" y2="522" stroke="#111111" stroke-width="1.2"/>
+<text x="244.0" y="496.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Tools</text>
+<text x="244.0" y="512.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">MCP: what the conversation Claude can call</text>
+<text x="106" y="541.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">the 15 tools of UC-1</text>
+<text x="106" y="557.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">turns a tool call into one operation</text>
+<text x="106" y="573.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">turns the outcome into the tool's answer:</text>
+<text x="120" y="589.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">words for Claude, data for a view</text>
+<text x="106" y="605.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">write-spec and steering open a view</text>
+<rect x="494" y="474" width="300" height="140" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="494" y1="522" x2="794" y2="522" stroke="#111111" stroke-width="1.2"/>
+<text x="644.0" y="496.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">View-only tools</text>
+<text x="644.0" y="512.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">MCP: what only a view can call</text>
+<text x="506" y="541.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">hidden from the conversation Claude</text>
+<text x="506" y="557.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">three calls: Save schema, keep unsaved</text>
+<text x="520" y="573.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">edits, and poll a steering run</text>
+<text x="506" y="589.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">turns each call into one operation</text>
+<text x="506" y="605.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">turns the outcome into data for the view</text>
+<rect x="894" y="474" width="300" height="140" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="894" y1="522" x2="1194" y2="522" stroke="#111111" stroke-width="1.2"/>
+<text x="1044.0" y="496.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">UI resources</text>
+<text x="1044.0" y="512.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">MCP: the pages of the two views</text>
+<text x="906" y="541.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">one page for each view,</text>
+<text x="920" y="557.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">a single HTML file each</text>
+<text x="906" y="573.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">linked from the tool that opens the view</text>
+<text x="906" y="589.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">holds no data and makes no checks</text>
+<text x="906" y="605.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">calls no other part</text>
+<rect x="1294" y="474" width="300" height="140" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="1294" y1="522" x2="1594" y2="522" stroke="#111111" stroke-width="1.2"/>
+<text x="1444.0" y="496.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">HTTP endpoint</text>
+<text x="1444.0" y="512.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">plain HTTP, for testing</text>
+<text x="1306" y="541.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">POST /services/{name}</text>
+<text x="1306" y="557.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">turns a request into the operation</text>
+<text x="1320" y="573.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">“use a service”, the same one that</text>
+<text x="1320" y="589.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">call-service is turned into</text>
+<text x="1306" y="605.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">turns the outcome into JSON</text>
+<rect x="94" y="692" width="1500" height="108" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="94" y1="740" x2="1594" y2="740" stroke="#111111" stroke-width="1.2"/>
+<text x="844.0" y="714.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Operations</text>
+<text x="844.0" y="730.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">what a call does, whichever way it came in. Processes 1, 2 and 3 of DFD-1 are done here</text>
+<text x="106.0" y="759.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">one operation for each thing a call can ask for</text>
+<text x="106.0" y="775.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">first asks Call checks if the call may go ahead,</text>
+<text x="120.0" y="791.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">and answers with the refusal when it may not</text>
+<text x="606.0" y="759.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">does the simple work itself: the spec and its proposals,</text>
+<text x="620.0" y="775.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">the instruction, the challenges, the review standard,</text>
+<text x="620.0" y="791.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">release, retire and delete, and every read</text>
+<text x="1106.0" y="759.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">hands on the rest: using a service, validating, steering,</text>
+<text x="1120.0" y="775.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">and a review standard that the trainer is to write</text>
+<text x="1106.0" y="791.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">lets validate wait a fixed time, then says “still running”</text>
+<rect x="94" y="880" width="300" height="172" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="94" y1="928" x2="394" y2="928" stroke="#111111" stroke-width="1.2"/>
+<text x="244.0" y="902.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Call checks</text>
+<text x="244.0" y="918.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">the lifecycle rules. Inside: FC-1</text>
+<text x="106" y="947.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">makes the checks in their fixed order</text>
+<text x="106" y="963.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">knows which status allows which call</text>
+<text x="106" y="979.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">sees if a run is going on the service</text>
+<text x="106" y="995.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">checks what the service has, and what</text>
+<text x="120" y="1011.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">the call carries</text>
+<text x="106" y="1027.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">answers “go ahead”, or the refusal with</text>
+<text x="120" y="1043.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">its reason and the next step</text>
+<rect x="494" y="880" width="300" height="172" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="494" y1="928" x2="794" y2="928" stroke="#111111" stroke-width="1.2"/>
+<text x="644.0" y="902.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Steering engine</text>
+<text x="644.0" y="918.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">process 6 of DFD-1. Inside: FC-3, DFD-2.6</text>
+<text x="506" y="947.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">carries a steering run in the background</text>
+<text x="506" y="963.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">lets one run go at a time on the server,</text>
+<text x="520" y="979.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">and the others wait their turn</text>
+<text x="506" y="995.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">saves every step to the steering report</text>
+<text x="506" y="1011.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">chooses the ending, and the instruction</text>
+<text x="520" y="1027.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">that the draft keeps</text>
+<text x="506" y="1043.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">after a restart, marks a cut-off run failed</text>
+<rect x="894" y="880" width="300" height="156" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="894" y1="928" x2="1194" y2="928" stroke="#111111" stroke-width="1.2"/>
+<text x="1044.0" y="902.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Validation</text>
+<text x="1044.0" y="918.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">process 5 of DFD-1. Inside: FC-2, DFD-2.5</text>
+<text x="906" y="947.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">tests an instruction on every challenge</text>
+<text x="906" y="963.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">compares each answer with what is expected</text>
+<text x="906" y="979.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">keeps the earlier verdicts it is handed</text>
+<text x="906" y="995.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">splits what needs review into batches</text>
+<text x="906" y="1011.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">builds the digest</text>
+<text x="906" y="1027.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">one logic for validate, baseline and round</text>
+<rect x="1294" y="880" width="300" height="172" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="1294" y1="928" x2="1594" y2="928" stroke="#111111" stroke-width="1.2"/>
+<text x="1444.0" y="902.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Run a service</text>
+<text x="1444.0" y="918.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">process 4 of DFD-1. The one core function</text>
+<text x="1306" y="947.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">one request in, one answer out</text>
+<text x="1306" y="963.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">is handed the spec, the instruction and</text>
+<text x="1320" y="979.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">the request, and keeps nothing</text>
+<text x="1306" y="995.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">sends them on to the worker</text>
+<text x="1306" y="1011.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">checks the worker's answer against</text>
+<text x="1320" y="1027.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">the response schema</text>
+<text x="1306" y="1043.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">one logic for call-service, HTTP, validation</text>
+<rect x="494" y="1120" width="300" height="140" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="494" y1="1168" x2="794" y2="1168" stroke="#111111" stroke-width="1.2"/>
+<text x="644.0" y="1142.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Trainer</text>
+<text x="644.0" y="1158.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">a role the Claude API plays. Inside: DFD-2.6</text>
+<text x="506" y="1187.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">three jobs: writes a review standard,</text>
+<text x="520" y="1203.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">writes an instruction, diagnoses a round</text>
+<text x="506" y="1219.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">builds what the Claude API is sent</text>
+<text x="506" y="1235.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">starts every call fresh</text>
+<text x="506" y="1251.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">tries a call twice at most</text>
+<rect x="894" y="1120" width="300" height="140" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="894" y1="1168" x2="1194" y2="1168" stroke="#111111" stroke-width="1.2"/>
+<text x="1044.0" y="1142.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Reviewers</text>
+<text x="1044.0" y="1158.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">a role the Claude API plays. Inside: FC-2</text>
+<text x="906" y="1187.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">judges one batch of up to 10 challenges</text>
+<text x="920" y="1203.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">against the review standard</text>
+<text x="906" y="1219.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">builds what the Claude API is sent</text>
+<text x="906" y="1235.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">makes the six checks on the answer</text>
+<text x="906" y="1251.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">tries a batch twice at most</text>
+<rect x="94" y="1344" width="300" height="140" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><rect x="94" y="1344" width="300" height="48" fill="#FFF1CC" stroke="#111111" stroke-width="1.6"/><line x1="94" y1="1392" x2="394" y2="1392" stroke="#111111" stroke-width="1.2"/>
+<text x="244.0" y="1366.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Store</text>
+<text x="244.0" y="1382.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">the only way to the database</text>
+<text x="106" y="1411.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">keeps all that CD-1 lists: services, specs,</text>
+<text x="120" y="1427.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">proposals, instructions, challenges,</text>
+<text x="120" y="1443.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">review standards, reports and runs</text>
+<text x="106" y="1459.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">saves a change whole, or not at all</text>
+<text x="106" y="1475.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">hides which database is used (ER-1)</text>
+<rect x="494" y="1344" width="700" height="108" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="494" y1="1392" x2="1194" y2="1392" stroke="#111111" stroke-width="1.2"/>
+<text x="844.0" y="1366.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Claude API client</text>
+<text x="844.0" y="1382.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">the only way to the Claude API</text>
+<text x="506.0" y="1411.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">sends one call and waits for its answer</text>
+<text x="506.0" y="1427.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">takes the API key and the model names from</text>
+<text x="520.0" y="1443.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">the server's settings</text>
+<text x="856.0" y="1411.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">tells apart: not reached, ended normally,</text>
+<text x="870.0" y="1427.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">cut off, refused</text>
+<text x="856.0" y="1443.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">keeps nothing between calls</text>
+<rect x="1294" y="1344" width="300" height="156" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="1294" y1="1392" x2="1594" y2="1392" stroke="#111111" stroke-width="1.2"/>
+<text x="1444.0" y="1366.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Worker client</text>
+<text x="1444.0" y="1382.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">the only way to the worker</text>
+<text x="1306" y="1411.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">sends one request with the response schema</text>
+<text x="1306" y="1427.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">lets through only as many requests at once</text>
+<text x="1320" y="1443.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">as the worker can take. The others wait</text>
+<text x="1306" y="1459.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">tells apart: not reached, too late,</text>
+<text x="1320" y="1475.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">cut off, answered</text>
+<text x="1306" y="1491.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">takes the worker's address from the settings</text>
+<rect x="94" y="1596" width="300" height="58" fill="#E9E9E9" stroke="#111111" stroke-width="1.2"/>
+<text x="244.0" y="1622.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Database</text>
+<text x="244.0" y="1639.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">which one is chosen with ER-1</text>
+<rect x="694.0" y="1596" width="300" height="58" fill="#E9E9E9" stroke="#111111" stroke-width="1.2"/>
+<text x="844.0" y="1622.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Claude API</text>
+<text x="844.0" y="1639.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">plays the trainer and the reviewers</text>
+<rect x="1294" y="1596" width="300" height="58" fill="#E9E9E9" stroke="#111111" stroke-width="1.2"/>
+<text x="1444.0" y="1622.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Worker</text>
+<text x="1444.0" y="1639.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">the open-weight model on llama-cpp</text>
+<path d="M 244.0 264 L 244.0 474" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 239.0 463.0 L 244.0 474 L 249.0 463.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 644.0 312 L 644.0 474" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 639.0 463.0 L 644.0 474 L 649.0 463.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1044.0 312 L 1044.0 474" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 1039.0 463.0 L 1044.0 474 L 1049.0 463.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1444.0 264 L 1444.0 474" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 1439.0 463.0 L 1444.0 474 L 1449.0 463.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="253.0" y="364" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">calls the tools</text>
+<text x="653.0" y="364" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">the views call</text>
+<text x="1053.0" y="364" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">the views are loaded from</text>
+<text x="1453.0" y="364" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">sends a request</text>
+<path d="M 244.0 614 L 244.0 692" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 239.0 681.0 L 244.0 692 L 249.0 681.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 644.0 614 L 644.0 692" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 639.0 681.0 L 644.0 692 L 649.0 681.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1444.0 614 L 1444.0 692" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 1439.0 681.0 L 1444.0 692 L 1449.0 681.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 244.0 800 L 244.0 880" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 239.0 869.0 L 244.0 880 L 249.0 869.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="253.0" y="838" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">for every call, first</text>
+<path d="M 644.0 800 L 644.0 880" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 639.0 869.0 L 644.0 880 L 649.0 869.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="653.0" y="838" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">for steering</text>
+<path d="M 1044.0 800 L 1044.0 880" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 1039.0 869.0 L 1044.0 880 L 1049.0 869.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1053.0" y="838" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">for validate</text>
+<path d="M 1444.0 800 L 1444.0 880" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 1439.0 869.0 L 1444.0 880 L 1449.0 869.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1453.0" y="838" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">for call-service and HTTP</text>
+<path d="M 444 800 L 444 1188 Q 444 1196 452 1196 L 494 1196" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 483.0 1201.0 L 494 1196 L 483.0 1191.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="434" y="1170" font-size="12" text-anchor="end" font-weight="normal" font-style="italic" fill="#111111">for write-review-standard</text>
+<text x="434" y="1185" font-size="12" text-anchor="end" font-weight="normal" font-style="italic" fill="#111111">with no text</text>
+<path d="M 794 964 L 894 964" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 883.0 969.0 L 894 964 L 883.0 959.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="844.0" y="941" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">the baseline,</text>
+<text x="844.0" y="955" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">each round</text>
+<path d="M 1194 964 L 1294 964" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 1283.0 969.0 L 1294 964 L 1283.0 959.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1244.0" y="941" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">each</text>
+<text x="1244.0" y="955" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">challenge</text>
+<path d="M 644.0 1052 L 644.0 1120" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 639.0 1109.0 L 644.0 1120 L 649.0 1109.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="653.0" y="1090" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">its three jobs</text>
+<path d="M 1044.0 1036 L 1044.0 1120" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 1039.0 1109.0 L 1044.0 1120 L 1049.0 1109.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1053.0" y="1074" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">each batch</text>
+<path d="M 1444.0 1052 L 1444.0 1344" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 1439.0 1333.0 L 1444.0 1344 L 1449.0 1333.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1453.0" y="1090" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">the request</text>
+<path d="M 644.0 1260 L 644.0 1344" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 639.0 1333.0 L 644.0 1344 L 649.0 1333.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1044.0 1260 L 1044.0 1344" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 1039.0 1333.0 L 1044.0 1344 L 1049.0 1333.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 244.0 1484 L 244.0 1596" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 239.0 1585.0 L 244.0 1596 L 249.0 1585.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 844.0 1452 L 844.0 1596" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 839.0 1585.0 L 844.0 1596 L 849.0 1585.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1444.0 1500 L 1444.0 1596" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 1439.0 1585.0 L 1444.0 1596 L 1449.0 1585.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 110 800 L 214 800 L 214 813 Q 214 821 206 821 L 118 821 Q 110 821 110 813 Z" fill="#FFF1CC" stroke="#111111" stroke-width="1.2"/>
+<text x="162.0" y="814.5" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">uses the Store</text>
+<path d="M 110 1052 L 214 1052 L 214 1065 Q 214 1073 206 1073 L 118 1073 Q 110 1073 110 1065 Z" fill="#FFF1CC" stroke="#111111" stroke-width="1.2"/>
+<text x="162.0" y="1066.5" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">uses the Store</text>
+<path d="M 510 1052 L 614 1052 L 614 1065 Q 614 1073 606 1073 L 518 1073 Q 510 1073 510 1065 Z" fill="#FFF1CC" stroke="#111111" stroke-width="1.2"/>
+<text x="562.0" y="1066.5" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">uses the Store</text>
+<path d="M 910 1036 L 1014 1036 L 1014 1049 Q 1014 1057 1006 1057 L 918 1057 Q 910 1057 910 1049 Z" fill="#FFF1CC" stroke="#111111" stroke-width="1.2"/>
+<text x="962.0" y="1050.5" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">uses the Store</text>
+<line x1="40" y1="1702" x2="1648" y2="1702" stroke="#BBBBBB" stroke-width="1"/>
+<text x="40" y="1730.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Key</text>
+<rect x="103" y="1716" width="52" height="34" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/><line x1="103" y1="1728" x2="155" y2="1728" stroke="#111111" stroke-width="1"/>
+<text x="167" y="1728" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A part of the product.</text>
+<text x="167" y="1742" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Under its name, what it does</text>
+<rect x="372" y="1718" width="52" height="28" fill="#E9E9E9" stroke="#111111" stroke-width="1.2"/>
+<text x="436" y="1728" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not a part of the product:</text>
+<text x="436" y="1742" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">the product talks to it</text>
+<path d="M 622 1732 L 674 1732" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M 663.0 1737.0 L 674 1732 L 663.0 1727.0" fill="none" stroke="#111111" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="686" y="1728" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Calls: the part at the start calls the part</text>
+<text x="686" y="1742" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">at the arrow, and never the other way</text>
+<path d="M 944 1721 L 1048 1721 L 1048 1734 Q 1048 1742 1040 1742 L 952 1742 Q 944 1742 944 1734 Z" fill="#FFF1CC" stroke="#111111" stroke-width="1.2"/>
+<text x="996.0" y="1735.5" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">uses the Store</text>
+<text x="1060" y="1728" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Reads and writes what is kept, through the</text>
+<text x="1060" y="1742" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Store. These lines are not drawn</text>
+<rect x="1352" y="1718" width="52" height="28" rx="7" fill="#FAFAFA" stroke="#777777" stroke-width="1.3"/>
+<text x="1416" y="1728" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Parts that belong together. A line from</text>
+<text x="1416" y="1742" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">the two views stands for both of them</text>
+<text x="103" y="1786" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Read it from the top. A call comes in through one of the ways in and becomes an operation. The operation asks Call checks, and then does the work itself or hands it on. No part calls a part above it.</text>
+<text x="103" y="1800" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The ways in hold no rules. So a rule in Call checks holds for a tool, for a view-only tool and for the HTTP endpoint alike, and Save schema passes the same checks as write-spec.</text>
+<text x="103" y="1814" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Run a service, the Trainer and the Reviewers are handed all they need and keep nothing, so they carry no mark. Each can be tested with a stand-in for the part it calls.</text>
+<text x="103" y="1828" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A steering run saves an instruction and validates it through the same two parts that write-instruction and validate go through: the Store and Validation.</text>
+<text x="103" y="1842" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A steering run, and a validation that outlasts the wait of validate, go on inside the server after the call has answered. There is no second process.</text>
+<text x="103" y="1856" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: the server's settings, small helpers such as the check of JSON against a schema, how the desktop app reaches the server (requirements, section 10.4), and the order in which things happen (the sequence diagrams).</text>
+<text x="40" y="1892.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.25, sections 6.3, 6.4, 7.5, 8.3, 8.5, 9.4, 9.7, 10.3, 11.1, 11.4, 11.5, 11.7, the build kit's diagram-brief.md, implementation-brief.md and worker-endpoint/README.md, and diagrams DFD-1, FC-1, FC-2, FC-3, UC-1 and CD-1.</text>
+</svg>
