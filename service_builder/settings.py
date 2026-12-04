@@ -23,6 +23,7 @@ class Settings:
     claude_time_limit_seconds: float = 110.0
     most_results_for_one_reviewer: int = 10
     longest_explanation: int = 300
+    default_round_limit: int = 3
 
 
 def load_env_file(path: Path = ENV_FILE) -> None:
@@ -59,4 +60,5 @@ def read_settings() -> Settings:
             os.environ.get("VAS_MOST_RESULTS_FOR_ONE_REVIEWER", defaults.most_results_for_one_reviewer)
         ),
         longest_explanation=int(os.environ.get("VAS_LONGEST_EXPLANATION", defaults.longest_explanation)),
+        default_round_limit=int(os.environ.get("VAS_DEFAULT_ROUND_LIMIT", defaults.default_round_limit)),
     )

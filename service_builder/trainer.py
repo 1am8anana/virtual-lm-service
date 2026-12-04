@@ -1,14 +1,16 @@
 import json
 from dataclasses import dataclass
 
-from service_builder import claude_api_client
+from service_builder import claude_api_client, schemas
 from service_builder.claude_api_client import ClaudeApiClient, ClaudeReply
 
 ROLE = "trainer"
 
-RULES_FOR_A_REVIEW_STANDARD = """You write the review standard of a virtual API service.
+WHAT_A_SERVICE_IS = """A virtual service answers one request with one response. Its answers come from a small language model, the worker, that follows an instruction. The service is tested on challenges: each challenge has an input and an expected output."""
 
-A virtual service answers one request with one response. Its answers come from a small language model that follows an instruction. The service is tested on challenges: each challenge has an input and an expected output. When an answer does not equal the expected output exactly, reviewers judge it against the review standard, and nothing else.
+RULES_FOR_A_REVIEW_STANDARD = f"""You write the review standard of a virtual API service.
+
+{WHAT_A_SERVICE_IS} When an answer does not equal the expected output exactly, reviewers judge it against the review standard, and nothing else.
 
 Write the review standard: a description of which differences from the expected output are acceptable, and which are not.
 
@@ -19,15 +21,73 @@ Write the review standard: a description of which differences from the expected 
 - Write for a reviewer who sees only the standard, the response fields, and one challenge with its result. Be specific enough that two reviewers reach the same verdict.
 - Use plain sentences or a short list, in 300 words at most."""
 
+RULES_FOR_AN_INSTRUCTION = f"""You write the instruction of a virtual API service.
+
+{WHAT_A_SERVICE_IS}
+
+The worker is given two things only: your instruction, and one request. It is not shown the response fields, the challenges, the knowledge or the review standard. The response fields only limit what it can write. So the instruction must say everything the worker needs to know.
+
+Write the instruction that makes the worker give the expected output for every challenge.
+
+- Say what the task is, what each field of the response means, and which values it can take.
+- Give the rules that decide between the values. Draw them from the challenges and from the knowledge.
+- Write rules that hold for requests like these, not only for these. Do not list the challenges or their expected outputs in the instruction.
+- The worker is small. Use short, plain sentences and a clear order.
+- When a review standard is given, a result is judged against it, so aim at what the standard asks for.
+- You are given the record of the earlier rounds: each instruction, how many challenges it passed, and what was found. Build on what worked, change what the last diagnosis found, and do not repeat an instruction that was tried.
+
+Reply with the full text of the new instruction."""
+
+RULES_FOR_A_DIAGNOSIS = f"""You diagnose one round of prompt-steering for a virtual API service.
+
+{WHAT_A_SERVICE_IS}
+
+The worker is given two things only: the instruction, and one request. You are given the instruction of this round and the digest of its validation: how many challenges passed, and for each failed challenge why it failed and in which fields.
+
+Say why the worker passed or failed, challenge by challenge, so that the next instruction can be better.
+
+- Give one finding for each challenge: what in the instruction led to the result. For a failed challenge, name the rule that is missing, unclear or wrong.
+- Then say in one or two sentences what to change in the next instruction.
+- Be specific and short."""
+
 REVIEW_STANDARD_SCHEMA = {
     "type": "object",
     "properties": {
-        "review_standard": {
-            "type": "string",
-            "description": "The review standard, as plain text.",
-        }
+        "review_standard": {"type": "string", "description": "The review standard, as plain text."},
     },
     "required": ["review_standard"],
+    "additionalProperties": False,
+}
+
+INSTRUCTION_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "instruction": {"type": "string", "description": "The full text of the instruction for the worker."},
+    },
+    "required": ["instruction"],
+    "additionalProperties": False,
+}
+
+DIAGNOSIS_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "summary": {"type": "string", "description": "One or two sentences on how the round went."},
+        "findings": {
+            "type": "array",
+            "description": "One entry for each challenge.",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "challenge": {"type": "integer", "description": "The number of the challenge."},
+                    "finding": {"type": "string", "description": "Why the worker passed or failed it."},
+                },
+                "required": ["challenge", "finding"],
+                "additionalProperties": False,
+            },
+        },
+        "planned_change": {"type": "string", "description": "What to change in the next instruction."},
+    },
+    "required": ["summary", "findings", "planned_change"],
     "additionalProperties": False,
 }
 
@@ -36,20 +96,23 @@ CHALLENGE_FIELDS = ("number", "input", "expected_output")
 
 @dataclass(frozen=True)
 class TrainerAnswer:
-    text: str | None = None
+    value: object = None
     went_wrong: str = ""
 
 
-def usable_text(reply: ClaudeReply, field: str) -> str | None:
+def usable(reply: ClaudeReply, answer_schema: dict) -> dict | None:
     if reply.outcome != claude_api_client.ENDED_NORMALLY:
         return None
     try:
-        text = json.loads(reply.text)[field]
-    except (ValueError, KeyError, TypeError):
+        answer = json.loads(reply.text)
+    except ValueError:
         return None
-    if not isinstance(text, str) or text.strip() == "":
+    if schemas.problems(answer, answer_schema):
         return None
-    return text.strip()
+    texts = [value for value in answer.values() if isinstance(value, str)]
+    if any(text.strip() == "" for text in texts):
+        return None
+    return answer
 
 
 def what_went_wrong(reply: ClaudeReply) -> str:
@@ -85,14 +148,50 @@ class Trainer:
         knowledge: str | None,
     ) -> TrainerAnswer:
         given = what_the_service_is(service, challenges, knowledge)
-        return await self.ask_twice(RULES_FOR_A_REVIEW_STANDARD, given, REVIEW_STANDARD_SCHEMA, "review_standard")
+        answer = await self.ask_twice(RULES_FOR_A_REVIEW_STANDARD, given, REVIEW_STANDARD_SCHEMA)
+        if answer.value is None:
+            return answer
+        return TrainerAnswer(value=answer.value["review_standard"].strip())
 
-    async def ask_twice(self, rules: str, given: dict, answer_schema: dict, field: str) -> TrainerAnswer:
+    async def write_instruction(
+        self,
+        service: dict,
+        challenges: list[dict],
+        knowledge: str | None,
+        review_standard: str | None,
+        record: dict,
+    ) -> TrainerAnswer:
+        given = what_the_service_is(service, challenges, knowledge)
+        given["review_standard"] = review_standard or ""
+        given["record_of_the_earlier_rounds"] = record
+        answer = await self.ask_twice(RULES_FOR_AN_INSTRUCTION, given, INSTRUCTION_SCHEMA)
+        if answer.value is None:
+            return answer
+        return TrainerAnswer(value=answer.value["instruction"].strip())
+
+    async def diagnose(
+        self,
+        service: dict,
+        challenges: list[dict],
+        knowledge: str | None,
+        review_standard: str | None,
+        record: dict,
+        instruction: str,
+        digest: dict,
+    ) -> TrainerAnswer:
+        given = what_the_service_is(service, challenges, knowledge)
+        given["review_standard"] = review_standard or ""
+        given["record_of_the_earlier_rounds"] = record
+        given["instruction_of_this_round"] = instruction
+        given["digest_of_this_round"] = digest
+        return await self.ask_twice(RULES_FOR_A_DIAGNOSIS, given, DIAGNOSIS_SCHEMA)
+
+    async def ask_twice(self, rules: str, given: dict, answer_schema: dict) -> TrainerAnswer:
         reply = await self.claude.ask(ROLE, self.model, rules, given, answer_schema)
-        text = usable_text(reply, field)
-        if text is None:
+        answer = usable(reply, answer_schema)
+        if answer is None:
             reply = await self.claude.ask(ROLE, self.model, rules, given, answer_schema)
-            text = usable_text(reply, field)
-        if text is None:
+            answer = usable(reply, answer_schema)
+        if answer is None:
             return TrainerAnswer(went_wrong=what_went_wrong(reply))
-        return TrainerAnswer(text=text)
+        return TrainerAnswer(value=answer)

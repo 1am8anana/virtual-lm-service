@@ -40,7 +40,7 @@ async def test_the_trainer_is_given_the_description_the_spec_the_challenges_and_
         "challenges": [{"number": 1, "input": {"subject": "a", "body": "b"}, "expected_output": {"summary": "c"}}],
         "knowledge": "Tickets come from the helpdesk.",
     }
-    assert answer.text == STANDARD
+    assert answer.value == STANDARD
 
 
 async def test_a_usable_answer_on_the_first_try_costs_one_call(claude, service):
@@ -65,7 +65,7 @@ async def test_an_unusable_answer_is_asked_for_once_more_with_the_same_call(clau
 
     answer = await write(claude, service)
 
-    assert answer.text == STANDARD
+    assert answer.value == STANDARD
     assert len(claude.asked) == 2
     assert claude.asked[0] == claude.asked[1]
 
@@ -88,6 +88,6 @@ async def test_two_unusable_answers_give_up_and_say_what_went_wrong(claude, serv
 
     answer = await write(claude, service)
 
-    assert answer.text is None
+    assert answer.value is None
     assert answer.went_wrong == went_wrong
     assert len(claude.asked) == 2

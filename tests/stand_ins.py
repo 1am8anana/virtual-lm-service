@@ -49,12 +49,19 @@ class StandInWorker:
         self.replies: list[WorkerReply] = []
         self.asked: list[dict] = []
         self.gate: asyncio.Event | None = None
+        self.answers_before_the_hold = 0
+        self.holding = False
 
     def hold_every_answer(self) -> None:
+        self.hold_after(0)
+
+    def hold_after(self, answers: int) -> None:
         self.gate = asyncio.Event()
+        self.answers_before_the_hold = answers
 
     def let_the_answers_go(self) -> None:
         self.gate.set()
+        self.holding = False
 
     def will_reply(self, reply: WorkerReply) -> None:
         self.replies.append(reply)
@@ -67,6 +74,16 @@ class StandInWorker:
                 "response_schema": response_schema,
             }
         )
-        if self.gate is not None:
+        if self.gate is not None and len(self.asked) > self.answers_before_the_hold:
+            self.holding = True
             await self.gate.wait()
         return self.replies.pop(0)
+
+
+def diagnosed(summary: str = "Some challenges failed.") -> ClaudeReply:
+    answer = {
+        "summary": summary,
+        "findings": [{"challenge": 1, "finding": "The instruction gave no rule for it."}],
+        "planned_change": "Add the missing rule.",
+    }
+    return ClaudeReply(claude_api_client.ENDED_NORMALLY, text=json.dumps(answer))

@@ -221,7 +221,7 @@ async def test_a_restart_stops_a_running_validation_and_frees_the_service(store,
     worker.hold_every_answer()
     await operations.validate(DRAFT, "exact_match")
 
-    assert store.stop_running_validation_reports(THE_SERVER_RESTARTED) == 1
+    assert store.stop_running_validations(THE_SERVER_RESTARTED) == 1
 
     report = operations.read_validation_report(DRAFT)
     assert report["state"] == "stopped"

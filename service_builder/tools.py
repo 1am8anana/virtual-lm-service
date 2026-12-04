@@ -108,6 +108,32 @@ READ_VALIDATION_REPORT = (
     "no_validation_report: the service has not been validated. It works in every status."
 )
 
+STEERING = (
+    "Starts a prompt-steering run on a draft and answers at once. It does not wait for the run. "
+    "In a run, the trainer writes an instruction, the instruction is tested on every challenge, "
+    "and the trainer diagnoses the result, round after round, until every challenge passes or the round limit is used up. "
+    "The draft then keeps the instruction that passed the most challenges, counting the one it had before the run. "
+    "pass_criteria is exact_match or review. In review mode, if no review standard is saved, the trainer writes one first. "
+    "round_limit is how many rounds the run may take, 3 when left out. "
+    "knowledge carries what the user and their project know about the task to the trainer: "
+    "what the service is for, definitions and rules, edge cases, what a good result looks like. Pass it whenever you have it. "
+    "The draft needs challenges. One steering run goes at a time on the whole server, so a run may wait its turn. "
+    "While the run goes, the service can only be read and used. "
+    "A run takes minutes and costs Claude API calls. Read how it is going, and how it ended, with read-steering-report."
+)
+
+READ_STEERING_REPORT = (
+    "Reads the steering report of one service, which is its latest prompt-steering run. "
+    "Without round: the state of the run (waiting, running or ended), what it is doing now, "
+    "the ending (nothing_to_do, all_passed, round_limit_reached, no_improvement or failed), why it failed if it did, "
+    "the round limit, the pass count of the baseline and of each round, the best round, the round whose instruction "
+    "the draft kept, and the knowledge and the review standard used. A kept_round of null means the draft has "
+    "the instruction it had before the run. "
+    "With round: that round's instruction, its results and the trainer's diagnosis. "
+    "Round 0 is the baseline: the instruction the draft had before the run, and its results. "
+    "Any instruction in the report can be put back with write-instruction. It works in every status."
+)
+
 CALL_SERVICE = (
     "Uses a service once: sends it one request and returns its response, with the status of the service. "
     "The request must have the fields of the service's request, which read-spec shows. "
@@ -210,6 +236,29 @@ def register_tools(mcp: MCPServer, operations: Operations) -> None:
     @mcp.tool(name="read-validation-report", description=READ_VALIDATION_REPORT, annotations=ONLY_READS)
     async def read_validation_report(name: ServiceName) -> CallToolResult:
         return answer("read-validation-report", operations.read_validation_report(name))
+
+    @mcp.tool(name="steering", description=STEERING, annotations=CHANGES_THINGS)
+    async def steering(
+        name: ServiceName,
+        pass_criteria: Annotated[Literal["exact_match", "review"], Field(description="How an answer is judged.")],
+        round_limit: Annotated[int | None, Field(ge=1, description="The most rounds the run may take. 3 when left out.")] = None,
+        knowledge: Annotated[
+            str | None,
+            Field(description="What the user and their project know about the task, for the trainer."),
+        ] = None,
+    ) -> CallToolResult:
+        outcome = operations.steering(name, pass_criteria, round_limit, knowledge)
+        return answer(f"steering {pass_criteria}", outcome)
+
+    @mcp.tool(name="read-steering-report", description=READ_STEERING_REPORT, annotations=ONLY_READS)
+    async def read_steering_report(
+        name: ServiceName,
+        round: Annotated[
+            int | None,
+            Field(ge=0, description="A round of the run, to read its instruction, results and diagnosis. 0 is the baseline."),
+        ] = None,
+    ) -> CallToolResult:
+        return answer("read-steering-report", operations.read_steering_report(name, round))
 
     @mcp.tool(name="call-service", description=CALL_SERVICE, annotations=ONLY_READS)
     async def call_service(

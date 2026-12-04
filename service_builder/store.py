@@ -99,20 +99,21 @@ class Store:
             "steering_run_removed": run.rowcount > 0,
         }
 
-    def open_validation_report(
+    def open_validation(
         self,
-        name: str,
+        owner: str,
+        owner_key: object,
         pass_criteria: str,
         instruction_tested: str,
         review_standard_used: str | None,
     ) -> int:
         with self.db:
-            self.db.execute("DELETE FROM validation WHERE report_of_service = ?", (name,))
+            self.db.execute(f"DELETE FROM validation WHERE {owner} = ?", (owner_key,))
             added = self.db.execute(
-                "INSERT INTO validation "
-                "(report_of_service, state, pass_criteria, instruction_tested, review_standard_used, started_at) "
-                "VALUES (?, 'running', ?, ?, ?, ?)",
-                (name, pass_criteria, instruction_tested, review_standard_used, now()),
+                f"INSERT INTO validation "
+                f"({owner}, state, pass_criteria, instruction_tested, review_standard_used, started_at) "
+                f"VALUES (?, 'running', ?, ?, ?, ?)",
+                (owner_key, pass_criteria, instruction_tested, review_standard_used, now()),
             )
         return added.lastrowid
 
@@ -157,23 +158,34 @@ class Store:
                 (because, validation_id),
             )
 
-    def stop_running_validation_reports(self, because: str) -> int:
+    def stop_running_validations(self, because: str) -> int:
         with self.db:
             stopped = self.db.execute(
-                "UPDATE validation SET state = 'stopped', stopped_because = ? "
-                "WHERE state = 'running' AND report_of_service IS NOT NULL",
+                "UPDATE validation SET state = 'stopped', stopped_because = ? WHERE state = 'running'",
                 (because,),
             )
         return stopped.rowcount
 
-    def read_validation_report(self, name: str) -> dict | None:
-        row = self.db.execute("SELECT * FROM validation WHERE report_of_service = ?", (name,)).fetchone()
+    def read_validation(self, owner: str, owner_key: object) -> dict | None:
+        row = self.db.execute(f"SELECT * FROM validation WHERE {owner} = ?", (owner_key,)).fetchone()
         if row is None:
             return None
         report = dict(row)
         report["digest"] = None if report["digest"] is None else json.loads(report["digest"])
         report["results"] = self.read_results(report["id"])
         return report
+
+    def open_validation_report(
+        self,
+        name: str,
+        pass_criteria: str,
+        instruction_tested: str,
+        review_standard_used: str | None,
+    ) -> int:
+        return self.open_validation("report_of_service", name, pass_criteria, instruction_tested, review_standard_used)
+
+    def read_validation_report(self, name: str) -> dict | None:
+        return self.read_validation("report_of_service", name)
 
     def read_results(self, validation_id: int) -> list[dict]:
         rows = self.db.execute(
@@ -199,6 +211,102 @@ class Store:
                 result["review_standard_gap"] = row["review_standard_gap"]
             results.append(result)
         return results
+
+    def open_steering_run(
+        self,
+        name: str,
+        pass_criteria: str,
+        round_limit: int,
+        knowledge: str | None,
+        starting_instruction: str | None,
+        starting_written_by: str | None,
+    ) -> int:
+        with self.db:
+            self.db.execute("DELETE FROM steering_run WHERE service_name = ?", (name,))
+            added = self.db.execute(
+                "INSERT INTO steering_run (service_name, state, pass_criteria, round_limit, knowledge, "
+                "starting_instruction, starting_written_by, started_at) VALUES (?, 'waiting', ?, ?, ?, ?, ?, ?)",
+                (name, pass_criteria, round_limit, knowledge, starting_instruction, starting_written_by, now()),
+            )
+        return added.lastrowid
+
+    def read_steering_run(self, name: str) -> dict | None:
+        row = self.db.execute("SELECT * FROM steering_run WHERE service_name = ?", (name,)).fetchone()
+        return None if row is None else dict(row)
+
+    def read_run(self, run_id: int) -> dict | None:
+        row = self.db.execute("SELECT * FROM steering_run WHERE id = ?", (run_id,)).fetchone()
+        return None if row is None else dict(row)
+
+    def read_runs_that_have_not_ended(self) -> list[dict]:
+        rows = self.db.execute("SELECT * FROM steering_run WHERE state != 'ended' ORDER BY started_at, id")
+        return [dict(row) for row in rows]
+
+    def begin_run(self, run_id: int) -> None:
+        with self.db:
+            self.db.execute("UPDATE steering_run SET state = 'running' WHERE id = ?", (run_id,))
+
+    def set_run_review_standard(self, run_id: int, review_standard: str) -> None:
+        with self.db:
+            self.db.execute(
+                "UPDATE steering_run SET review_standard_used = ? WHERE id = ?",
+                (review_standard, run_id),
+            )
+
+    def end_run(
+        self,
+        run: dict,
+        ending: str,
+        kept_round: int | None,
+        failed_because: str | None,
+        instruction: str | None,
+        written_by: str | None,
+    ) -> None:
+        with self.db:
+            self.db.execute(
+                "UPDATE service SET instruction = ?, instruction_written_by = ? WHERE name = ?",
+                (instruction, written_by, run["service_name"]),
+            )
+            self.db.execute(
+                "UPDATE steering_run SET state = 'ended', ending = ?, kept_round = ?, failed_because = ? WHERE id = ?",
+                (ending, kept_round, failed_because, run["id"]),
+            )
+
+    def add_round(self, run_id: int, number: int) -> int:
+        with self.db:
+            added = self.db.execute(
+                "INSERT INTO round (run_id, number, step) VALUES (?, ?, 1)",
+                (run_id, number),
+            )
+        return added.lastrowid
+
+    def set_round_step(self, round_id: int, step: int) -> None:
+        with self.db:
+            self.db.execute("UPDATE round SET step = ? WHERE id = ?", (step, round_id))
+
+    def save_round_instruction(self, round_id: int, name: str, instruction: str) -> None:
+        with self.db:
+            self.db.execute("UPDATE round SET instruction = ?, step = 2 WHERE id = ?", (instruction, round_id))
+            self.db.execute(
+                "UPDATE service SET instruction = ?, instruction_written_by = 'steering' WHERE name = ?",
+                (instruction, name),
+            )
+
+    def set_round_diagnosis(self, round_id: int, diagnosis: dict) -> None:
+        with self.db:
+            self.db.execute(
+                "UPDATE round SET diagnosis = ? WHERE id = ?",
+                (json.dumps(diagnosis, ensure_ascii=False), round_id),
+            )
+
+    def read_rounds(self, run_id: int) -> list[dict]:
+        rows = self.db.execute("SELECT * FROM round WHERE run_id = ? ORDER BY number", (run_id,))
+        rounds = []
+        for row in rows:
+            one_round = dict(row)
+            one_round["diagnosis"] = None if row["diagnosis"] is None else json.loads(row["diagnosis"])
+            rounds.append(one_round)
+        return rounds
 
     def write_review_standard(self, name: str, review_standard: str, written_by: str) -> None:
         with self.db:

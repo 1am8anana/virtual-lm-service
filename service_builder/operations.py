@@ -1,10 +1,11 @@
 import asyncio
 
-from service_builder import run_a_service
+from service_builder import run_a_service, steering_report, validation
 from service_builder.call_checks import CallChecks
 from service_builder.failure import Failure
 from service_builder.refusal import Refusal
 from service_builder.run_a_service import Answer, RunAService
+from service_builder.steering_engine import SteeringEngine
 from service_builder.store import Store
 from service_builder.trainer import Trainer
 from service_builder.validation import Validation
@@ -46,14 +47,23 @@ class Operations:
         run_a_service: RunAService,
         validation: Validation,
         trainer: Trainer,
+        steering_engine: SteeringEngine,
         validate_wait_seconds: float,
+        default_round_limit: int,
     ):
         self.store = store
         self.checks = checks
         self.run_a_service = run_a_service
         self.validation = validation
         self.trainer = trainer
+        self.steering_engine = steering_engine
         self.validate_wait_seconds = validate_wait_seconds
+        self.default_round_limit = default_round_limit
+
+    def after_a_restart(self) -> dict:
+        runs = self.steering_engine.after_a_restart()
+        validations = self.store.stop_running_validations(validation.THE_SERVER_RESTARTED)
+        return {"steering_runs_cut_off": runs, "validations_cut_off": validations}
 
     def list_services(self) -> dict:
         return {"services": self.store.list_services()}
@@ -115,7 +125,7 @@ class Operations:
         service = self.store.read_service(name)
         challenges = self.store.read_challenges(name)
         answer = await self.trainer.write_review_standard(service, challenges, knowledge)
-        if answer.text is None:
+        if answer.value is None:
             return Failure(
                 failure=TRAINER_FAILED,
                 what=f"The trainer could not write a review standard for `{name}`.",
@@ -125,7 +135,7 @@ class Operations:
         refusal = self.checks.check("write-review-standard", name, carried=standard)
         if refusal is not None:
             return refusal
-        self.store.write_review_standard(name, answer.text, written_by="trainer")
+        self.store.write_review_standard(name, answer.value, written_by="trainer")
         return self.read_review_standard(name)
 
     def read_review_standard(self, name: str) -> dict | Refusal:
@@ -172,6 +182,39 @@ class Operations:
             answer["digest"] = report["digest"]
             answer["results"] = report["results"]
         return answer
+
+    def steering(
+        self,
+        name: str,
+        pass_criteria: str,
+        round_limit: int | None,
+        knowledge: str | None,
+    ) -> dict | Refusal:
+        refusal = self.checks.check("steering", name, carried=pass_criteria)
+        if refusal is not None:
+            return refusal
+        service = self.store.read_service(name)
+        run_id = self.store.open_steering_run(
+            name=name,
+            pass_criteria=pass_criteria,
+            round_limit=round_limit or self.default_round_limit,
+            knowledge=knowledge,
+            starting_instruction=service["instruction"],
+            starting_written_by=service["instruction_written_by"],
+        )
+        self.steering_engine.start(run_id)
+        return steering_report.the_run(self.store, self.store.read_run(run_id))
+
+    def read_steering_report(self, name: str, round_number: int | None) -> dict | Refusal:
+        refusal = self.checks.check("read-steering-report", name)
+        if refusal is not None:
+            return refusal
+        run = self.store.read_steering_run(name)
+        if run is None:
+            return {"name": name, "state": steering_report.NO_STEERING_RUN}
+        if round_number is None:
+            return steering_report.the_run(self.store, run)
+        return steering_report.one_round(self.store, run, round_number)
 
     async def call_service(self, name: str, request: object) -> dict | Refusal | Failure:
         refusal = self.checks.check("call-service", name, carried=request)

@@ -3,7 +3,6 @@ import pytest
 
 from service_builder import worker_client
 from service_builder.server import build_server
-from service_builder.settings import Settings
 from service_builder.worker_client import WorkerReply
 from tests.conftest import DRAFT, NOBODY, RELEASED, RETIRED, SUMMARY, TICKET
 from tests.stand_ins import answered
@@ -12,8 +11,8 @@ pytestmark = pytest.mark.anyio
 
 
 @pytest.fixture
-def http(store, worker, claude) -> httpx2.AsyncClient:
-    app = build_server(Settings(), store, worker, claude).streamable_http_app(stateless_http=True)
+def http(operations) -> httpx2.AsyncClient:
+    app = build_server(operations).streamable_http_app(stateless_http=True)
     return httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app), base_url="http://127.0.0.1")
 
 

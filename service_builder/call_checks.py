@@ -131,7 +131,7 @@ def lacks_challenges(service: dict) -> Refusal:
     return Refusal(
         check=SERVICE_LACKS_SOMETHING,
         what=f"`{service['name']}` has no challenges yet.",
-        why="A validation tests the instruction on the challenges of the service.",
+        why="The challenges are what an instruction is tested on.",
         next_step="Import them with `import-challenges`, from an .xlsx or a .csv file.",
     )
 
@@ -161,6 +161,8 @@ def check_what_the_service_has(call: str, service: dict, carried: object, challe
                 "Or pass the user's own rules as `standard`, which needs no challenges."
             ),
         )
+    if call == "steering" and challenges == 0:
+        return lacks_challenges(service)
     if call == "validate":
         if not service["instruction"]:
             return lacks_an_instruction(service)

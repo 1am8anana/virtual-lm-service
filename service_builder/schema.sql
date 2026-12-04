@@ -39,11 +39,13 @@ CREATE TABLE IF NOT EXISTS steering_run (
     service_name TEXT NOT NULL UNIQUE REFERENCES service (name) ON DELETE CASCADE,
     state TEXT NOT NULL CHECK (state IN ('waiting', 'running', 'ended')),
     ending TEXT CHECK (ending IN ('nothing_to_do', 'all_passed', 'round_limit_reached', 'no_improvement', 'failed')),
+    failed_because TEXT,
     pass_criteria TEXT NOT NULL CHECK (pass_criteria IN ('exact_match', 'review')),
     round_limit INTEGER NOT NULL,
     knowledge TEXT,
     review_standard_used TEXT,
     starting_instruction TEXT,
+    starting_written_by TEXT CHECK (starting_written_by IN ('user', 'steering')),
     kept_round INTEGER,
     started_at TEXT NOT NULL
 );
