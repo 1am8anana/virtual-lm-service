@@ -5,3 +5,4 @@ virtual-api-service-build-kit/
 node_modules/
 spike/view/dist/
 *.log
+worker/models/

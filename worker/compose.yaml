@@ -1,0 +1,34 @@
+name: vas-worker
+
+services:
+  worker:
+    image: ghcr.io/ggml-org/llama.cpp@sha256:10a38e6cc91760ab157f0a0a8546218d35f4a314432a70298abfa3d096829ad7
+    container_name: vas-worker
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:8081"
+    volumes:
+      - ./models:/models:ro
+    command:
+      - --model
+      - /models/LFM3-1.7B-Q4_K_M.gguf
+      - --alias
+      - lfm3-1.7b
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8081"
+      - --ctx-size
+      - "32768"
+      - --parallel
+      - "1"
+      - --threads
+      - "8"
+      - --reasoning
+      - "off"
+      - --temp
+      - "0.1"
+      - --top-k
+      - "50"
+      - --repeat-penalty
+      - "1.1"
