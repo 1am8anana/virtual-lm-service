@@ -2,7 +2,7 @@
 
 The diagrams of the Virtual API Service Builder. They are the abstraction level of the product: the build follows them.
 
-They trace to the requirements, which are inside `virtual-api-service-build-kit.zip` at the top of this repository and are now at v0.53. Each diagram names the version and the sections it was drawn from.
+They trace to the requirements, which are inside `virtual-api-service-build-kit.zip` at the top of this repository and are now at v0.54. Each diagram names the version and the sections it was drawn from.
 
 ## The list
 
@@ -15,7 +15,7 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | 3 | DFD-2.1 | Level 2 of process 1: design the spec | Accepted 2026-12-03 |
 | 4 | DFD-2.5 | Level 2 of process 5: validate against the challenges | Accepted 2026-12-03 |
 | 5 | DFD-2.6 | Level 2 of process 6: steer the instruction | Accepted 2026-12-03 |
-| 6 | FC-1 | Flowchart: can this call go ahead? | Accepted 2026-12-03 |
+| 6 | FC-1 | Flowchart: can this call go ahead? | Accepted 2026-12-04, as draft 2 |
 | 7 | FC-2 | Flowchart: one validation | Accepted 2026-12-03 |
 | 8 | FC-3 | Flowchart: one prompt-steering run | Accepted 2026-12-03 |
 | 9 | UC-1 | Use cases | Accepted 2026-12-03 |

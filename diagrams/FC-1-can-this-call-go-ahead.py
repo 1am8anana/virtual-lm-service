@@ -36,7 +36,7 @@ d = Flowchart(width=col(3) + TW / 2 + 50, height=END + 222)
 d.text(40, 38, "FC-1  Can this call go ahead?", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "The checks the server makes before it carries out a call, in "
-       "their order. Flowchart. Accepted 2026-12-03.",
+       "their order. Flowchart. Accepted 2026-12-04, as draft 2.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- symbols --------------------------------------------------------------
@@ -107,6 +107,8 @@ d.note(note_right, R7, 400, "What each call must carry", [
     "import-challenges: 1 to 100 rows, and every row",
     "  fits the request and the response",
     "call-service, HTTP: a request that fits the request schema",
+    "write-spec, Save schema: a request and a response",
+    "  that are each a JSON Schema of an object",
     "every other call: nothing more to check",
 ])
 for row in (R4, R6, R7):
@@ -202,7 +204,8 @@ key_text(103, key_y + 62,
 d.text(40, key_y + 112,
        "Sources: requirements v0.21, sections 5, 6.3, 6.4, 7.5, 8.1 to 8.4, "
        "9.3, 11.1 to 11.3, 11.6, 11.7. What this diagram decided is in "
-       "sections 6.4, 7.5, 11.1 and 11.6 of v0.22.",
+       "sections 6.4, 7.5, 11.1 and 11.6 of v0.22. Draft 2 adds the check of "
+       "the request and the response that write-spec and Save schema carry (v0.54).",
        size=11.5, anchor="start", fill="#444444")
 
 d.save(Path(__file__).with_suffix(".svg"))
