@@ -1,0 +1,5 @@
+subject,body,expected_summary
+Charged twice this month,I was billed twice for my November subscription. Please refund one of the charges.,Customer was billed twice for November and wants one charge refunded.
+Cannot log in after password reset,I reset my password an hour ago and the new one is rejected. I am locked out of my account.,Customer is locked out after a password reset because the new password is rejected.
+App crashes when exporting PDF,Every time I click Export to PDF the app closes. I am on version 4.2 on Windows 11.,The app closes when exporting to PDF on version 4.2 on Windows 11.
+Do you have an office in Chiang Mai?,I would like to visit in person. Is there an office in Chiang Mai?,Customer asks whether there is an office in Chiang Mai to visit in person.
