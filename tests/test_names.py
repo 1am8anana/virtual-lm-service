@@ -43,3 +43,16 @@ def test_an_invalid_name_is_refused_with_a_reason(name):
 )
 def test_the_reason_says_which_part_is_wrong(name, wrong_part):
     assert wrong_part in names.what_is_wrong(name)
+
+
+@pytest.mark.parametrize(
+    "name, taken, suggested",
+    [
+        ("ticket-triage@helpdesk.2.0", {"ticket-triage@helpdesk.2.0", "ticket-triage@helpdesk.3.0"}, "ticket-triage@helpdesk.4.0"),
+        ("invoice-extract@finance.1.0", {"invoice-extract@finance.1.0"}, "invoice-extract@finance.2.0"),
+        ("a@b.12.3", set(), "a@b.13.0"),
+    ],
+)
+def test_the_next_free_version_is_the_next_whole_number_that_no_service_has(name, taken, suggested):
+    assert names.next_free_version(name, taken) == suggested
+    assert names.fits(suggested)

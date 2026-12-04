@@ -46,9 +46,17 @@ WHY_AND_NEXT_STEP = {
         "Only a draft can be deleted, because a released service must stay traceable.",
         "Retire it if it should no longer be used.",
     ),
+    ("released", "validate"): (
+        "Only a draft can be validated.",
+        "Create a new version to work on, such as `{new_version}`.",
+    ),
+    ("released", "steering"): (
+        "Only a draft can be steered.",
+        "Create a new version to work on, such as `{new_version}`.",
+    ),
     ("released", "every other call"): (
         "A released service is read-only.",
-        "Create a new version instead, under a new name.",
+        "Create a new version instead, such as `{new_version}`.",
     ),
     ("retired", "call-service"): (
         "A retired service can no longer be used.",
@@ -58,9 +66,21 @@ WHY_AND_NEXT_STEP = {
         "It cannot be retired a second time.",
         "Nothing more can be done with it. It can still be read.",
     ),
+    ("retired", "delete"): (
+        "Only a draft can be deleted, because a retired service must stay traceable.",
+        "Nothing more can be done with it. It can still be read.",
+    ),
+    ("retired", "validate"): (
+        "Only a draft can be validated.",
+        "Create a new version to work on, such as `{new_version}`.",
+    ),
+    ("retired", "steering"): (
+        "Only a draft can be steered.",
+        "Create a new version to work on, such as `{new_version}`.",
+    ),
     ("retired", "every other call"): (
         "A retired service allows no action.",
-        "It can still be read. Create a new version if the service is needed again.",
+        "It can still be read. If the service is needed again, create a new version, such as `{new_version}`.",
     ),
 }
 
@@ -87,7 +107,7 @@ def check_new_name(call: str, name: str) -> Refusal | None:
     )
 
 
-def check_status(call: str, service: dict) -> Refusal | None:
+def check_status(call: str, service: dict, taken: set[str]) -> Refusal | None:
     status = service["status"]
     if status in STATUS_NEEDED.get(call, STATUS_NEEDED_BY_EVERY_OTHER_CALL):
         return None
@@ -99,7 +119,7 @@ def check_status(call: str, service: dict) -> Refusal | None:
         check=STATUS_DOES_NOT_ALLOW,
         what=f"`{service['name']}` is {STATUS_IN_WORDS[status]}.",
         why=why,
-        next_step=next_step,
+        next_step=next_step.format(new_version=names.next_free_version(service["name"], taken)),
     )
 
 
@@ -322,7 +342,8 @@ class CallChecks:
             return check_what_a_spec_call_carries(call, None, carried, 0)
         if call in READS:
             return None
-        refusal = check_status(call, service)
+        taken = {listed["name"] for listed in self.store.list_services()}
+        refusal = check_status(call, service, taken)
         if refusal is not None:
             return refusal
         if self.store.run_going(name) and call not in USES:

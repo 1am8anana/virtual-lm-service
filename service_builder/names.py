@@ -22,6 +22,14 @@ def split_project_and_version(rest: str) -> tuple[str, str]:
     return rest, ""
 
 
+def next_free_version(name: str, taken: set[str]) -> str:
+    task_and_project, whole_number, _ = name.rsplit(".", 2)
+    whole_number = int(whole_number) + 1
+    while f"{task_and_project}.{whole_number}.0" in taken:
+        whole_number += 1
+    return f"{task_and_project}.{whole_number}.0"
+
+
 def what_is_wrong(name: str) -> str | None:
     if fits(name):
         return None
