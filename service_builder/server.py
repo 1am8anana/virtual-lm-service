@@ -1,0 +1,26 @@
+from mcp.server.mcpserver import MCPServer
+
+from service_builder.call_checks import CallChecks
+from service_builder.operations import Operations
+from service_builder.settings import SERVER_NAME, Settings
+from service_builder.store import Store
+from service_builder.tools import register_tools
+
+INSTRUCTIONS = (
+    "The Virtual API Service Builder lets a team design, test and release virtual API services. "
+    "A virtual service is a named, versioned API whose answers come from a language model that follows an instruction, "
+    "with a fixed request and a fixed response. "
+    "Every service is identified by its full name, in the form task@project.version. "
+    "A service is drafted, released or retired. "
+    "When a call is refused, the answer is marked as an error and has three parts: "
+    "what is the case, why the call cannot go ahead, and the next step. "
+    "Nothing was changed. Pass the refusal on to the user in your own words."
+)
+
+
+def build_server(settings: Settings) -> MCPServer:
+    store = Store(settings.database)
+    operations = Operations(store, CallChecks(store))
+    mcp = MCPServer(SERVER_NAME, instructions=INSTRUCTIONS)
+    register_tools(mcp, operations)
+    return mcp

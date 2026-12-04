@@ -1,0 +1,65 @@
+import json
+import sqlite3
+from datetime import datetime, timezone
+from pathlib import Path
+
+SCHEMA = Path(__file__).parent / "schema.sql"
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+class Store:
+    def __init__(self, database: Path | str):
+        if str(database) != ":memory:":
+            Path(database).parent.mkdir(parents=True, exist_ok=True)
+        self.db = sqlite3.connect(database)
+        self.db.row_factory = sqlite3.Row
+        self.db.execute("PRAGMA foreign_keys = ON")
+        self.db.executescript(SCHEMA.read_text())
+
+    def list_services(self) -> list[dict]:
+        rows = self.db.execute("SELECT name, status, description FROM service ORDER BY name")
+        return [dict(row) for row in rows]
+
+    def read_service(self, name: str) -> dict | None:
+        row = self.db.execute("SELECT * FROM service WHERE name = ?", (name,)).fetchone()
+        if row is None:
+            return None
+        service = dict(row)
+        service["request_schema"] = json.loads(service["request_schema"])
+        service["response_schema"] = json.loads(service["response_schema"])
+        return service
+
+    def create_service(
+        self,
+        name: str,
+        description: str,
+        request_schema: dict,
+        response_schema: dict,
+        created_by: str,
+    ) -> None:
+        with self.db:
+            self.db.execute(
+                "INSERT INTO service (name, description, status, request_schema, response_schema, created_by, created_at) "
+                "VALUES (?, ?, 'drafted', ?, ?, ?, ?)",
+                (name, description, json.dumps(request_schema), json.dumps(response_schema), created_by, now()),
+            )
+
+    def set_status(self, name: str, status: str) -> None:
+        with self.db:
+            self.db.execute("UPDATE service SET status = ? WHERE name = ?", (status, name))
+
+    def delete_service(self, name: str) -> None:
+        with self.db:
+            self.db.execute("DELETE FROM service WHERE name = ?", (name,))
+
+    def run_going(self, name: str) -> bool:
+        steering = self.db.execute(
+            "SELECT 1 FROM steering_run WHERE service_name = ? AND state != 'ended'", (name,)
+        ).fetchone()
+        validation = self.db.execute(
+            "SELECT 1 FROM validation WHERE report_of_service = ? AND state = 'running'", (name,)
+        ).fetchone()
+        return steering is not None or validation is not None

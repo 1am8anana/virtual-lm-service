@@ -1,0 +1,312 @@
+[
+  {
+    "name": "ticket-triage@helpdesk.1.0",
+    "status": "retired",
+    "description": "Classifies an incoming helpdesk ticket by category.",
+    "created_by": "Narin",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "type": "string",
+          "description": "The ticket's subject line"
+        },
+        "body": {
+          "type": "string",
+          "description": "The full text of the ticket"
+        }
+      },
+      "required": [
+        "subject",
+        "body"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "billing",
+            "technical",
+            "account",
+            "other"
+          ],
+          "description": "What the ticket is about"
+        }
+      },
+      "required": [
+        "category"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ticket-triage@helpdesk.2.0",
+    "status": "released",
+    "description": "Classifies an incoming helpdesk ticket by category and priority.",
+    "created_by": "Narin",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "type": "string",
+          "description": "The ticket's subject line"
+        },
+        "body": {
+          "type": "string",
+          "description": "The full text of the ticket"
+        }
+      },
+      "required": [
+        "subject",
+        "body"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "billing",
+            "technical",
+            "account",
+            "other"
+          ],
+          "description": "What the ticket is about"
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "How urgent the ticket is"
+        }
+      },
+      "required": [
+        "category",
+        "priority"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ticket-triage@helpdesk.3.0",
+    "status": "drafted",
+    "description": "Classifies an incoming helpdesk ticket by category and priority, and flags whether a human agent needs to take over.",
+    "created_by": "Ploy",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "type": "string",
+          "description": "The ticket's subject line"
+        },
+        "body": {
+          "type": "string",
+          "description": "The full text of the ticket"
+        }
+      },
+      "required": [
+        "subject",
+        "body"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "category": {
+          "type": "string",
+          "enum": [
+            "billing",
+            "technical",
+            "account",
+            "other"
+          ],
+          "description": "What the ticket is about"
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "description": "How urgent the ticket is"
+        },
+        "needs_human": {
+          "type": "boolean",
+          "description": "Whether a human agent needs to take over"
+        }
+      },
+      "required": [
+        "category",
+        "priority",
+        "needs_human"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "invoice-extract@finance.1.0",
+    "status": "released",
+    "description": "Extracts the vendor, invoice number, date and total from the text of an invoice.",
+    "created_by": "Krit",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The full text of the invoice"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "vendor": {
+          "type": "string",
+          "description": "The company that sent the invoice"
+        },
+        "invoice_number": {
+          "type": "string",
+          "description": "The invoice number, as printed"
+        },
+        "date": {
+          "type": "string",
+          "description": "The invoice date, as YYYY-MM-DD"
+        },
+        "total": {
+          "type": "number",
+          "description": "The total amount to pay"
+        }
+      },
+      "required": [
+        "vendor",
+        "invoice_number",
+        "date",
+        "total"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "ticket-summary@helpdesk.1.0",
+    "status": "drafted",
+    "description": "Summarizes a helpdesk ticket in one sentence.",
+    "created_by": "Ploy",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "subject": {
+          "type": "string",
+          "description": "The ticket's subject line"
+        },
+        "body": {
+          "type": "string",
+          "description": "The full text of the ticket"
+        }
+      },
+      "required": [
+        "subject",
+        "body"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "type": "string",
+          "description": "One sentence that says what the customer reports"
+        }
+      },
+      "required": [
+        "summary"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "invoice-extract@finance.2.0",
+    "status": "drafted",
+    "description": "Extracts the vendor, invoice number, dates, currency and amounts from the text of an invoice.",
+    "created_by": "Krit",
+    "request_schema": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "description": "The full text of the invoice"
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "response_schema": {
+      "type": "object",
+      "properties": {
+        "vendor": {
+          "type": "string",
+          "description": "The company that sent the invoice"
+        },
+        "invoice_number": {
+          "type": "string",
+          "description": "The invoice number, as printed"
+        },
+        "invoice_date": {
+          "type": "string",
+          "description": "The invoice date, as YYYY-MM-DD"
+        },
+        "due_date": {
+          "type": "string",
+          "description": "The date the payment is due, as YYYY-MM-DD"
+        },
+        "currency": {
+          "type": "string",
+          "enum": [
+            "THB",
+            "USD",
+            "EUR"
+          ],
+          "description": "The currency of the amounts"
+        },
+        "subtotal": {
+          "type": "number",
+          "description": "The amount before tax"
+        },
+        "tax": {
+          "type": "number",
+          "description": "The tax amount"
+        },
+        "total": {
+          "type": "number",
+          "description": "The total amount to pay"
+        }
+      },
+      "required": [
+        "vendor",
+        "invoice_number",
+        "invoice_date",
+        "due_date",
+        "currency",
+        "subtotal",
+        "tax",
+        "total"
+      ],
+      "additionalProperties": false
+    }
+  }
+]

@@ -1,0 +1,22 @@
+{
+  "_note": "The rule for a service name, from section 5 of the requirements, with test cases. task@project.version: task and project use lowercase letters, digits and hyphens. The version is a whole number, a point and exactly one digit.",
+  "pattern": "^[a-z0-9-]+@[a-z0-9-]+\\.(0|[1-9][0-9]*)\\.[0-9]$",
+  "valid": [
+    "ticket-triage@helpdesk.3.0",
+    "invoice-extract@finance.1.0",
+    "a@b.0.1",
+    "a@b.12.3"
+  ],
+  "invalid": {
+    "ticket-triage@helpdesk.v3": "the version is not a number",
+    "ticket-triage@helpdesk.1.10": "two digits after the point",
+    "ticket-triage@helpdesk.0.11": "two digits after the point",
+    "ticket-triage@helpdesk.1": "no point in the version",
+    "Ticket-Triage@helpdesk.1.0": "a capital letter",
+    "ticket_triage@helpdesk.1.0": "an underscore",
+    "ticket triage@helpdesk.1.0": "a space",
+    "ticket-triage@help.desk.1.0": "a point in the project",
+    "ticket-triage@helpdesk.01.0": "a leading zero",
+    "ticket-triage.1.0": "no project"
+  }
+}

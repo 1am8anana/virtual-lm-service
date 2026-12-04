@@ -6,3 +6,5 @@ node_modules/
 spike/view/dist/
 *.log
 worker/models/
+data/
+.pytest_cache/

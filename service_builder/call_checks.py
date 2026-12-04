@@ -1,0 +1,124 @@
+from service_builder import names
+from service_builder.refusal import (
+    NAME_DOES_NOT_FIT,
+    NO_SUCH_SERVICE,
+    RUN_IS_GOING,
+    STATUS_DOES_NOT_ALLOW,
+    Refusal,
+)
+from service_builder.store import Store
+
+READS = {
+    "read-spec",
+    "read-instruction",
+    "read-challenges",
+    "read-review-standard",
+    "read-validation-report",
+    "read-steering-report",
+}
+USES = {"call-service"}
+
+STATUS_NEEDED = {
+    "call-service": {"drafted", "released"},
+    "retire": {"released"},
+}
+STATUS_NEEDED_BY_EVERY_OTHER_CALL = {"drafted"}
+
+STATUS_IN_WORDS = {
+    "drafted": "a draft",
+    "released": "released",
+    "retired": "retired",
+}
+
+WHY_AND_NEXT_STEP = {
+    ("drafted", "retire"): (
+        "Only a released service can be retired.",
+        "Release it first, or delete it.",
+    ),
+    ("released", "release"): (
+        "It cannot be released a second time.",
+        "It can be read and used as it is. Retire it when it should no longer be used.",
+    ),
+    ("released", "delete"): (
+        "Only a draft can be deleted, because a released service must stay traceable.",
+        "Retire it if it should no longer be used.",
+    ),
+    ("released", "every other call"): (
+        "A released service is read-only.",
+        "Create a new version instead, under a new name.",
+    ),
+    ("retired", "call-service"): (
+        "A retired service can no longer be used.",
+        "Use another version of the service, or create a new one.",
+    ),
+    ("retired", "retire"): (
+        "It cannot be retired a second time.",
+        "Nothing more can be done with it. It can still be read.",
+    ),
+    ("retired", "every other call"): (
+        "A retired service allows no action.",
+        "It can still be read. Create a new version if the service is needed again.",
+    ),
+}
+
+
+def check_new_name(call: str, name: str) -> Refusal | None:
+    if call != "write-spec":
+        return Refusal(
+            check=NO_SUCH_SERVICE,
+            what=f"No service is named `{name}`.",
+            why="This call needs a service that exists.",
+            next_step="Call `list-services` to see the names of the services.",
+        )
+    wrong = names.what_is_wrong(name)
+    if wrong is None:
+        return None
+    return Refusal(
+        check=NAME_DOES_NOT_FIT,
+        what=f"The name `{name}` does not fit the template.",
+        why=wrong,
+        next_step=f"Choose a name of the form {names.TEMPLATE}.",
+    )
+
+
+def check_status(call: str, service: dict) -> Refusal | None:
+    status = service["status"]
+    if status in STATUS_NEEDED.get(call, STATUS_NEEDED_BY_EVERY_OTHER_CALL):
+        return None
+    reason = WHY_AND_NEXT_STEP.get((status, call))
+    if reason is None:
+        reason = WHY_AND_NEXT_STEP[(status, "every other call")]
+    why, next_step = reason
+    return Refusal(
+        check=STATUS_DOES_NOT_ALLOW,
+        what=f"`{service['name']}` is {STATUS_IN_WORDS[status]}.",
+        why=why,
+        next_step=next_step,
+    )
+
+
+def run_is_going(name: str) -> Refusal:
+    return Refusal(
+        check=RUN_IS_GOING,
+        what=f"A steering run or a validation is going on `{name}`.",
+        why="While a run is going, a service can only be read and used.",
+        next_step="Wait until the run has finished, then try again.",
+    )
+
+
+class CallChecks:
+    def __init__(self, store: Store):
+        self.store = store
+
+    def check(self, call: str, name: str) -> Refusal | None:
+        service = self.store.read_service(name)
+        if service is None:
+            return check_new_name(call, name)
+        if call in READS:
+            return None
+        refusal = check_status(call, service)
+        if refusal is not None:
+            return refusal
+        if self.store.run_going(name) and call not in USES:
+            return run_is_going(name)
+        return None
