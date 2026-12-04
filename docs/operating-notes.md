@@ -159,7 +159,7 @@ The exact figure is in the Claude Console, under usage.
 
 ## The sample services
 
-This puts the six fictional services of the flows into the database, in their starting state. It deletes those six first, with their challenges and reports, and leaves every other service alone. It is for trying things during the build, not for a database that people rely on.
+This puts the six fictional services of the flows into the database, in their starting state. It deletes those six first, with their challenges and reports, and leaves every other service alone. It is for trying things during the build, not for a database that people rely on. Do not run it while a validation or a steering run is going on one of the six: the run then breaks, because what it works on is gone. That happened once on 2026-12-04.
 
 ```bash
 .venv/bin/python -m tests.load_sample_services
