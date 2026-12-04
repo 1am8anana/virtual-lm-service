@@ -83,7 +83,7 @@ Open a normal chat and ask:
 
 Then ask for a new service, in your own words:
 
-> Create a service called ticket-triage@helpdesk.3.0. It reads a helpdesk ticket and says what it is about, how urgent it is, and whether a person has to take over.
+> Create a service called ticket-language@helpdesk.1.0. It reads a helpdesk ticket and says which language it is written in.
 
 Claude calls `write-spec`, and the schema UI opens in the conversation with the fields Claude proposes. Nothing is saved until you press Save schema there.
 
