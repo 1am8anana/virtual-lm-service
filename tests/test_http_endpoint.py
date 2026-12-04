@@ -12,8 +12,8 @@ pytestmark = pytest.mark.anyio
 
 
 @pytest.fixture
-def http(store, worker) -> httpx2.AsyncClient:
-    app = build_server(Settings(), store, worker).streamable_http_app(stateless_http=True)
+def http(store, worker, claude) -> httpx2.AsyncClient:
+    app = build_server(Settings(), store, worker, claude).streamable_http_app(stateless_http=True)
     return httpx2.AsyncClient(transport=httpx2.ASGITransport(app=app), base_url="http://127.0.0.1")
 
 

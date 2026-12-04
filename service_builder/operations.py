@@ -6,10 +6,13 @@ from service_builder.failure import Failure
 from service_builder.refusal import Refusal
 from service_builder.run_a_service import Answer, RunAService
 from service_builder.store import Store
+from service_builder.trainer import Trainer
 from service_builder.validation import Validation
 
 SPEC_FIELDS = ("name", "status", "description", "request_schema", "response_schema")
 INSTRUCTION_FIELDS = ("name", "instruction", "instruction_written_by")
+REVIEW_STANDARD_FIELDS = ("name", "review_standard", "review_standard_written_by")
+TRAINER_FAILED = "trainer_failed"
 CHALLENGE_FIELDS = ("number", "input", "expected_output")
 FIRST_ROWS_SHOWN = 5
 NO_VALIDATION_REPORT = "no_validation_report"
@@ -42,12 +45,14 @@ class Operations:
         checks: CallChecks,
         run_a_service: RunAService,
         validation: Validation,
+        trainer: Trainer,
         validate_wait_seconds: float,
     ):
         self.store = store
         self.checks = checks
         self.run_a_service = run_a_service
         self.validation = validation
+        self.trainer = trainer
         self.validate_wait_seconds = validate_wait_seconds
 
     def list_services(self) -> dict:
@@ -94,6 +99,41 @@ class Operations:
         if refusal is not None:
             return refusal
         return {"name": name, "challenges": shown(self.store.read_challenges(name))}
+
+    async def write_review_standard(
+        self,
+        name: str,
+        standard: str | None,
+        knowledge: str | None,
+    ) -> dict | Refusal | Failure:
+        refusal = self.checks.check("write-review-standard", name, carried=standard)
+        if refusal is not None:
+            return refusal
+        if standard is not None:
+            self.store.write_review_standard(name, standard, written_by="chat_side")
+            return self.read_review_standard(name)
+        service = self.store.read_service(name)
+        challenges = self.store.read_challenges(name)
+        answer = await self.trainer.write_review_standard(service, challenges, knowledge)
+        if answer.text is None:
+            return Failure(
+                failure=TRAINER_FAILED,
+                what=f"The trainer could not write a review standard for `{name}`.",
+                why=answer.went_wrong,
+                next_step="Nothing was saved. Try again, or ask the user for their own rules and pass them as `standard`.",
+            )
+        refusal = self.checks.check("write-review-standard", name, carried=standard)
+        if refusal is not None:
+            return refusal
+        self.store.write_review_standard(name, answer.text, written_by="trainer")
+        return self.read_review_standard(name)
+
+    def read_review_standard(self, name: str) -> dict | Refusal:
+        refusal = self.checks.check("read-review-standard", name)
+        if refusal is not None:
+            return refusal
+        service = self.store.read_service(name)
+        return {field: service[field] for field in REVIEW_STANDARD_FIELDS}
 
     async def validate(self, name: str, pass_criteria: str) -> dict | Refusal:
         refusal = self.checks.check("validate", name, carried=pass_criteria)

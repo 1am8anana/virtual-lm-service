@@ -2,11 +2,11 @@ import pytest
 
 from service_builder.call_checks import CallChecks
 from service_builder.operations import Operations
-from service_builder.run_a_service import RunAService
+from service_builder.server import build_operations as build_the_real_operations
+from service_builder.settings import Settings
 from service_builder.store import Store
-from service_builder.validation import Validation
 from tests.load_sample_services import load_sample_services
-from tests.stand_ins import StandInWorker
+from tests.stand_ins import StandInClaude, StandInWorker
 
 DRAFT = "ticket-summary@helpdesk.1.0"
 RELEASED = "ticket-triage@helpdesk.2.0"
@@ -40,19 +40,18 @@ def worker() -> StandInWorker:
 
 
 @pytest.fixture
-def operations(store: Store, checks: CallChecks, worker: StandInWorker) -> Operations:
-    return build_operations(store, checks, worker)
+def claude() -> StandInClaude:
+    return StandInClaude()
 
 
-def build_operations(store, checks, worker, validate_wait_seconds: float = 5.0) -> Operations:
-    run_a_service = RunAService(worker)
-    return Operations(
-        store=store,
-        checks=checks,
-        run_a_service=run_a_service,
-        validation=Validation(store, run_a_service),
-        validate_wait_seconds=validate_wait_seconds,
-    )
+@pytest.fixture
+def operations(store: Store, worker: StandInWorker, claude: StandInClaude) -> Operations:
+    return build_operations(store, worker, claude)
+
+
+def build_operations(store, worker, claude, **changed_settings) -> Operations:
+    settings = Settings(**{"validate_wait_seconds": 5.0, **changed_settings})
+    return build_the_real_operations(settings, store, worker, claude)
 
 
 def start_steering_run(store: Store, name: str, state: str = "waiting") -> None:

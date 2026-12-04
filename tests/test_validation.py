@@ -60,6 +60,7 @@ async def test_flow_a4_every_challenge_is_answered_and_compared(operations, work
         "failed": 1,
         "total": 3,
         "failed_challenges": [{"number": 2, "why": "not_an_exact_match", "failed_fields": ["summary"]}],
+        "standard_gaps": [],
     }
     assert report["results"] == [
         {
@@ -146,7 +147,7 @@ async def test_a_worker_that_cannot_be_reached_stops_the_validation(operations, 
 
 
 async def test_a_long_validation_answers_still_running_and_goes_on_inside_the_server(store, checks, worker):
-    operations = build_operations(store, checks, worker, validate_wait_seconds=0.05)
+    operations = build_operations(store, worker, None, validate_wait_seconds=0.05)
     operations.write_instruction(DRAFT, INSTRUCTION)
     operations.import_challenges(DRAFT, rows(3))
     for number in [1, 2, 3]:
@@ -170,7 +171,7 @@ async def test_a_long_validation_answers_still_running_and_goes_on_inside_the_se
 
 
 async def test_while_a_validation_runs_only_reads_and_use_are_allowed(store, checks, worker):
-    operations = build_operations(store, checks, worker, validate_wait_seconds=0.05)
+    operations = build_operations(store, worker, None, validate_wait_seconds=0.05)
     operations.write_instruction(DRAFT, INSTRUCTION)
     operations.import_challenges(DRAFT, rows(1))
     worker.will_reply(answered({"summary": "Summary 1"}))
@@ -213,7 +214,7 @@ async def test_the_report_keeps_its_own_copy_of_the_instruction(operations, work
 
 
 async def test_a_restart_stops_a_running_validation_and_frees_the_service(store, checks, worker):
-    operations = build_operations(store, checks, worker, validate_wait_seconds=0.05)
+    operations = build_operations(store, worker, None, validate_wait_seconds=0.05)
     operations.write_instruction(DRAFT, INSTRUCTION)
     operations.import_challenges(DRAFT, rows(1))
     worker.will_reply(answered({"summary": "Summary 1"}))

@@ -1,12 +1,15 @@
 from mcp.server.mcpserver import MCPServer
 
 from service_builder.call_checks import CallChecks
+from service_builder.claude_api_client import ClaudeApiClient
 from service_builder.http_endpoint import register_http_endpoint
 from service_builder.operations import Operations
+from service_builder.reviewers import Reviewers
 from service_builder.run_a_service import RunAService
 from service_builder.settings import SERVER_NAME, Settings
 from service_builder.store import Store
 from service_builder.tools import register_tools
+from service_builder.trainer import Trainer
 from service_builder.validation import Validation
 from service_builder.worker_client import WorkerClient
 
@@ -30,16 +33,21 @@ def build_worker_client(settings: Settings) -> WorkerClient:
     )
 
 
-def build_server(settings: Settings, store: Store, worker: WorkerClient) -> MCPServer:
-    checks = CallChecks(store, most_challenges=settings.most_challenges)
+def build_operations(settings: Settings, store: Store, worker: WorkerClient, claude: ClaudeApiClient) -> Operations:
     run_a_service = RunAService(worker)
-    operations = Operations(
+    reviewers = Reviewers(claude, settings.reviewer_model, settings.longest_explanation)
+    return Operations(
         store=store,
-        checks=checks,
+        checks=CallChecks(store, most_challenges=settings.most_challenges),
         run_a_service=run_a_service,
-        validation=Validation(store, run_a_service),
+        validation=Validation(store, run_a_service, reviewers, settings.most_results_for_one_reviewer),
+        trainer=Trainer(claude, settings.trainer_model),
         validate_wait_seconds=settings.validate_wait_seconds,
     )
+
+
+def build_server(settings: Settings, store: Store, worker: WorkerClient, claude: ClaudeApiClient) -> MCPServer:
+    operations = build_operations(settings, store, worker, claude)
     mcp = MCPServer(SERVER_NAME, instructions=INSTRUCTIONS)
     register_tools(mcp, operations)
     register_http_endpoint(mcp, operations)

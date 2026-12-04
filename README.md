@@ -9,7 +9,7 @@ A working title. The product lets a team design, test and release virtual API se
 | `virtual-api-service-build-kit.zip` | The requirements, the record of the mockup, the brief for the build, the flows and the sample data. The requirements in it are the source of truth |
 | `diagrams/` | The accepted diagrams. The code follows them |
 | `service_builder/` | The product's server, in Python |
-| `tests/` | The tests of the rules, with a stand-in for the worker, and the sample services |
+| `tests/` | The tests of the rules, with stand-ins for the worker and for the Claude API, and the sample services |
 | `worker/` | How the worker's llama-cpp is started |
 | `spike/` | Stage 0 of the build: a hello-world MCP App that confirms the route. Not part of the product |
 | `scripts/rebuild_kit.py` | Rebuilds the kit ZIP after the requirements change |
@@ -27,8 +27,11 @@ Diagram CD-2 names twelve parts. Each one is a file of `service_builder`, and a 
 | Operations | `operations.py` | Stage 1 |
 | Call checks | `call_checks.py`, with `names.py` and `refusal.py` | Stage 1 |
 | Validation | `validation.py` | Stage 5 |
+| Trainer | `trainer.py` | Stage 6 |
+| Reviewers | `reviewers.py`, with `reviewer_response.schema.json` | Stage 6 |
 | Run a service | `run_a_service.py`, with `failure.py` | Stage 3 |
 | Store | `store.py`, with `schema.sql` | Stage 1 |
+| Claude API client | `claude_api_client.py` | Stage 6 |
 | Worker client | `worker_client.py` | Stage 3 |
 
 `schemas.py` checks a value against a JSON Schema and says in plain words what does not fit.
@@ -53,6 +56,12 @@ tmux kill-session -t vas-server
 
 The server listens on port 8765, on this machine's own address only. Its database is `data/service-builder.db` and its log is `data/server.log`.
 
+The log has one line for every call to the Claude API, with the tokens in and out. To see them:
+
+```bash
+grep claude_api_client data/server.log
+```
+
 To put the six sample services into the database, in their starting state:
 
 ```bash
@@ -71,6 +80,11 @@ To put the six sample services into the database, in their starting state:
 | `VAS_WORKER_TIME_LIMIT_SECONDS` | `60` | The time limit for one answer of the worker |
 | `VAS_MOST_CHALLENGES` | `100` | The most challenges a service holds |
 | `VAS_VALIDATE_WAIT_SECONDS` | `180` | How long `validate` waits before it answers "still running" |
+| `VAS_TRAINER_MODEL` | `claude-opus-5-5` | The Claude model of the trainer |
+| `VAS_REVIEWER_MODEL` | `claude-opus-5-5` | The Claude model of the reviewers |
+| `VAS_CLAUDE_TIME_LIMIT_SECONDS` | `110` | The time limit for one call to the Claude API |
+| `VAS_MOST_RESULTS_FOR_ONE_REVIEWER` | `10` | The most results one reviewer is given |
+| `VAS_LONGEST_EXPLANATION` | `300` | The most characters kept of a reviewer's explanation |
 | `ANTHROPIC_API_KEY` | none | The Claude API key, for the trainer and the reviewers |
 
 The server reads the file `.env` at the top of the repository when it starts, and git ignores that file. The key goes there, as in `.env.example`. A variable that is already set in the environment wins over the file.

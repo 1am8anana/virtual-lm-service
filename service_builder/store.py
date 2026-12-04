@@ -119,9 +119,11 @@ class Store:
     def finish_validation(self, validation_id: int, results: list[dict], digest: dict) -> None:
         with self.db:
             for result in results:
+                review = result["review"] or {}
                 self.db.execute(
-                    "INSERT INTO result (validation_id, challenge_id, answer, passed, why, fields_that_differ) "
-                    "VALUES (?, ?, ?, ?, ?, ?)",
+                    "INSERT INTO result (validation_id, challenge_id, answer, passed, why, fields_that_differ, "
+                    "review_verdict, review_explanation, review_failed_fields, review_standard_gap) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
                     (
                         validation_id,
                         result["challenge_id"],
@@ -129,12 +131,24 @@ class Store:
                         result["passed"],
                         result["why"],
                         json.dumps(result["fields_that_differ"], ensure_ascii=False),
+                        review.get("verdict"),
+                        review.get("explanation"),
+                        None if not review else json.dumps(review["failed_fields"], ensure_ascii=False),
+                        review.get("standard_gap"),
                     ),
                 )
             self.db.execute(
                 "UPDATE validation SET state = 'finished', digest = ? WHERE id = ?",
                 (json.dumps(digest, ensure_ascii=False), validation_id),
             )
+
+    def set_batches_total(self, validation_id: int, total: int) -> None:
+        with self.db:
+            self.db.execute("UPDATE validation SET batches_total = ? WHERE id = ?", (total, validation_id))
+
+    def add_batch_done(self, validation_id: int) -> None:
+        with self.db:
+            self.db.execute("UPDATE validation SET batches_done = batches_done + 1 WHERE id = ?", (validation_id,))
 
     def stop_validation(self, validation_id: int, because: str) -> None:
         with self.db:
@@ -163,14 +177,14 @@ class Store:
 
     def read_results(self, validation_id: int) -> list[dict]:
         rows = self.db.execute(
-            "SELECT challenge.number, challenge.expected_output, result.answer, result.passed, result.why, "
-            "result.fields_that_differ "
+            "SELECT challenge.number, challenge.expected_output, result.* "
             "FROM result JOIN challenge ON challenge.id = result.challenge_id "
             "WHERE result.validation_id = ? ORDER BY challenge.number",
             (validation_id,),
         )
-        return [
-            {
+        results = []
+        for row in rows:
+            result = {
                 "number": row["number"],
                 "expected_output": json.loads(row["expected_output"]),
                 "answer": None if row["answer"] is None else json.loads(row["answer"]),
@@ -178,8 +192,20 @@ class Store:
                 "why": row["why"],
                 "fields_that_differ": json.loads(row["fields_that_differ"]),
             }
-            for row in rows
-        ]
+            if row["review_verdict"] is not None:
+                result["review_verdict"] = row["review_verdict"]
+                result["review_explanation"] = row["review_explanation"]
+                result["review_failed_fields"] = json.loads(row["review_failed_fields"])
+                result["review_standard_gap"] = row["review_standard_gap"]
+            results.append(result)
+        return results
+
+    def write_review_standard(self, name: str, review_standard: str, written_by: str) -> None:
+        with self.db:
+            self.db.execute(
+                "UPDATE service SET review_standard = ?, review_standard_written_by = ? WHERE name = ?",
+                (review_standard, written_by, name),
+            )
 
     def delete_service(self, name: str) -> None:
         with self.db:

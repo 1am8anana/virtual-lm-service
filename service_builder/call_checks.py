@@ -151,6 +151,16 @@ def lacks_a_review_standard(service: dict) -> Refusal:
 def check_what_the_service_has(call: str, service: dict, carried: object, challenges: int) -> Refusal | None:
     if call == "call-service" and not service["instruction"]:
         return lacks_an_instruction(service)
+    if call == "write-review-standard" and carried is None and challenges == 0:
+        return Refusal(
+            check=SERVICE_LACKS_SOMETHING,
+            what=f"`{service['name']}` has no challenges yet.",
+            why="The trainer writes a review standard from the challenges of the service.",
+            next_step=(
+                "Import them with `import-challenges` first. "
+                "Or pass the user's own rules as `standard`, which needs no challenges."
+            ),
+        )
     if call == "validate":
         if not service["instruction"]:
             return lacks_an_instruction(service)

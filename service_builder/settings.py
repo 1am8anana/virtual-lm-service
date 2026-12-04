@@ -18,6 +18,11 @@ class Settings:
     worker_time_limit_seconds: float = 60.0
     most_challenges: int = 100
     validate_wait_seconds: float = 180.0
+    trainer_model: str = "claude-opus-5-5"
+    reviewer_model: str = "claude-opus-5-5"
+    claude_time_limit_seconds: float = 110.0
+    most_results_for_one_reviewer: int = 10
+    longest_explanation: int = 300
 
 
 def load_env_file(path: Path = ENV_FILE) -> None:
@@ -45,4 +50,13 @@ def read_settings() -> Settings:
         ),
         most_challenges=int(os.environ.get("VAS_MOST_CHALLENGES", defaults.most_challenges)),
         validate_wait_seconds=float(os.environ.get("VAS_VALIDATE_WAIT_SECONDS", defaults.validate_wait_seconds)),
+        trainer_model=os.environ.get("VAS_TRAINER_MODEL", defaults.trainer_model),
+        reviewer_model=os.environ.get("VAS_REVIEWER_MODEL", defaults.reviewer_model),
+        claude_time_limit_seconds=float(
+            os.environ.get("VAS_CLAUDE_TIME_LIMIT_SECONDS", defaults.claude_time_limit_seconds)
+        ),
+        most_results_for_one_reviewer=int(
+            os.environ.get("VAS_MOST_RESULTS_FOR_ONE_REVIEWER", defaults.most_results_for_one_reviewer)
+        ),
+        longest_explanation=int(os.environ.get("VAS_LONGEST_EXPLANATION", defaults.longest_explanation)),
     )

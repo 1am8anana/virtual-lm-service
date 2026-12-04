@@ -1,6 +1,5 @@
 import pytest
 
-from service_builder.call_checks import CallChecks
 from service_builder.refusal import (
     CALL_CARRIES_SOMETHING_UNACCEPTABLE,
     NO_SUCH_SERVICE,
@@ -161,7 +160,7 @@ def test_a_hundred_rows_are_taken_and_a_hundred_and_one_are_refused(operations):
 
 
 def test_the_limit_is_a_setting(store, worker):
-    operations = build_operations(store, CallChecks(store, most_challenges=3), worker)
+    operations = build_operations(store, worker, None, most_challenges=3)
 
     assert operations.import_challenges(DRAFT, summary_rows(3))["imported"] == 3
     assert operations.import_challenges(DRAFT, summary_rows(4)).why == "A service holds at most 3 challenges."

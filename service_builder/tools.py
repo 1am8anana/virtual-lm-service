@@ -68,6 +68,23 @@ READ_CHALLENGES = (
     "Show them to the user as a table. It works in every status."
 )
 
+WRITE_REVIEW_STANDARD = (
+    "Saves the review standard of a draft: a written description of how an answer that does not equal the expected output "
+    "is judged, which differences are acceptable and which are not. Reviewers judge by it in review mode. "
+    "There are two ways. With `standard`, that text is saved as written: use it when the user has said how results "
+    "should be judged, or when you wrote the standard from what the user told you. "
+    "Without `standard`, the trainer writes it from the description, the spec and the challenges, "
+    "and from `knowledge` if you pass it: what the user and their project know about the task. "
+    "That needs challenges, and the call waits for the trainer, which can take a minute or two. "
+    "The new standard takes the place of the earlier one, and nothing else is removed. "
+    "Show the saved standard to the user, so they can check that it judges as they would. Only a draft can be changed."
+)
+
+READ_REVIEW_STANDARD = (
+    "Reads the review standard of one service, and who wrote it: the chat side, or the trainer. "
+    "The standard is null when the service has none yet. It works in every status."
+)
+
 VALIDATE = (
     "Tests the instruction of a draft on its challenges. The worker answers every challenge, one after another, "
     "and each answer is compared with the expected output. "
@@ -163,6 +180,25 @@ def register_tools(mcp: MCPServer, operations: Operations) -> None:
     @mcp.tool(name="read-challenges", description=READ_CHALLENGES, annotations=ONLY_READS)
     async def read_challenges(name: ServiceName) -> CallToolResult:
         return answer("read-challenges", operations.read_challenges(name))
+
+    @mcp.tool(name="write-review-standard", description=WRITE_REVIEW_STANDARD, annotations=CHANGES_THINGS)
+    async def write_review_standard(
+        name: ServiceName,
+        standard: Annotated[
+            str | None,
+            Field(min_length=1, description="The review standard, as the user wants it. Leave it out to let the trainer write it."),
+        ] = None,
+        knowledge: Annotated[
+            str | None,
+            Field(description="What the user and their project know about the task. Only used when the trainer writes."),
+        ] = None,
+    ) -> CallToolResult:
+        outcome = await operations.write_review_standard(name, standard, knowledge)
+        return answer("write-review-standard", outcome)
+
+    @mcp.tool(name="read-review-standard", description=READ_REVIEW_STANDARD, annotations=ONLY_READS)
+    async def read_review_standard(name: ServiceName) -> CallToolResult:
+        return answer("read-review-standard", operations.read_review_standard(name))
 
     @mcp.tool(name="validate", description=VALIDATE, annotations=CHANGES_THINGS)
     async def validate(

@@ -1,0 +1,56 @@
+{
+  "type": "object",
+  "properties": {
+    "reviews": {
+      "type": "array",
+      "description": "One entry for each challenge in the batch, in the order given.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "challenge": {
+            "type": "integer",
+            "description": "The number of the challenge, exactly as given."
+          },
+          "explanation": {
+            "type": "string",
+            "description": "At most two sentences: what differs from the expected output, and why the review standard does or does not accept it."
+          },
+          "failed_fields": {
+            "type": "array",
+            "description": "The names of the differing response fields that the review standard does not accept. Empty when the verdict is pass.",
+            "items": {
+              "type": "string"
+            }
+          },
+          "standard_gap": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "If the review standard did not cover this case, one sentence saying what it did not say. Otherwise null."
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "pass",
+              "fail"
+            ],
+            "description": "pass if the review standard accepts every differing field, otherwise fail."
+          }
+        },
+        "required": [
+          "challenge",
+          "explanation",
+          "failed_fields",
+          "standard_gap",
+          "verdict"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "reviews"
+  ],
+  "additionalProperties": false
+}
