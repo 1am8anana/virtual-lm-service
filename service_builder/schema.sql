@@ -52,7 +52,7 @@ CREATE TABLE IF NOT EXISTS round (
     id INTEGER PRIMARY KEY,
     run_id INTEGER NOT NULL REFERENCES steering_run (id) ON DELETE CASCADE,
     number INTEGER NOT NULL,
-    instruction TEXT NOT NULL,
+    instruction TEXT,
     diagnosis TEXT,
     step INTEGER NOT NULL CHECK (step BETWEEN 1 AND 5),
     UNIQUE (run_id, number)

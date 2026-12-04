@@ -83,6 +83,15 @@ def test_a_validation_has_exactly_one_owner(store):
             )
 
 
+def test_a_round_is_added_before_its_instruction_is_written(store):
+    start_steering_run(store, DRAFT, "running")
+    with store.db:
+        store.db.execute("INSERT INTO round (run_id, number, step) VALUES (1, 1, 1)")
+    round_row = store.db.execute("SELECT instruction, step FROM round").fetchone()
+    assert round_row["instruction"] is None
+    assert round_row["step"] == 1
+
+
 def test_no_run_is_going_on_a_fresh_service(store):
     assert not store.run_going(DRAFT)
 
