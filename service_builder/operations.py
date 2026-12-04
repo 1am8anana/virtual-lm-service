@@ -281,6 +281,12 @@ class Operations:
         self.steering_engine.start(run_id)
         return steering_report.the_run(self.store, self.store.read_run(run_id))
 
+    def poll_steering(self, run_id: int, name: str) -> dict:
+        run = self.store.read_run(run_id)
+        if run is None:
+            return steering_report.a_run_that_is_gone(self.store, run_id, name)
+        return steering_report.the_run(self.store, run)
+
     def read_steering_report(self, name: str, round_number: int | None) -> dict | Refusal:
         refusal = self.checks.check("read-steering-report", name)
         if refusal is not None:

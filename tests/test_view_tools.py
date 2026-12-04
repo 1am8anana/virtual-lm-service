@@ -4,18 +4,26 @@ import pytest
 from mcp.client import Client
 
 from service_builder.server import build_server
-from service_builder.tools import SCHEMA_UI
+from service_builder.tools import SCHEMA_UI, STEERING_PROGRESS
 from tests.conftest import A_SPEC, DRAFT, NOBODY, RELEASED, SUMMARY, TICKET
 
 pytestmark = pytest.mark.anyio
 
 A_VIEW = "<p>the schema UI</p>"
-FOR_THE_VIEW_ONLY = ["save-schema", "sync-proposal"]
+ANOTHER_VIEW = "<p>the steering progress view</p>"
+FOR_THE_VIEW_ONLY = ["save-schema", "sync-proposal", "poll-steering"]
+VIEW_OF = {
+    "write-spec": SCHEMA_UI,
+    "save-schema": SCHEMA_UI,
+    "sync-proposal": SCHEMA_UI,
+    "steering": STEERING_PROGRESS,
+    "poll-steering": STEERING_PROGRESS,
+}
 
 
 @pytest.fixture
 async def client(operations):
-    async with Client(build_server(operations, A_VIEW)) as connected:
+    async with Client(build_server(operations, A_VIEW, ANOTHER_VIEW)) as connected:
         yield connected
 
 
@@ -28,29 +36,32 @@ async def propose(client, **changes) -> dict:
     return result.structured_content
 
 
-async def test_the_server_has_seventeen_tools(client):
+async def test_the_server_has_eighteen_tools(client):
     tools = (await client.list_tools()).tools
-    assert len(tools) == 17
+    assert len(tools) == 18
 
 
-async def test_the_three_spec_tools_point_at_the_schema_ui(client):
+async def test_five_tools_point_at_their_view(client):
     tools = {tool.name: tool for tool in (await client.list_tools()).tools}
-    for name in ["write-spec", *FOR_THE_VIEW_ONLY]:
-        assert tools[name].meta["ui"]["resourceUri"] == SCHEMA_UI
-        assert tools[name].meta["ui/resourceUri"] == SCHEMA_UI
+    for name, view in VIEW_OF.items():
+        assert tools[name].meta["ui"]["resourceUri"] == view
+        assert tools[name].meta["ui/resourceUri"] == view
+    assert [name for name, tool in tools.items() if tool.meta and "ui" in tool.meta] == list(VIEW_OF)
 
 
-async def test_claude_sees_write_spec_and_only_a_view_sees_the_other_two(client):
+async def test_claude_sees_the_two_tools_that_open_a_view_and_only_a_view_sees_the_other_three(client):
     tools = {tool.name: tool for tool in (await client.list_tools()).tools}
-    assert "visibility" not in tools["write-spec"].meta["ui"]
+    for name in ["write-spec", "steering"]:
+        assert "visibility" not in tools[name].meta["ui"]
     for name in FOR_THE_VIEW_ONLY:
         assert tools[name].meta["ui"]["visibility"] == ["app"]
 
 
-async def test_the_schema_ui_is_a_resource_that_a_host_can_show(client):
-    result = await client.read_resource(SCHEMA_UI)
+@pytest.mark.parametrize("uri, html", [(SCHEMA_UI, A_VIEW), (STEERING_PROGRESS, ANOTHER_VIEW)])
+async def test_each_view_is_a_resource_that_a_host_can_show(client, uri, html):
+    result = await client.read_resource(uri)
     view = result.contents[0]
-    assert view.text == A_VIEW
+    assert view.text == html
     assert view.mime_type == "text/html;profile=mcp-app"
 
 
@@ -140,3 +151,70 @@ async def test_sync_proposal_for_a_number_nobody_has_is_refused(client):
     result = await client.call_tool("sync-proposal", {"proposal_id": 999})
     assert result.is_error
     assert result.structured_content["what"] == "No proposal has the number 999."
+
+
+async def start_a_run(client, operations, worker) -> dict:
+    worker.hold_every_answer()
+    operations.write_instruction(DRAFT, "Summarise the ticket.")
+    operations.import_challenges(DRAFT, [{"input": TICKET, "expected_output": SUMMARY}])
+    result = await client.call_tool("steering", {"name": DRAFT, "pass_criteria": "exact_match"})
+    assert not result.is_error
+    return result
+
+
+async def test_steering_answers_in_two_parts(client, operations, worker):
+    result = await start_a_run(client, operations, worker)
+    words = result.content[0].text
+    assert f"Prompt-steering is started on `{DRAFT}`: pass criteria exact match, round limit 3, 1 challenges." in words
+    for_the_view = result.structured_content
+    assert for_the_view["name"] == DRAFT
+    assert for_the_view["state"] == "waiting"
+    assert for_the_view["round_limit"] == 3
+    assert for_the_view["starts_from_an_instruction"] is True
+    worker.let_the_answers_go()
+
+
+async def test_poll_steering_gives_the_view_what_read_steering_report_gives_claude(client, operations, worker):
+    started = (await start_a_run(client, operations, worker)).structured_content
+    polled = await client.call_tool("poll-steering", {"run_id": started["run_id"], "name": DRAFT})
+    read = await client.call_tool("read-steering-report", {"name": DRAFT})
+    assert polled.structured_content == read.structured_content
+    worker.let_the_answers_go()
+
+
+async def test_a_refused_steering_has_the_three_parts(client):
+    result = await client.call_tool("steering", {"name": DRAFT, "pass_criteria": "exact_match"})
+    assert result.is_error
+    assert result.structured_content["check"] == "service_lacks_something"
+
+
+async def test_poll_steering_says_when_a_newer_run_took_the_place_of_its_run(client, operations, store):
+    older = store.open_steering_run(DRAFT, "exact_match", 3, None, "An instruction.", "user")
+    store.open_steering_run(DRAFT, "exact_match", 3, None, "An instruction.", "user")
+    polled = await client.call_tool("poll-steering", {"run_id": older, "name": DRAFT})
+    assert polled.structured_content == {"name": DRAFT, "run_id": older, "state": "replaced", "replaced_because": "a_newer_run"}
+
+
+def an_ended_run(store) -> int:
+    run = store.open_steering_run(DRAFT, "exact_match", 3, None, "An instruction.", "user")
+    store.end_run(store.read_run(run), "failed", None, "The worker could not be reached.", "An instruction.", "user")
+    return run
+
+
+async def test_a_new_run_never_gets_the_number_of_an_earlier_one(store):
+    numbers = [store.open_steering_run(DRAFT, "exact_match", 3, None, None, None) for _ in range(3)]
+    assert numbers == sorted(set(numbers))
+
+
+async def test_poll_steering_says_when_the_challenges_changed(client, operations, store):
+    run = an_ended_run(store)
+    assert isinstance(operations.import_challenges(DRAFT, [{"input": TICKET, "expected_output": SUMMARY}]), dict)
+    polled = await client.call_tool("poll-steering", {"run_id": run, "name": DRAFT})
+    assert polled.structured_content["replaced_because"] == "the_challenges_changed"
+
+
+async def test_poll_steering_says_when_the_service_was_deleted(client, operations, store):
+    run = an_ended_run(store)
+    assert operations.delete(DRAFT)["deleted"]
+    polled = await client.call_tool("poll-steering", {"run_id": run, "name": DRAFT})
+    assert polled.structured_content["replaced_because"] == "the_service_was_deleted"

@@ -10,7 +10,7 @@ A working title. The product lets a team design, test and release virtual API se
 | `diagrams/` | The accepted diagrams. The code follows them |
 | `service_builder/` | The product's server, in Python |
 | `tests/` | The tests of the rules, with stand-ins for the worker and for the Claude API, and the sample services |
-| `views/` | The views of the MCP App, in TypeScript. So far the schema UI, with a development page that stands in for Claude. `views/README.md` has the commands |
+| `views/` | The two views of the MCP App, in TypeScript: the schema UI and the steering progress view, with a development page that stands in for Claude. `views/README.md` has the commands |
 | `compose.yaml`, `Dockerfile` | How the product's server and the worker are kept running, in two containers |
 | `worker/` | The worker's model file, and notes on the worker |
 | `spike/` | Stage 0 of the build: a hello-world MCP App that confirms the route. Not part of the product |
@@ -60,7 +60,7 @@ docker compose down
 
 The second command builds the server's image, with the views inside it, and starts the server and the worker. `docs/operating-notes.md` has the rest.
 
-The server has 17 tools: 15 for Claude, and 2 that only the schema UI calls. `write-spec` opens the schema UI in the conversation.
+The server has 18 tools: 15 for Claude, and 3 that only a view calls. `write-spec` opens the schema UI in the conversation, and `steering` opens the steering progress view.
 
 The server listens on port 8765, on this machine's own address only. Its database is `data/service-builder.db` and its log is `data/server.log`.
 

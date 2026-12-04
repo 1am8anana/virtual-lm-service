@@ -26,6 +26,7 @@ def read_view(folder: Path, name: str) -> str:
 def main() -> None:
     settings = read_settings()
     schema_ui = read_view(settings.views_folder, "schema-ui.html")
+    steering_progress = read_view(settings.views_folder, "steering-progress.html")
     settings.log_file.parent.mkdir(parents=True, exist_ok=True)
     logging.basicConfig(
         level=logging.INFO,
@@ -36,7 +37,7 @@ def main() -> None:
     claude = ClaudeApiClient(settings.claude_time_limit_seconds)
     operations = build_operations(settings, store, build_worker_client(settings), claude)
     logging.getLogger("service_builder").info("after the restart: %s", operations.after_a_restart())
-    server = build_server(operations, schema_ui)
+    server = build_server(operations, schema_ui, steering_progress)
     server.run(
         "streamable-http",
         host=settings.host,

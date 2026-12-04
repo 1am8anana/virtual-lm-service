@@ -10,7 +10,7 @@ from service_builder.run_a_service import RunAService
 from service_builder.settings import SERVER_NAME, Settings
 from service_builder.steering_engine import SteeringEngine
 from service_builder.store import Store
-from service_builder.tools import SCHEMA_UI, register_tools, register_view_tools
+from service_builder.tools import SCHEMA_UI, STEERING_PROGRESS, register_tools, register_view_tools
 from service_builder.trainer import Trainer
 from service_builder.validation import Validation
 from service_builder.worker_client import WorkerClient
@@ -52,10 +52,11 @@ def build_operations(settings: Settings, store: Store, worker: WorkerClient, cla
     )
 
 
-def build_server(operations: Operations, schema_ui: str) -> MCPServer:
+def build_server(operations: Operations, schema_ui: str, steering_progress: str) -> MCPServer:
     apps = Apps()
     register_view_tools(apps, operations)
     apps.add_html_resource(SCHEMA_UI, schema_ui, name="Schema UI", prefers_border=True)
+    apps.add_html_resource(STEERING_PROGRESS, steering_progress, name="Steering progress", prefers_border=True)
     mcp = MCPServer(SERVER_NAME, instructions=INSTRUCTIONS, extensions=[apps])
     register_tools(mcp, operations)
     register_http_endpoint(mcp, operations)

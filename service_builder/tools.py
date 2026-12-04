@@ -29,6 +29,7 @@ CHANGES_THINGS = ToolAnnotations(read_only_hint=False, destructive_hint=True)
 PROPOSES = ToolAnnotations(read_only_hint=False, destructive_hint=False)
 
 SCHEMA_UI = "ui://virtual-api-service/schema-ui.html"
+STEERING_PROGRESS = "ui://virtual-api-service/steering-progress.html"
 
 WRITE_SPEC = (
     "Proposes the request and the response of a service, and opens the schema UI in the conversation. "
@@ -150,8 +151,14 @@ READ_VALIDATION_REPORT = (
     "no_validation_report: the service has not been validated. It works in every status."
 )
 
+POLL_STEERING = (
+    "Reads how one prompt-steering run is going, by the number of the run. "
+    "Only the steering progress view calls it, every few seconds, until the run has ended."
+)
+
 STEERING = (
     "Starts a prompt-steering run on a draft and answers at once. It does not wait for the run. "
+    "It opens the steering progress view in the conversation, which follows the run by itself. "
     "In a run, the trainer writes an instruction, the instruction is tested on every challenge, "
     "and the trainer diagnoses the result, round after round, until every challenge passes or the round limit is used up. "
     "The draft then keeps the instruction that passed the most challenges, counting the one it had before the run. "
@@ -161,7 +168,10 @@ STEERING = (
     "what the service is for, definitions and rules, edge cases, what a good result looks like. Pass it whenever you have it. "
     "The draft needs challenges. One steering run goes at a time on the whole server, so a run may wait its turn. "
     "While the run goes, the service can only be read and used. "
-    "A run takes minutes and costs Claude API calls. Read how it is going, and how it ended, with read-steering-report."
+    "A run takes minutes and costs Claude API calls. Read how it is going, and how it ended, with read-steering-report. "
+    "When the run has ended, the view tells you so in the background. "
+    "Its button, Explain this result, posts that question into the chat: "
+    "read the report then, and explain the result in plain words."
 )
 
 READ_STEERING_REPORT = (
@@ -246,6 +256,18 @@ def answer_with_a_view(call: str, outcome: dict | Refusal) -> CallToolResult:
     )
 
 
+def words_about_a_started_run(report: dict) -> str:
+    criteria = report["pass_criteria"].replace("_", " ")
+    return (
+        f"Prompt-steering is started on `{report['name']}`: pass criteria {criteria}, "
+        f"round limit {report['round_limit']}, {report['challenges']} challenges. "
+        "The steering progress view shows the run and follows it by itself. "
+        "The run begins as soon as no other run is going, and it takes minutes. "
+        "Tell the user that they can carry on in the chat. "
+        "Read how it is going, and how it ended, with read-steering-report."
+    )
+
+
 def register_view_tools(apps: Apps, operations: Operations) -> None:
     @apps.tool(
         resource_uri=SCHEMA_UI,
@@ -305,6 +327,45 @@ def register_view_tools(apps: Apps, operations: Operations) -> None:
     ) -> CallToolResult:
         outcome = operations.sync_proposal(proposal_id, unsaved_edits)
         return answer("sync-proposal", outcome, logged=unsaved_edits is not None)
+
+    @apps.tool(
+        resource_uri=STEERING_PROGRESS,
+        meta={"ui/resourceUri": STEERING_PROGRESS},
+        name="steering",
+        description=STEERING,
+        annotations=CHANGES_THINGS,
+    )
+    async def steering(
+        name: ServiceName,
+        pass_criteria: Annotated[Literal["exact_match", "review"], Field(description="How an answer is judged.")],
+        round_limit: Annotated[int | None, Field(ge=1, description="The most rounds the run may take. 3 when left out.")] = None,
+        knowledge: Annotated[
+            str | None,
+            Field(description="What the user and their project know about the task, for the trainer."),
+        ] = None,
+    ) -> CallToolResult:
+        outcome = operations.steering(name, pass_criteria, round_limit, knowledge)
+        if isinstance(outcome, Refusal):
+            return answer(f"steering {pass_criteria}", outcome)
+        log.info("steering %s done", pass_criteria)
+        return CallToolResult(
+            content=[TextContent(type="text", text=words_about_a_started_run(outcome))],
+            structured_content=outcome,
+        )
+
+    @apps.tool(
+        resource_uri=STEERING_PROGRESS,
+        visibility=["app"],
+        meta={"ui/resourceUri": STEERING_PROGRESS},
+        name="poll-steering",
+        description=POLL_STEERING,
+        annotations=ONLY_READS,
+    )
+    async def poll_steering(
+        run_id: Annotated[int, Field(description="The number of the run that the view shows.")],
+        name: ServiceName,
+    ) -> CallToolResult:
+        return answer("poll-steering", operations.poll_steering(run_id, name), logged=False)
 
 
 def register_tools(mcp: MCPServer, operations: Operations) -> None:
@@ -370,19 +431,6 @@ def register_tools(mcp: MCPServer, operations: Operations) -> None:
     @mcp.tool(name="read-validation-report", description=READ_VALIDATION_REPORT, annotations=ONLY_READS)
     async def read_validation_report(name: ServiceName) -> CallToolResult:
         return answer("read-validation-report", operations.read_validation_report(name))
-
-    @mcp.tool(name="steering", description=STEERING, annotations=CHANGES_THINGS)
-    async def steering(
-        name: ServiceName,
-        pass_criteria: Annotated[Literal["exact_match", "review"], Field(description="How an answer is judged.")],
-        round_limit: Annotated[int | None, Field(ge=1, description="The most rounds the run may take. 3 when left out.")] = None,
-        knowledge: Annotated[
-            str | None,
-            Field(description="What the user and their project know about the task, for the trainer."),
-        ] = None,
-    ) -> CallToolResult:
-        outcome = operations.steering(name, pass_criteria, round_limit, knowledge)
-        return answer(f"steering {pass_criteria}", outcome)
 
     @mcp.tool(name="read-steering-report", description=READ_STEERING_REPORT, annotations=ONLY_READS)
     async def read_steering_report(

@@ -17,7 +17,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 
 COPY service_builder service_builder
 COPY scripts scripts
-COPY --from=views /views/dist/schema-ui.html views/dist/schema-ui.html
+COPY --from=views /views/dist/schema-ui.html /views/dist/steering-progress.html views/dist/
 COPY docker-entrypoint.sh /usr/local/bin/docker-entrypoint.sh
 
 ENTRYPOINT ["docker-entrypoint.sh"]

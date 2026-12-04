@@ -21,7 +21,7 @@ def add_proposal(store, name: str, state: str) -> None:
 
 
 def test_the_store_has_the_seven_tables(store):
-    rows = store.db.execute("SELECT name FROM sqlite_master WHERE type = 'table'")
+    rows = store.db.execute("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%'")
     assert {row["name"] for row in rows} == SEVEN_TABLES
 
 

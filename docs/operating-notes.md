@@ -2,7 +2,7 @@
 
 How to run the Virtual API Service Builder on the internal server. Every command runs on the server, from the top of the repository.
 
-> **Draft, written on 2026-12-04, during the build.** It describes what is built so far: the server with 17 tools and the HTTP test endpoint, the worker, and the schema UI. The steering progress view is not built yet. The commands here were run on the server on that day, except four: `docker compose down`, `git pull`, going back to a backup, and a restart of the machine.
+> **Draft, written on 2026-12-04, during the build.** It describes what is built so far: the server with 18 tools and the HTTP test endpoint, the worker, and the two views. The commands here were run on the server on that day, except four: `docker compose down`, `git pull`, going back to a backup, and a restart of the machine.
 
 ## What runs
 
@@ -101,7 +101,7 @@ The tests run outside the containers, and need neither the worker nor the Claude
 
 The last command also builds the views, inside the image, so a change to a view needs nothing more. The views have tests of their own: `views/README.md`.
 
-A change to `service_builder/schema.sql` does not change a table that already exists in the database. During the build, such a table was dropped while it was empty and made again at the next start. Once the database holds real data, a change to a table needs a step of its own.
+A change to `service_builder/schema.sql` does not change a table that already exists in the database. During the build, such a table was dropped while it was empty and made again at the next start. That was done twice, last on 2026-12-04 for the table of steering runs. Once the database holds real data, a change to a table needs a step of its own.
 
 ## The settings
 
@@ -111,7 +111,7 @@ The Claude API key is the line `ANTHROPIC_API_KEY=` in `.env`. Git ignores that 
 
 ## The logs
 
-`data/server.log` has one line for each call of a tool, and one for each call to the Claude API. One call is left out: a view that only asks for the state of its proposal, which every open view does every 5 seconds. It grows without limit, so look at its size from time to time.
+`data/server.log` has one line for each call of a tool, and one for each call to the Claude API. Two calls are left out, because an open view makes them every 5 seconds: a schema UI that asks for the state of its proposal, and a steering progress view that asks how its run is going. It grows without limit, so look at its size from time to time.
 
 ```bash
 tail -n 50 data/server.log

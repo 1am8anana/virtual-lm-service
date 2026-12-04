@@ -2,6 +2,10 @@ from service_builder import validation
 from service_builder.store import Store
 
 NO_STEERING_RUN = "no_steering_run"
+REPLACED = "replaced"
+A_NEWER_RUN = "a_newer_run"
+THE_CHALLENGES_CHANGED = "the_challenges_changed"
+THE_SERVICE_WAS_DELETED = "the_service_was_deleted"
 NO_SUCH_ROUND = "no_such_round"
 NO_BASELINE = "no_baseline"
 
@@ -87,6 +91,7 @@ def the_run(store: Store, run: dict) -> dict:
         "knowledge": run["knowledge"],
         "review_standard_used": run["review_standard_used"],
         "started_at": run["started_at"],
+        "starts_from_an_instruction": bool(run["starting_instruction"]),
         "now": what_the_run_is_doing(run, rounds, going),
         "baseline": pass_count(baseline),
         "rounds": counts,
@@ -95,6 +100,18 @@ def the_run(store: Store, run: dict) -> dict:
         "kept_round": run["kept_round"],
         "challenges_the_standard_did_not_cover": challenges_with_a_gap(everything),
     }
+
+
+def why_a_run_is_gone(store: Store, name: str) -> str:
+    if store.read_service(name) is None:
+        return THE_SERVICE_WAS_DELETED
+    if store.read_steering_run(name) is not None:
+        return A_NEWER_RUN
+    return THE_CHALLENGES_CHANGED
+
+
+def a_run_that_is_gone(store: Store, run_id: int, name: str) -> dict:
+    return {"name": name, "run_id": run_id, "state": REPLACED, "replaced_because": why_a_run_is_gone(store, name)}
 
 
 def the_baseline(store: Store, run: dict) -> dict:

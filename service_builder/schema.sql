@@ -35,7 +35,7 @@ CREATE TABLE IF NOT EXISTS challenge (
 );
 
 CREATE TABLE IF NOT EXISTS steering_run (
-    id INTEGER PRIMARY KEY,
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     service_name TEXT NOT NULL UNIQUE REFERENCES service (name) ON DELETE CASCADE,
     state TEXT NOT NULL CHECK (state IN ('waiting', 'running', 'ended')),
     ending TEXT CHECK (ending IN ('nothing_to_do', 'all_passed', 'round_limit_reached', 'no_improvement', 'failed')),
