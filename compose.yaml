@@ -1,0 +1,53 @@
+name: vas
+
+services:
+  server:
+    build: .
+    image: vas-server
+    container_name: vas-server
+    restart: unless-stopped
+    depends_on:
+      - worker
+    ports:
+      - "127.0.0.1:8765:8765"
+    env_file:
+      - .env
+    environment:
+      VAS_HOST: 0.0.0.0
+      VAS_WORKER_URL: http://worker:8080
+    volumes:
+      - ./data:/app/data
+      - /etc/localtime:/etc/localtime:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('127.0.0.1', 8765), 2)"]
+      interval: 30s
+      timeout: 5s
+      start_period: 20s
+
+  worker:
+    image: ghcr.io/ggml-org/llama.cpp@sha256:10a38e6cc91760ab157f0a0a8546218d35f4a314432a70298abfa3d096829ad7
+    container_name: vas-worker
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - ./worker/models:/models:ro
+    command:
+      - --model
+      - /models/LFM3-1.7B-Q4_K_M.gguf
+      - --alias
+      - lfm3-1.7b
+      - --ctx-size
+      - "32768"
+      - --parallel
+      - "1"
+      - --threads
+      - "8"
+      - --reasoning
+      - "off"
+      - --temp
+      - "0.1"
+      - --top-k
+      - "50"
+      - --repeat-penalty
+      - "1.1"

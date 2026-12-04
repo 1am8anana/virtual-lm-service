@@ -10,7 +10,8 @@ A working title. The product lets a team design, test and release virtual API se
 | `diagrams/` | The accepted diagrams. The code follows them |
 | `service_builder/` | The product's server, in Python |
 | `tests/` | The tests of the rules, with stand-ins for the worker and for the Claude API, and the sample services |
-| `worker/` | How the worker's llama-cpp is started |
+| `compose.yaml`, `Dockerfile` | How the product's server and the worker are kept running, in two containers |
+| `worker/` | The worker's model file, and notes on the worker |
 | `spike/` | Stage 0 of the build: a hello-world MCP App that confirms the route. Not part of the product |
 | `docs/` | The setup guide for teammates and the operating notes. Both are drafts |
 | `scripts/` | Small helpers: rebuild the kit ZIP after the requirements change, back up the database, and add up what the Claude API has cost |
@@ -49,12 +50,14 @@ Everything runs from the top of the repository.
 ```
 
 ```bash
-tmux new-session -d -s vas-server ".venv/bin/python -m service_builder"
+docker compose up -d --build
 ```
 
 ```bash
-tmux kill-session -t vas-server
+docker compose down
 ```
+
+The first command builds the server's image and starts the server and the worker. `docs/operating-notes.md` has the rest.
 
 The server listens on port 8765, on this machine's own address only. Its database is `data/service-builder.db` and its log is `data/server.log`.
 
@@ -74,6 +77,7 @@ To put the six sample services into the database, in their starting state:
 
 | Environment variable | Default | What it sets |
 |---|---|---|
+| `VAS_HOST` | `127.0.0.1` | The address the server listens on. In its container it is `0.0.0.0`, and the container's port is published on this machine's own address only |
 | `VAS_PORT` | `8765` | The port of the server |
 | `VAS_DATABASE` | `data/service-builder.db` | The database file |
 | `VAS_LOG_FILE` | `data/server.log` | The log file |
@@ -90,4 +94,4 @@ To put the six sample services into the database, in their starting state:
 | `VAS_DEFAULT_ROUND_LIMIT` | `3` | The round limit of a steering run that is given none |
 | `ANTHROPIC_API_KEY` | none | The Claude API key, for the trainer and the reviewers |
 
-The server reads the file `.env` at the top of the repository when it starts, and git ignores that file. The key goes there, as in `.env.example`. A variable that is already set in the environment wins over the file.
+The key goes into the file `.env` at the top of the repository, as in `.env.example`. Git ignores that file. `compose.yaml` hands what is in it to the server's container, and sets the two settings that differ inside a container: `VAS_HOST` and `VAS_WORKER_URL`. A server started by hand, outside a container, reads `.env` itself.

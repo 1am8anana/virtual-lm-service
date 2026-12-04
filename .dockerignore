@@ -1,0 +1,6 @@
+*
+!requirements.txt
+!service_builder
+!scripts
+!docker-entrypoint.sh
+**/__pycache__
