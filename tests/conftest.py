@@ -15,6 +15,20 @@ NOBODY = "nobody-home@helpdesk.1.0"
 
 TICKET = {"subject": "Charged twice this month", "body": "I was billed twice for my November subscription."}
 SUMMARY = {"summary": "The customer was charged twice in November."}
+A_SPEC = {
+    "request_schema": {
+        "type": "object",
+        "properties": {"text": {"type": "string"}},
+        "required": ["text"],
+        "additionalProperties": False,
+    },
+    "response_schema": {
+        "type": "object",
+        "properties": {"label": {"type": "string"}},
+        "required": ["label"],
+        "additionalProperties": False,
+    },
+}
 
 
 @pytest.fixture

@@ -10,6 +10,7 @@ from service_builder.refusal import (
     STATUS_DOES_NOT_ALLOW,
 )
 from tests.conftest import (
+    A_SPEC,
     DRAFT,
     NOBODY,
     RELEASED,
@@ -29,7 +30,7 @@ def test_a_call_on_a_name_that_does_not_exist_is_refused(checks, call):
 
 
 def test_write_spec_for_a_new_name_goes_ahead_when_the_name_fits(checks):
-    assert checks.check("write-spec", NOBODY) is None
+    assert checks.check("write-spec", NOBODY, carried=A_SPEC) is None
 
 
 def test_write_spec_for_a_new_name_is_refused_when_the_name_does_not_fit(checks):
@@ -64,7 +65,7 @@ def test_a_read_goes_ahead_in_every_status(checks, call, name):
     ],
 )
 def test_the_status_decides_which_call_is_allowed(checks, call, name, allowed):
-    refusal = checks.check(call, name)
+    refusal = checks.check(call, name, carried=A_SPEC)
     if allowed:
         assert refusal is None
     else:

@@ -1,5 +1,5 @@
 from jsonschema import Draft202012Validator
-from jsonschema.exceptions import ValidationError
+from jsonschema.exceptions import SchemaError, ValidationError
 
 TYPE_IN_WORDS = {
     "string": "text",
@@ -40,6 +40,22 @@ def in_plain_words(error: ValidationError) -> list[str]:
         choices = ", ".join(str(choice) for choice in error.validator_value)
         return [f"{named(error)} must be one of: {choices}"]
     return [f"{named(error)}: {error.message}"]
+
+
+def problem_with_a_schema(schema: object) -> str | None:
+    if not isinstance(schema, dict):
+        return "it is not a JSON object"
+    try:
+        Draft202012Validator.check_schema(schema)
+    except SchemaError as error:
+        return f"it is not a valid JSON Schema: {error.message}"
+    if schema.get("type") != "object":
+        return "its type is not object"
+    return None
+
+
+def count_fields(schema: dict) -> int:
+    return len(schema.get("properties", {}))
 
 
 def problems(value: object, schema: dict) -> list[str]:

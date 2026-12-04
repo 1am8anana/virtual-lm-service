@@ -1,5 +1,5 @@
 from service_builder.refusal import NO_SUCH_SERVICE, STATUS_DOES_NOT_ALLOW, Refusal
-from tests.conftest import DRAFT, NOBODY, RELEASED, RETIRED
+from tests.conftest import A_SPEC, DRAFT, NOBODY, RELEASED, RETIRED
 
 
 def test_flow_f_the_list_shows_every_service(operations):
@@ -36,7 +36,7 @@ def test_flow_e_a_released_service_is_retired(operations):
 def test_flow_e_a_draft_is_deleted_and_its_name_is_free_again(operations, checks):
     assert operations.delete(DRAFT) == {"name": DRAFT, "deleted": True}
     assert operations.read_spec(DRAFT).check == NO_SUCH_SERVICE
-    assert checks.check("write-spec", DRAFT) is None
+    assert checks.check("write-spec", DRAFT, carried=A_SPEC) is None
 
 
 def test_a_draft_is_released_and_is_then_read_only(operations):

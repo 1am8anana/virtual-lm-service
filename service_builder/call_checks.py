@@ -19,6 +19,7 @@ READS = {
     "read-steering-report",
 }
 USES = {"call-service"}
+SPEC_CALLS = {"write-spec", "save-schema"}
 
 STATUS_NEEDED = {
     "call-service": {"drafted", "released"},
@@ -65,7 +66,7 @@ WHY_AND_NEXT_STEP = {
 
 
 def check_new_name(call: str, name: str) -> Refusal | None:
-    if call != "write-spec":
+    if call not in SPEC_CALLS:
         return Refusal(
             check=NO_SUCH_SERVICE,
             what=f"No service is named `{name}`.",
@@ -231,6 +232,73 @@ def check_rows(service: dict, rows: list, most_challenges: int) -> Refusal | Non
     )
 
 
+def check_spec(request_schema: object, response_schema: object) -> Refusal | None:
+    wrong = []
+    for side, schema in (("request", request_schema), ("response", response_schema)):
+        problem = schemas.problem_with_a_schema(schema)
+        if problem is not None:
+            wrong.append(f"The {side}: {problem}.")
+    if not wrong:
+        return None
+    return Refusal(
+        check=CALL_CARRIES_SOMETHING_UNACCEPTABLE,
+        what="The spec is not two JSON Schemas of an object.",
+        why=" ".join(wrong),
+        next_step="Send the request and the response each as a JSON Schema of the type object, with its fields under properties.",
+    )
+
+
+def proposal_is_not_open(name: str, state: str) -> Refusal:
+    if state == "saved":
+        why = "This proposal was saved already."
+    else:
+        why = f"A newer proposal for `{name}` has taken the place of this one."
+    return Refusal(
+        check=CALL_CARRIES_SOMETHING_UNACCEPTABLE,
+        what="This proposal can no longer be saved.",
+        why=why,
+        next_step="Use the newest view of this service, or ask Claude for a new proposal.",
+    )
+
+
+def no_such_proposal(proposal_id: int) -> Refusal:
+    return Refusal(
+        check=CALL_CARRIES_SOMETHING_UNACCEPTABLE,
+        what=f"No proposal has the number {proposal_id}.",
+        why="A view saves the proposal that it shows.",
+        next_step="Ask Claude for a new proposal.",
+    )
+
+
+def needs_agreement_to_clear(name: str, challenges: int) -> Refusal:
+    return Refusal(
+        check=CALL_CARRIES_SOMETHING_UNACCEPTABLE,
+        what=f"Saving this spec changes the request or the response of `{name}`, which has {challenges} challenges.",
+        why=(
+            "The challenges would no longer fit, so they are removed, "
+            "with the validation report and the steering report. That needs the user's agreement."
+        ),
+        next_step="Tick the box in the view to agree, then press Save schema again. The review standard is kept.",
+    )
+
+
+def check_what_a_spec_call_carries(call: str, service: dict | None, carried: dict, challenges: int) -> Refusal | None:
+    if call == "save-schema" and carried["proposal_state"] != "open":
+        return proposal_is_not_open(carried["name"], carried["proposal_state"])
+    refusal = check_spec(carried["request_schema"], carried["response_schema"])
+    if refusal is not None:
+        return refusal
+    if call != "save-schema" or service is None or challenges == 0:
+        return None
+    changes = (
+        carried["request_schema"] != service["request_schema"]
+        or carried["response_schema"] != service["response_schema"]
+    )
+    if changes and not carried["clear_challenges"]:
+        return needs_agreement_to_clear(service["name"], challenges)
+    return None
+
+
 def body_is_not_json() -> Refusal:
     return Refusal(
         check=CALL_CARRIES_SOMETHING_UNACCEPTABLE,
@@ -248,7 +316,10 @@ class CallChecks:
     def check(self, call: str, name: str, carried: object = None) -> Refusal | None:
         service = self.store.read_service(name)
         if service is None:
-            return check_new_name(call, name)
+            refusal = check_new_name(call, name)
+            if refusal is not None:
+                return refusal
+            return check_what_a_spec_call_carries(call, None, carried, 0)
         if call in READS:
             return None
         refusal = check_status(call, service)
@@ -264,4 +335,6 @@ class CallChecks:
             return check_request(service, carried)
         if call == "import-challenges":
             return check_rows(service, carried, self.most_challenges)
+        if call in SPEC_CALLS:
+            return check_what_a_spec_call_carries(call, service, carried, challenges)
         return None

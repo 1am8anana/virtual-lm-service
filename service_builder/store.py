@@ -47,6 +47,71 @@ class Store:
                 (name, description, json.dumps(request_schema), json.dumps(response_schema), created_by, now()),
             )
 
+    def open_proposal(self, name: str, description: str, request_schema: dict, response_schema: dict) -> int:
+        with self.db:
+            self.db.execute(
+                "UPDATE proposal SET state = 'replaced' WHERE service_name = ? AND state = 'open'",
+                (name,),
+            )
+            added = self.db.execute(
+                "INSERT INTO proposal (service_name, description, request_schema, response_schema, state) "
+                "VALUES (?, ?, ?, ?, 'open')",
+                (
+                    name,
+                    description,
+                    json.dumps(request_schema, ensure_ascii=False),
+                    json.dumps(response_schema, ensure_ascii=False),
+                ),
+            )
+        return added.lastrowid
+
+    def read_proposal(self, proposal_id: int) -> dict | None:
+        row = self.db.execute("SELECT * FROM proposal WHERE id = ?", (proposal_id,)).fetchone()
+        if row is None:
+            return None
+        proposal = dict(row)
+        proposal["request_schema"] = json.loads(proposal["request_schema"])
+        proposal["response_schema"] = json.loads(proposal["response_schema"])
+        if proposal["unsaved_edits"] is not None:
+            proposal["unsaved_edits"] = json.loads(proposal["unsaved_edits"])
+        return proposal
+
+    def keep_unsaved_edits(self, proposal_id: int, unsaved_edits: object) -> None:
+        with self.db:
+            self.db.execute(
+                "UPDATE proposal SET unsaved_edits = ? WHERE id = ?",
+                (json.dumps(unsaved_edits, ensure_ascii=False), proposal_id),
+            )
+
+    def save_spec(
+        self,
+        proposal: dict,
+        request_schema: dict,
+        response_schema: dict,
+        created_by: str,
+        clear_challenges: bool,
+    ) -> None:
+        name = proposal["service_name"]
+        request_text = json.dumps(request_schema, ensure_ascii=False)
+        response_text = json.dumps(response_schema, ensure_ascii=False)
+        with self.db:
+            changed = self.db.execute(
+                "UPDATE service SET description = ?, request_schema = ?, response_schema = ? WHERE name = ?",
+                (proposal["description"], request_text, response_text, name),
+            )
+            if changed.rowcount == 0:
+                self.db.execute(
+                    "INSERT INTO service "
+                    "(name, description, status, request_schema, response_schema, created_by, created_at) "
+                    "VALUES (?, ?, 'drafted', ?, ?, ?, ?)",
+                    (name, proposal["description"], request_text, response_text, created_by, now()),
+                )
+            if clear_challenges:
+                self.db.execute("DELETE FROM validation WHERE report_of_service = ?", (name,))
+                self.db.execute("DELETE FROM steering_run WHERE service_name = ?", (name,))
+                self.db.execute("DELETE FROM challenge WHERE service_name = ?", (name,))
+            self.db.execute("UPDATE proposal SET state = 'saved' WHERE id = ?", (proposal["id"],))
+
     def set_status(self, name: str, status: str) -> None:
         with self.db:
             self.db.execute("UPDATE service SET status = ? WHERE name = ?", (status, name))

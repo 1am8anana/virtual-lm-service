@@ -1,7 +1,7 @@
 import asyncio
 
-from service_builder import run_a_service, steering_report, validation
-from service_builder.call_checks import CallChecks
+from service_builder import run_a_service, schemas, steering_report, validation
+from service_builder.call_checks import CallChecks, no_such_proposal
 from service_builder.failure import Failure
 from service_builder.refusal import Refusal
 from service_builder.run_a_service import Answer, RunAService
@@ -11,6 +11,7 @@ from service_builder.trainer import Trainer
 from service_builder.validation import Validation
 
 SPEC_FIELDS = ("name", "status", "description", "request_schema", "response_schema")
+PROPOSAL_FIELDS = ("id", "service_name", "description", "request_schema", "response_schema", "state", "unsaved_edits")
 INSTRUCTION_FIELDS = ("name", "instruction", "instruction_written_by")
 REVIEW_STANDARD_FIELDS = ("name", "review_standard", "review_standard_written_by")
 TRAINER_FAILED = "trainer_failed"
@@ -74,6 +75,81 @@ class Operations:
             return refusal
         service = self.store.read_service(name)
         return {field: service[field] for field in SPEC_FIELDS}
+
+    def write_spec(
+        self,
+        name: str,
+        description: str | None,
+        request_schema: object,
+        response_schema: object,
+    ) -> dict | Refusal:
+        carried = {"request_schema": request_schema, "response_schema": response_schema}
+        refusal = self.checks.check("write-spec", name, carried=carried)
+        if refusal is not None:
+            return refusal
+        saved = self.store.read_service(name)
+        if description is None:
+            description = "" if saved is None else saved["description"]
+        proposal_id = self.store.open_proposal(name, description, request_schema, response_schema)
+        return self.proposal_for_the_view(proposal_id)
+
+    def proposal_for_the_view(self, proposal_id: int) -> dict:
+        proposal = self.store.read_proposal(proposal_id)
+        saved = self.store.read_service(proposal["service_name"])
+        return {
+            "proposal": {field: proposal[field] for field in PROPOSAL_FIELDS},
+            "saved_spec": None if saved is None else {field: saved[field] for field in SPEC_FIELDS},
+            "challenges": self.store.count_challenges(proposal["service_name"]),
+        }
+
+    def save_schema(
+        self,
+        proposal_id: int,
+        request_schema: object,
+        response_schema: object,
+        clear_challenges: bool,
+        teammate: str,
+    ) -> dict | Refusal:
+        proposal = self.store.read_proposal(proposal_id)
+        if proposal is None:
+            return no_such_proposal(proposal_id)
+        name = proposal["service_name"]
+        carried = {
+            "name": name,
+            "proposal_state": proposal["state"],
+            "request_schema": request_schema,
+            "response_schema": response_schema,
+            "clear_challenges": clear_challenges,
+        }
+        refusal = self.checks.check("save-schema", name, carried=carried)
+        if refusal is not None:
+            return refusal
+        saved = self.store.read_service(name)
+        changes = saved is not None and (
+            request_schema != saved["request_schema"] or response_schema != saved["response_schema"]
+        )
+        cleared = changes and self.store.count_challenges(name) > 0
+        self.store.save_spec(proposal, request_schema, response_schema, teammate or "unknown", cleared)
+        return {
+            "name": name,
+            "status": self.store.read_service(name)["status"],
+            "request_fields": schemas.count_fields(request_schema),
+            "response_fields": schemas.count_fields(response_schema),
+            "challenges_cleared": cleared,
+        }
+
+    def sync_proposal(self, proposal_id: int, unsaved_edits: object) -> dict | Refusal:
+        proposal = self.store.read_proposal(proposal_id)
+        if proposal is None:
+            return no_such_proposal(proposal_id)
+        if unsaved_edits is not None and proposal["state"] == "open":
+            self.store.keep_unsaved_edits(proposal_id, unsaved_edits)
+            proposal = self.store.read_proposal(proposal_id)
+        return {
+            "proposal_id": proposal_id,
+            "state": proposal["state"],
+            "unsaved_edits": proposal["unsaved_edits"],
+        }
 
     def write_instruction(self, name: str, instruction: str) -> dict | Refusal:
         refusal = self.checks.check("write-instruction", name)
