@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="1476" viewBox="0 0 1740 1476" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
-<rect width="1740" height="1476" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="1492" viewBox="0 0 1740 1492" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1740" height="1492" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">ER-1  The data model</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">The tables behind the domain classes of CD-1, their keys, how their rows belong together, and what is removed when. Entity-relationship diagram, crow's foot notation. Accepted 2026-12-04, as draft 2.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">The tables behind the domain classes of CD-1, their keys, how their rows belong together, and what is removed when. Entity-relationship diagram, crow's foot notation. Accepted 2026-12-04, as draft 3.</text>
 <rect x="60" y="100" width="460" height="161" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><rect x="60" y="100" width="460" height="32" fill="#EFEFEF" stroke="#111111" stroke-width="1.6"/>
 <text x="290.0" y="121.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">proposal</text>
 <text x="72" y="150.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">PK</text>
@@ -90,7 +90,7 @@
 <text x="878" y="662.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text, or none</text>
 <text x="694" y="679.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">digest</text>
 <text x="878" y="679.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">JSON, or none</text>
-<rect x="1220" y="425" width="460" height="229" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><rect x="1220" y="425" width="460" height="32" fill="#EFEFEF" stroke="#111111" stroke-width="1.6"/>
+<rect x="1220" y="425" width="460" height="263" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><rect x="1220" y="425" width="460" height="32" fill="#EFEFEF" stroke="#111111" stroke-width="1.6"/>
 <text x="1450.0" y="446.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">steering_run</text>
 <text x="1232" y="475.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">PK</text>
 <text x="1274" y="475.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">id</text>
@@ -102,20 +102,24 @@
 <text x="1458" y="509.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">waiting, running or ended</text>
 <text x="1274" y="526.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">ending</text>
 <text x="1458" y="526.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">one of the five, or none</text>
-<text x="1274" y="543.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">pass_criteria</text>
-<text x="1458" y="543.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">exact match or review</text>
-<text x="1274" y="560.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">round_limit</text>
-<text x="1458" y="560.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">number</text>
-<text x="1274" y="577.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">knowledge</text>
-<text x="1458" y="577.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text, or none</text>
-<text x="1274" y="594.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">review_standard_used</text>
-<text x="1458" y="594.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text, or none. A copy</text>
-<text x="1274" y="611.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">starting_instruction</text>
+<text x="1274" y="543.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">failed_because</text>
+<text x="1458" y="543.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text, or none</text>
+<text x="1274" y="560.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">pass_criteria</text>
+<text x="1458" y="560.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">exact match or review</text>
+<text x="1274" y="577.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">round_limit</text>
+<text x="1458" y="577.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">number</text>
+<text x="1274" y="594.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">knowledge</text>
+<text x="1458" y="594.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text, or none</text>
+<text x="1274" y="611.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">review_standard_used</text>
 <text x="1458" y="611.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text, or none. A copy</text>
-<text x="1274" y="628.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">kept_round</text>
-<text x="1458" y="628.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">number. None: the starting one</text>
-<text x="1274" y="645.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">started_at</text>
-<text x="1458" y="645.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">time. Sets the waiting order</text>
+<text x="1274" y="628.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">starting_instruction</text>
+<text x="1458" y="628.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">text, or none. A copy</text>
+<text x="1274" y="645.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">starting_written_by</text>
+<text x="1458" y="645.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">user or steering, or none</text>
+<text x="1274" y="662.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">kept_round</text>
+<text x="1458" y="662.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">number. None: the starting one</text>
+<text x="1274" y="679.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">started_at</text>
+<text x="1458" y="679.0" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">time. Sets the waiting order</text>
 <rect x="60" y="784" width="460" height="212" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><rect x="60" y="784" width="460" height="32" fill="#EFEFEF" stroke="#111111" stroke-width="1.6"/>
 <text x="290.0" y="805.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">result</text>
 <text x="72" y="834.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">PK FK</text>
@@ -177,8 +181,8 @@
 <line x1="1212.0" y1="508.0" x2="1212.0" y2="494.0" stroke="#111111" stroke-width="1.4"/><line x1="1206.0" y1="508.0" x2="1206.0" y2="494.0" stroke="#111111" stroke-width="1.4"/>
 <line x1="1108.0" y1="494.0" x2="1108.0" y2="508.0" stroke="#111111" stroke-width="1.4"/><circle cx="1119.0" cy="501.0" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
 <text x="1160.0" y="487.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">its baseline</text>
-<path d="M 1450.0 654 L 1450.0 784" fill="none" stroke="#111111" stroke-width="1.3"/>
-<line x1="1457.0" y1="662.0" x2="1443.0" y2="662.0" stroke="#111111" stroke-width="1.4"/><line x1="1457.0" y1="668.0" x2="1443.0" y2="668.0" stroke="#111111" stroke-width="1.4"/>
+<path d="M 1450.0 688 L 1450.0 784" fill="none" stroke="#111111" stroke-width="1.3"/>
+<line x1="1457.0" y1="696.0" x2="1443.0" y2="696.0" stroke="#111111" stroke-width="1.4"/><line x1="1457.0" y1="702.0" x2="1443.0" y2="702.0" stroke="#111111" stroke-width="1.4"/>
 <path d="M 1443.0 784.0 L 1450.0 771.0 L 1457.0 784.0" fill="none" stroke="#111111" stroke-width="1.4"/><circle cx="1450.0" cy="766.0" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
 <text x="1464.0" y="754" font-size="12" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">its rounds, up to the round limit</text>
 <path d="M 1220 844 L 1008.0 844 Q 1000.0 844 1000.0 836 L 1000.0 688" fill="none" stroke="#111111" stroke-width="1.3"/>
@@ -213,7 +217,7 @@
 <text x="74" y="1174.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">steering is called: the earlier run goes at once, with its rounds, their validations and results.</text>
 <text x="74" y="1190.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A proposal is never removed. A saved or a replaced one stays, so that its view can still show</text>
 <text x="86" y="1206.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">how it ended.</text>
-<rect x="885.0" y="1048" width="795.0" height="188" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
+<rect x="885.0" y="1048" width="795.0" height="204" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
 <text x="899.0" y="1072.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Rules the lines cannot show</text>
 <text x="899.0" y="1094.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A validation has one owner: exactly one of its three FK columns is filled.</text>
 <text x="899.0" y="1110.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">One open proposal for each service name. A challenge's number is unique in its service.</text>
@@ -224,34 +228,35 @@
 <text x="911.0" y="1190.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">running. After a restart, such a steering run is marked failed and such a report stopped.</text>
 <text x="899.0" y="1206.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">There is no table of teammates. created_by is the name that comes with the call.</text>
 <text x="899.0" y="1222.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A round is added when its step 1 begins. Its instruction is none until the trainer has written it.</text>
-<line x1="40" y1="1284" x2="1700" y2="1284" stroke="#BBBBBB" stroke-width="1"/>
-<text x="40" y="1312.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Key</text>
-<rect x="103" y="1298" width="52" height="34" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/><rect x="103" y="1298" width="52" height="12" fill="#EFEFEF" stroke="#111111" stroke-width="1.4"/>
-<text x="167" y="1310" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A table. One line for each column:</text>
-<text x="167" y="1324" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">its name, and what it holds</text>
-<text x="398" y="1311.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">PK</text>
-<text x="398" y="1325.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">FK</text>
-<text x="424" y="1310" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The key: it names one row of the table</text>
-<text x="424" y="1324" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Points to the key of a row in another table</text>
-<path d="M 700 1314 L 756 1314" fill="none" stroke="#111111" stroke-width="1.3"/>
-<line x1="748.0" y1="1321.0" x2="748.0" y2="1307.0" stroke="#111111" stroke-width="1.4"/><line x1="742.0" y1="1321.0" x2="742.0" y2="1307.0" stroke="#111111" stroke-width="1.4"/>
-<text x="768" y="1310" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Exactly one row</text>
-<text x="768" y="1324" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">at this end</text>
-<path d="M 888 1314 L 944 1314" fill="none" stroke="#111111" stroke-width="1.3"/>
-<line x1="936.0" y1="1321.0" x2="936.0" y2="1307.0" stroke="#111111" stroke-width="1.4"/><circle cx="925.0" cy="1314.0" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
-<text x="956" y="1310" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">No row or one row</text>
-<text x="956" y="1324" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">at this end</text>
-<path d="M 1092 1314 L 1148 1314" fill="none" stroke="#111111" stroke-width="1.3"/>
-<path d="M 1148.0 1321.0 L 1135.0 1314.0 L 1148.0 1307.0" fill="none" stroke="#111111" stroke-width="1.4"/><circle cx="1130.0" cy="1314.0" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
-<text x="1160" y="1310" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">No row, one row or</text>
-<text x="1160" y="1324" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">many at this end</text>
-<line x1="1306" y1="1314" x2="1362" y2="1314" stroke="#111111" stroke-width="1.3" stroke-dasharray="6 4"/>
-<text x="1374" y="1310" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Matched by name. The service may not</text>
-<text x="1374" y="1324" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">exist yet, so the database cannot check it</text>
-<text x="103" y="1368" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Read a line from one table to the other, with the mark at the far end: a service has no challenge, one or many, and a challenge belongs to exactly one service.</text>
-<text x="103" y="1382" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A JSON column holds a value that is always read and written in one piece: a schema, a challenge's input, an answer, a digest. The six reasons and the five endings are the ones of CD-1.</text>
-<text x="103" y="1396" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The database is SQLite, in one file on the server. Only the Store of CD-2 touches it, so another database can take its place later without a change to the other parts.</text>
-<text x="103" y="1410" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: the indexes, and the server's settings, which are not kept in the database.</text>
-<text x="40" y="1446" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.26, sections 5, 6.2, 7.5, 8.1, 8.3, 9.4, 9.7, 10.5, 11.6, the build kit's diagram-brief.md and implementation-brief.md, and diagrams DFD-1, DFD-2.1, FC-1, CD-1 and CD-2.</text>
-<text x="40" y="1460" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What this diagram decided is in sections 7.5, 8.1, 8.3, 10.6 and 11.6 of v0.27. Draft 2 lets a round's instruction be none until the trainer has written it, as SD-09 needs (v0.46).</text>
+<text x="899.0" y="1238.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A failed run says why in failed_because. A draft gets its starting instruction back with who wrote it.</text>
+<line x1="40" y1="1300" x2="1700" y2="1300" stroke="#BBBBBB" stroke-width="1"/>
+<text x="40" y="1328.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Key</text>
+<rect x="103" y="1314" width="52" height="34" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/><rect x="103" y="1314" width="52" height="12" fill="#EFEFEF" stroke="#111111" stroke-width="1.4"/>
+<text x="167" y="1326" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A table. One line for each column:</text>
+<text x="167" y="1340" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">its name, and what it holds</text>
+<text x="398" y="1327.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">PK</text>
+<text x="398" y="1341.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">FK</text>
+<text x="424" y="1326" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The key: it names one row of the table</text>
+<text x="424" y="1340" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Points to the key of a row in another table</text>
+<path d="M 700 1330 L 756 1330" fill="none" stroke="#111111" stroke-width="1.3"/>
+<line x1="748.0" y1="1337.0" x2="748.0" y2="1323.0" stroke="#111111" stroke-width="1.4"/><line x1="742.0" y1="1337.0" x2="742.0" y2="1323.0" stroke="#111111" stroke-width="1.4"/>
+<text x="768" y="1326" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Exactly one row</text>
+<text x="768" y="1340" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">at this end</text>
+<path d="M 888 1330 L 944 1330" fill="none" stroke="#111111" stroke-width="1.3"/>
+<line x1="936.0" y1="1337.0" x2="936.0" y2="1323.0" stroke="#111111" stroke-width="1.4"/><circle cx="925.0" cy="1330.0" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="956" y="1326" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">No row or one row</text>
+<text x="956" y="1340" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">at this end</text>
+<path d="M 1092 1330 L 1148 1330" fill="none" stroke="#111111" stroke-width="1.3"/>
+<path d="M 1148.0 1337.0 L 1135.0 1330.0 L 1148.0 1323.0" fill="none" stroke="#111111" stroke-width="1.4"/><circle cx="1130.0" cy="1330.0" r="5" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="1160" y="1326" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">No row, one row or</text>
+<text x="1160" y="1340" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">many at this end</text>
+<line x1="1306" y1="1330" x2="1362" y2="1330" stroke="#111111" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="1374" y="1326" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Matched by name. The service may not</text>
+<text x="1374" y="1340" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">exist yet, so the database cannot check it</text>
+<text x="103" y="1384" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Read a line from one table to the other, with the mark at the far end: a service has no challenge, one or many, and a challenge belongs to exactly one service.</text>
+<text x="103" y="1398" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A JSON column holds a value that is always read and written in one piece: a schema, a challenge's input, an answer, a digest. The six reasons and the five endings are the ones of CD-1.</text>
+<text x="103" y="1412" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The database is SQLite, in one file on the server. Only the Store of CD-2 touches it, so another database can take its place later without a change to the other parts.</text>
+<text x="103" y="1426" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: the indexes, and the server's settings, which are not kept in the database.</text>
+<text x="40" y="1462" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.26, sections 5, 6.2, 7.5, 8.1, 8.3, 9.4, 9.7, 10.5, 11.6, the build kit's diagram-brief.md and implementation-brief.md, and diagrams DFD-1, DFD-2.1, FC-1, CD-1 and CD-2.</text>
+<text x="40" y="1476" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What this diagram decided is in sections 7.5, 8.1, 8.3, 10.6 and 11.6 of v0.27. Draft 2 lets a round's instruction be none until the trainer has written it, as SD-09 needs (v0.46). Draft 3 adds failed_because and starting_written_by to steering_run (v0.52).</text>
 </svg>

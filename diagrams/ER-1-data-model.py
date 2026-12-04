@@ -81,11 +81,13 @@ RUN = [
     ("FK", "service_name", "its service. One run for each"),
     ("", "state", "waiting, running or ended"),
     ("", "ending", "one of the five, or none"),
+    ("", "failed_because", "text, or none"),
     ("", "pass_criteria", "exact match or review"),
     ("", "round_limit", "number"),
     ("", "knowledge", "text, or none"),
     ("", "review_standard_used", "text, or none. A copy"),
     ("", "starting_instruction", "text, or none. A copy"),
+    ("", "starting_written_by", "user or steering, or none"),
     ("", "kept_round", "number. None: the starting one"),
     ("", "started_at", "time. Sets the waiting order"),
 ]
@@ -128,13 +130,13 @@ ROW_3 = validation_bottom + 96
 BOTTOM = ROW_3 + table_height(RESULT)
 NOTES = BOTTOM + 52
 
-d = ERDiagram(width=int(right(3) + 60), height=int(NOTES + 188 + 240))
+d = ERDiagram(width=int(right(3) + 60), height=int(NOTES + 204 + 240))
 
 d.text(40, 38, "ER-1  The data model", size=19, anchor="start", weight="bold")
 d.text(40, 59, "The tables behind the domain classes of CD-1, their keys, how "
        "their rows belong together, and what is removed when. "
        "Entity-relationship diagram, crow's foot notation. "
-       "Accepted 2026-12-04, as draft 2.",
+       "Accepted 2026-12-04, as draft 3.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- tables ---------------------------------------------------------------
@@ -236,11 +238,12 @@ d.note(left(1) + NOTE_W + 30, NOTES, NOTE_W, "Rules the lines cannot show", [
     "  running. After a restart, such a steering run is marked failed and such a report stopped.",
     "There is no table of teammates. created_by is the name that comes with the call.",
     "A round is added when its step 1 begins. Its instruction is none until the trainer has written it.",
+    "A failed run says why in failed_because. A draft gets its starting instruction back with who wrote it.",
 ])
 
 # ---- key ------------------------------------------------------------------
 
-key_y = NOTES + 188 + 70
+key_y = NOTES + 204 + 70
 d.raw(f'<line x1="40" y1="{key_y - 22}" x2="{d.width - 40}" y2="{key_y - 22}" '
       f'stroke="#BBBBBB" stroke-width="1"/>')
 d.text(40, key_y + 6, "Key", size=12.5, anchor="start", weight="bold")
@@ -295,7 +298,8 @@ d.text(40, key_y + 140, [
     "CD-2.",
     "What this diagram decided is in sections 7.5, 8.1, 8.3, 10.6 and 11.6 "
     "of v0.27. Draft 2 lets a round's instruction be none until the trainer "
-    "has written it, as SD-09 needs (v0.46).",
+    "has written it, as SD-09 needs (v0.46). Draft 3 adds failed_because and "
+    "starting_written_by to steering_run (v0.52).",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))
