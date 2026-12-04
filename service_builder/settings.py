@@ -17,6 +17,7 @@ class Settings:
     worker_slots: int = 1
     worker_time_limit_seconds: float = 60.0
     most_challenges: int = 100
+    validate_wait_seconds: float = 180.0
 
 
 def load_env_file(path: Path = ENV_FILE) -> None:
@@ -43,4 +44,5 @@ def read_settings() -> Settings:
             os.environ.get("VAS_WORKER_TIME_LIMIT_SECONDS", defaults.worker_time_limit_seconds)
         ),
         most_challenges=int(os.environ.get("VAS_MOST_CHALLENGES", defaults.most_challenges)),
+        validate_wait_seconds=float(os.environ.get("VAS_VALIDATE_WAIT_SECONDS", defaults.validate_wait_seconds)),
     )

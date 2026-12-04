@@ -68,6 +68,29 @@ READ_CHALLENGES = (
     "Show them to the user as a table. It works in every status."
 )
 
+VALIDATE = (
+    "Tests the instruction of a draft on its challenges. The worker answers every challenge, one after another, "
+    "and each answer is compared with the expected output. "
+    "pass_criteria is exact_match, where an answer passes only when it equals the expected output, "
+    "or review, where the answers that do not match are then judged by reviewers against the saved review standard. "
+    "The draft needs an instruction and challenges, and review needs a saved review standard. "
+    "The call waits for the report. A long validation answers with the state running instead: "
+    "it then goes on inside the server, and nobody is told when it has finished, "
+    "so read the report with read-validation-report when the user asks. "
+    "A validation cannot be stopped early, and while it runs the service can only be read and used. "
+    "The new report takes the place of the earlier one."
+)
+
+READ_VALIDATION_REPORT = (
+    "Reads the validation report of one service, which is the outcome of its latest validate call. "
+    "Its state says which of four answers this is. "
+    "finished: the pass criteria, the instruction that was tested, the digest with the pass count, "
+    "and for each challenge the expected output, the worker's answer, whether it passed and why. "
+    "running: since when, and how many reviewer batches are done. "
+    "stopped: why it stopped. A stopped validation has no results. "
+    "no_validation_report: the service has not been validated. It works in every status."
+)
+
 CALL_SERVICE = (
     "Uses a service once: sends it one request and returns its response, with the status of the service. "
     "The request must have the fields of the service's request, which read-spec shows. "
@@ -140,6 +163,17 @@ def register_tools(mcp: MCPServer, operations: Operations) -> None:
     @mcp.tool(name="read-challenges", description=READ_CHALLENGES, annotations=ONLY_READS)
     async def read_challenges(name: ServiceName) -> CallToolResult:
         return answer("read-challenges", operations.read_challenges(name))
+
+    @mcp.tool(name="validate", description=VALIDATE, annotations=CHANGES_THINGS)
+    async def validate(
+        name: ServiceName,
+        pass_criteria: Annotated[Literal["exact_match", "review"], Field(description="How an answer is judged.")],
+    ) -> CallToolResult:
+        return answer(f"validate {pass_criteria}", await operations.validate(name, pass_criteria))
+
+    @mcp.tool(name="read-validation-report", description=READ_VALIDATION_REPORT, annotations=ONLY_READS)
+    async def read_validation_report(name: ServiceName) -> CallToolResult:
+        return answer("read-validation-report", operations.read_validation_report(name))
 
     @mcp.tool(name="call-service", description=CALL_SERVICE, annotations=ONLY_READS)
     async def call_service(

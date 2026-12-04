@@ -1,15 +1,21 @@
 import pytest
 
 from service_builder.call_checks import CallChecks
-from service_builder.operations import Operations
 from service_builder.refusal import (
     CALL_CARRIES_SOMETHING_UNACCEPTABLE,
     NO_SUCH_SERVICE,
     RUN_IS_GOING,
     STATUS_DOES_NOT_ALLOW,
 )
-from service_builder.run_a_service import RunAService
-from tests.conftest import DRAFT, NOBODY, RELEASED, RETIRED, start_steering_run, start_validation_report
+from tests.conftest import (
+    DRAFT,
+    NOBODY,
+    RELEASED,
+    RETIRED,
+    build_operations,
+    start_steering_run,
+    start_validation_report,
+)
 
 TRIAGE = "ticket-triage@helpdesk.3.0"
 
@@ -155,7 +161,7 @@ def test_a_hundred_rows_are_taken_and_a_hundred_and_one_are_refused(operations):
 
 
 def test_the_limit_is_a_setting(store, worker):
-    operations = Operations(store, CallChecks(store, most_challenges=3), RunAService(worker))
+    operations = build_operations(store, CallChecks(store, most_challenges=3), worker)
 
     assert operations.import_challenges(DRAFT, summary_rows(3))["imported"] == 3
     assert operations.import_challenges(DRAFT, summary_rows(4)).why == "A service holds at most 3 challenges."

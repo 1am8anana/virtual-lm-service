@@ -7,6 +7,7 @@ from service_builder.run_a_service import RunAService
 from service_builder.settings import SERVER_NAME, Settings
 from service_builder.store import Store
 from service_builder.tools import register_tools
+from service_builder.validation import Validation
 from service_builder.worker_client import WorkerClient
 
 INSTRUCTIONS = (
@@ -31,7 +32,14 @@ def build_worker_client(settings: Settings) -> WorkerClient:
 
 def build_server(settings: Settings, store: Store, worker: WorkerClient) -> MCPServer:
     checks = CallChecks(store, most_challenges=settings.most_challenges)
-    operations = Operations(store, checks, RunAService(worker))
+    run_a_service = RunAService(worker)
+    operations = Operations(
+        store=store,
+        checks=checks,
+        run_a_service=run_a_service,
+        validation=Validation(store, run_a_service),
+        validate_wait_seconds=settings.validate_wait_seconds,
+    )
     mcp = MCPServer(SERVER_NAME, instructions=INSTRUCTIONS)
     register_tools(mcp, operations)
     register_http_endpoint(mcp, operations)

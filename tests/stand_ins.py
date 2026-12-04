@@ -1,3 +1,4 @@
+import asyncio
 import json
 
 from service_builder import worker_client
@@ -12,6 +13,13 @@ class StandInWorker:
     def __init__(self):
         self.replies: list[WorkerReply] = []
         self.asked: list[dict] = []
+        self.gate: asyncio.Event | None = None
+
+    def hold_every_answer(self) -> None:
+        self.gate = asyncio.Event()
+
+    def let_the_answers_go(self) -> None:
+        self.gate.set()
 
     def will_reply(self, reply: WorkerReply) -> None:
         self.replies.append(reply)
@@ -24,4 +32,6 @@ class StandInWorker:
                 "response_schema": response_schema,
             }
         )
+        if self.gate is not None:
+            await self.gate.wait()
         return self.replies.pop(0)

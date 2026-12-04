@@ -26,6 +26,7 @@ Diagram CD-2 names twelve parts. Each one is a file of `service_builder`, and a 
 | HTTP endpoint | `http_endpoint.py` | Stage 3 |
 | Operations | `operations.py` | Stage 1 |
 | Call checks | `call_checks.py`, with `names.py` and `refusal.py` | Stage 1 |
+| Validation | `validation.py` | Stage 5 |
 | Run a service | `run_a_service.py`, with `failure.py` | Stage 3 |
 | Store | `store.py`, with `schema.sql` | Stage 1 |
 | Worker client | `worker_client.py` | Stage 3 |
@@ -69,6 +70,7 @@ To put the six sample services into the database, in their starting state:
 | `VAS_WORKER_SLOTS` | `1` | How many requests the worker takes at once |
 | `VAS_WORKER_TIME_LIMIT_SECONDS` | `60` | The time limit for one answer of the worker |
 | `VAS_MOST_CHALLENGES` | `100` | The most challenges a service holds |
+| `VAS_VALIDATE_WAIT_SECONDS` | `180` | How long `validate` waits before it answers "still running" |
 | `ANTHROPIC_API_KEY` | none | The Claude API key, for the trainer and the reviewers |
 
 The server reads the file `.env` at the top of the repository when it starts, and git ignores that file. The key goes there, as in `.env.example`. A variable that is already set in the environment wins over the file.

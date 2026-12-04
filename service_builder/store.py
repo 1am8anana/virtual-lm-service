@@ -64,11 +64,12 @@ class Store:
 
     def read_challenges(self, name: str) -> list[dict]:
         rows = self.db.execute(
-            "SELECT number, input, expected_output FROM challenge WHERE service_name = ? ORDER BY number",
+            "SELECT id, number, input, expected_output FROM challenge WHERE service_name = ? ORDER BY number",
             (name,),
         )
         return [
             {
+                "id": row["id"],
                 "number": row["number"],
                 "input": json.loads(row["input"]),
                 "expected_output": json.loads(row["expected_output"]),
@@ -97,6 +98,88 @@ class Store:
             "validation_report_removed": report.rowcount > 0,
             "steering_run_removed": run.rowcount > 0,
         }
+
+    def open_validation_report(
+        self,
+        name: str,
+        pass_criteria: str,
+        instruction_tested: str,
+        review_standard_used: str | None,
+    ) -> int:
+        with self.db:
+            self.db.execute("DELETE FROM validation WHERE report_of_service = ?", (name,))
+            added = self.db.execute(
+                "INSERT INTO validation "
+                "(report_of_service, state, pass_criteria, instruction_tested, review_standard_used, started_at) "
+                "VALUES (?, 'running', ?, ?, ?, ?)",
+                (name, pass_criteria, instruction_tested, review_standard_used, now()),
+            )
+        return added.lastrowid
+
+    def finish_validation(self, validation_id: int, results: list[dict], digest: dict) -> None:
+        with self.db:
+            for result in results:
+                self.db.execute(
+                    "INSERT INTO result (validation_id, challenge_id, answer, passed, why, fields_that_differ) "
+                    "VALUES (?, ?, ?, ?, ?, ?)",
+                    (
+                        validation_id,
+                        result["challenge_id"],
+                        None if result["answer"] is None else json.dumps(result["answer"], ensure_ascii=False),
+                        result["passed"],
+                        result["why"],
+                        json.dumps(result["fields_that_differ"], ensure_ascii=False),
+                    ),
+                )
+            self.db.execute(
+                "UPDATE validation SET state = 'finished', digest = ? WHERE id = ?",
+                (json.dumps(digest, ensure_ascii=False), validation_id),
+            )
+
+    def stop_validation(self, validation_id: int, because: str) -> None:
+        with self.db:
+            self.db.execute(
+                "UPDATE validation SET state = 'stopped', stopped_because = ? WHERE id = ?",
+                (because, validation_id),
+            )
+
+    def stop_running_validation_reports(self, because: str) -> int:
+        with self.db:
+            stopped = self.db.execute(
+                "UPDATE validation SET state = 'stopped', stopped_because = ? "
+                "WHERE state = 'running' AND report_of_service IS NOT NULL",
+                (because,),
+            )
+        return stopped.rowcount
+
+    def read_validation_report(self, name: str) -> dict | None:
+        row = self.db.execute("SELECT * FROM validation WHERE report_of_service = ?", (name,)).fetchone()
+        if row is None:
+            return None
+        report = dict(row)
+        report["digest"] = None if report["digest"] is None else json.loads(report["digest"])
+        report["results"] = self.read_results(report["id"])
+        return report
+
+    def read_results(self, validation_id: int) -> list[dict]:
+        rows = self.db.execute(
+            "SELECT challenge.number, challenge.expected_output, result.answer, result.passed, result.why, "
+            "result.fields_that_differ "
+            "FROM result JOIN challenge ON challenge.id = result.challenge_id "
+            "WHERE result.validation_id = ? ORDER BY challenge.number",
+            (validation_id,),
+        )
+        return [
+            {
+                "number": row["number"],
+                "expected_output": json.loads(row["expected_output"]),
+                "answer": None if row["answer"] is None else json.loads(row["answer"]),
+                "passed": bool(row["passed"]),
+                "why": row["why"],
+                "fields_that_differ": json.loads(row["fields_that_differ"]),
+            }
+            for row in rows
+        ]
 
     def delete_service(self, name: str) -> None:
         with self.db:

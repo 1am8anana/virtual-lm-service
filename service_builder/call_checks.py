@@ -111,9 +111,7 @@ def run_is_going(name: str) -> Refusal:
     )
 
 
-def check_what_the_service_has(call: str, service: dict) -> Refusal | None:
-    if call != "call-service" or service["instruction"]:
-        return None
+def lacks_an_instruction(service: dict) -> Refusal:
     if service["status"] == "released":
         return Refusal(
             check=SERVICE_LACKS_SOMETHING,
@@ -127,6 +125,40 @@ def check_what_the_service_has(call: str, service: dict) -> Refusal | None:
         why="A service needs an instruction before it can answer a request.",
         next_step="Write one with `write-instruction`, or let prompt-steering write it with `steering`.",
     )
+
+
+def lacks_challenges(service: dict) -> Refusal:
+    return Refusal(
+        check=SERVICE_LACKS_SOMETHING,
+        what=f"`{service['name']}` has no challenges yet.",
+        why="A validation tests the instruction on the challenges of the service.",
+        next_step="Import them with `import-challenges`, from an .xlsx or a .csv file.",
+    )
+
+
+def lacks_a_review_standard(service: dict) -> Refusal:
+    return Refusal(
+        check=SERVICE_LACKS_SOMETHING,
+        what=f"`{service['name']}` has no review standard yet.",
+        why="In review mode, the reviewers judge by the review standard that is saved on the service.",
+        next_step=(
+            "Save one with `write-review-standard`: with the user's own rules, "
+            "or with no text, so that the trainer writes it."
+        ),
+    )
+
+
+def check_what_the_service_has(call: str, service: dict, carried: object, challenges: int) -> Refusal | None:
+    if call == "call-service" and not service["instruction"]:
+        return lacks_an_instruction(service)
+    if call == "validate":
+        if not service["instruction"]:
+            return lacks_an_instruction(service)
+        if challenges == 0:
+            return lacks_challenges(service)
+        if carried == "review" and not service["review_standard"]:
+            return lacks_a_review_standard(service)
+    return None
 
 
 def check_request(service: dict, request: object) -> Refusal | None:
@@ -212,7 +244,8 @@ class CallChecks:
             return refusal
         if self.store.run_going(name) and call not in USES:
             return run_is_going(name)
-        refusal = check_what_the_service_has(call, service)
+        challenges = self.store.count_challenges(name)
+        refusal = check_what_the_service_has(call, service, carried, challenges)
         if refusal is not None:
             return refusal
         if call == "call-service":

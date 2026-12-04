@@ -1,13 +1,22 @@
+import asyncio
+
 from service_builder import run_a_service
 from service_builder.call_checks import CallChecks
 from service_builder.failure import Failure
 from service_builder.refusal import Refusal
 from service_builder.run_a_service import Answer, RunAService
 from service_builder.store import Store
+from service_builder.validation import Validation
 
 SPEC_FIELDS = ("name", "status", "description", "request_schema", "response_schema")
 INSTRUCTION_FIELDS = ("name", "instruction", "instruction_written_by")
+CHALLENGE_FIELDS = ("number", "input", "expected_output")
 FIRST_ROWS_SHOWN = 5
+NO_VALIDATION_REPORT = "no_validation_report"
+
+
+def shown(challenges: list[dict]) -> list[dict]:
+    return [{field: challenge[field] for field in CHALLENGE_FIELDS} for challenge in challenges]
 
 
 def failure_for_the_caller(name: str, answer: Answer) -> Failure:
@@ -27,10 +36,19 @@ def failure_for_the_caller(name: str, answer: Answer) -> Failure:
 
 
 class Operations:
-    def __init__(self, store: Store, checks: CallChecks, run_a_service: RunAService):
+    def __init__(
+        self,
+        store: Store,
+        checks: CallChecks,
+        run_a_service: RunAService,
+        validation: Validation,
+        validate_wait_seconds: float,
+    ):
         self.store = store
         self.checks = checks
         self.run_a_service = run_a_service
+        self.validation = validation
+        self.validate_wait_seconds = validate_wait_seconds
 
     def list_services(self) -> dict:
         return {"services": self.store.list_services()}
@@ -65,7 +83,7 @@ class Operations:
         return {
             "name": name,
             "imported": len(challenges),
-            "first_rows": challenges[:FIRST_ROWS_SHOWN],
+            "first_rows": shown(challenges[:FIRST_ROWS_SHOWN]),
             "replaced": removed["replaced"],
             "validation_report_removed": removed["validation_report_removed"],
             "steering_run_removed": removed["steering_run_removed"],
@@ -75,7 +93,45 @@ class Operations:
         refusal = self.checks.check("read-challenges", name)
         if refusal is not None:
             return refusal
-        return {"name": name, "challenges": self.store.read_challenges(name)}
+        return {"name": name, "challenges": shown(self.store.read_challenges(name))}
+
+    async def validate(self, name: str, pass_criteria: str) -> dict | Refusal:
+        refusal = self.checks.check("validate", name, carried=pass_criteria)
+        if refusal is not None:
+            return refusal
+        service = self.store.read_service(name)
+        challenges = self.store.read_challenges(name)
+        task = self.validation.start_report(service, challenges, pass_criteria)
+        await asyncio.wait({task}, timeout=self.validate_wait_seconds)
+        return self.validation_report(name)
+
+    def read_validation_report(self, name: str) -> dict | Refusal:
+        refusal = self.checks.check("read-validation-report", name)
+        if refusal is not None:
+            return refusal
+        return self.validation_report(name)
+
+    def validation_report(self, name: str) -> dict:
+        report = self.store.read_validation_report(name)
+        if report is None:
+            return {"name": name, "state": NO_VALIDATION_REPORT}
+        answer = {
+            "name": name,
+            "state": report["state"],
+            "pass_criteria": report["pass_criteria"],
+            "started_at": report["started_at"],
+        }
+        if report["state"] == "running":
+            answer["batches_done"] = report["batches_done"]
+            answer["batches_total"] = report["batches_total"]
+        if report["state"] == "stopped":
+            answer["stopped_because"] = report["stopped_because"]
+        if report["state"] == "finished":
+            answer["instruction_tested"] = report["instruction_tested"]
+            answer["review_standard_used"] = report["review_standard_used"]
+            answer["digest"] = report["digest"]
+            answer["results"] = report["results"]
+        return answer
 
     async def call_service(self, name: str, request: object) -> dict | Refusal | Failure:
         refusal = self.checks.check("call-service", name, carried=request)
