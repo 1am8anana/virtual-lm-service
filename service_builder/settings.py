@@ -13,6 +13,7 @@ class Settings:
     port: int = 8765
     database: Path = Path("data/service-builder.db")
     log_file: Path = Path("data/server.log")
+    views_folder: Path = Path("views/dist")
     worker_url: str = "http://127.0.0.1:8081"
     worker_slots: int = 1
     worker_time_limit_seconds: float = 60.0
@@ -45,6 +46,7 @@ def read_settings() -> Settings:
         port=int(os.environ.get("VAS_PORT", defaults.port)),
         database=Path(os.environ.get("VAS_DATABASE", defaults.database)),
         log_file=Path(os.environ.get("VAS_LOG_FILE", defaults.log_file)),
+        views_folder=Path(os.environ.get("VAS_VIEWS_FOLDER", defaults.views_folder)),
         worker_url=os.environ.get("VAS_WORKER_URL", defaults.worker_url),
         worker_slots=int(os.environ.get("VAS_WORKER_SLOTS", defaults.worker_slots)),
         worker_time_limit_seconds=float(

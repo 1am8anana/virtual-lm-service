@@ -2,5 +2,9 @@
 !requirements.txt
 !service_builder
 !scripts
+!views
 !docker-entrypoint.sh
+views/node_modules
+views/dist
+views/shots
 **/__pycache__

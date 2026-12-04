@@ -58,7 +58,9 @@ docker compose up -d --build
 docker compose down
 ```
 
-The first command builds the server's image and starts the server and the worker. `docs/operating-notes.md` has the rest.
+The second command builds the server's image, with the views inside it, and starts the server and the worker. `docs/operating-notes.md` has the rest.
+
+The server has 17 tools: 15 for Claude, and 2 that only the schema UI calls. `write-spec` opens the schema UI in the conversation.
 
 The server listens on port 8765, on this machine's own address only. Its database is `data/service-builder.db` and its log is `data/server.log`.
 
@@ -82,6 +84,7 @@ To put the six sample services into the database, in their starting state:
 | `VAS_PORT` | `8765` | The port of the server |
 | `VAS_DATABASE` | `data/service-builder.db` | The database file |
 | `VAS_LOG_FILE` | `data/server.log` | The log file |
+| `VAS_VIEWS_FOLDER` | `views/dist` | Where the built views are. The server's image has them. Outside it, build them first: `views/README.md` |
 | `VAS_WORKER_URL` | `http://127.0.0.1:8081` | The address of the worker's llama-cpp |
 | `VAS_WORKER_SLOTS` | `1` | How many requests the worker takes at once |
 | `VAS_WORKER_TIME_LIMIT_SECONDS` | `60` | The time limit for one answer of the worker |

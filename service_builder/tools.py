@@ -2,13 +2,15 @@ import json
 import logging
 from typing import Annotated, Any, Literal
 
-from mcp.server.mcpserver import MCPServer
+from mcp.server.apps import Apps
+from mcp.server.mcpserver import Context, MCPServer
 from mcp_types import CallToolResult, TextContent, ToolAnnotations
 from pydantic import Field
 
 from service_builder.failure import Failure
 from service_builder.operations import Operations
 from service_builder.refusal import Refusal
+from service_builder.settings import TEAMMATE_HEADER
 
 log = logging.getLogger("service_builder.tools")
 
@@ -17,8 +19,48 @@ ServiceName = Annotated[
     Field(description="The full name of the service, in the form task@project.version, such as invoice-extract@finance.1.0."),
 ]
 
+JsonSchema = Annotated[
+    dict[str, Any],
+    Field(description="A JSON Schema of an object: `type` is `object`, and `properties` holds the fields."),
+]
+
 ONLY_READS = ToolAnnotations(read_only_hint=True)
 CHANGES_THINGS = ToolAnnotations(read_only_hint=False, destructive_hint=True)
+PROPOSES = ToolAnnotations(read_only_hint=False, destructive_hint=False)
+
+SCHEMA_UI = "ui://virtual-api-service/schema-ui.html"
+
+WRITE_SPEC = (
+    "Proposes the request and the response of a service, and opens the schema UI in the conversation. "
+    "There the user checks the fields, adjusts them and presses Save schema. "
+    "This call saves nothing: only the Save schema button saves, and for a new name that first save creates the draft. "
+    "Use it to create a service, and to change the request or the response of a draft. "
+    "Only a draft can be changed: for a released or a retired service, propose a new version under a new name. "
+    "`request_schema` and `response_schema` are each a JSON Schema of an object: `type` is `object`, "
+    "and `properties` holds the fields. Give every field a `description`, and list the fields that must be present "
+    "under `required`. "
+    "Keep the fields flat where the task allows, because the user can only edit six kinds of field in the view: "
+    "a string (shown as Text), an integer (Whole number), a number (Decimal number), a boolean (Yes/No), "
+    "a string with `enum` (Choice) and an array of strings (List). "
+    "Anything else, such as a nested object or a limit, is shown read-only there and is changed through you. "
+    "`description` says in a sentence or two what the service does. Pass it for a new service. "
+    "Left out, a draft keeps the description it has. "
+    "The user may edit the proposal in the view before saving. The view tells you about unsaved edits in the background: "
+    "when you propose again for the same service, start from those edits and say what you kept. "
+    "A new proposal takes the place of the open one for that name, and the older view can no longer save. "
+    "After this call, ask the user to check the fields and to press Save schema. Do not repeat the fields as text. "
+    "When the user has saved, a line that says so arrives in the chat: go on with the next step then."
+)
+
+SAVE_SCHEMA = (
+    "Saves the request and the response of a proposal as the spec of its service. For a new name it creates the draft. "
+    "Only the schema UI calls it, when the user presses Save schema."
+)
+
+SYNC_PROPOSAL = (
+    "Keeps the unsaved edits of a proposal, and answers with the state of the proposal: open, saved or replaced. "
+    "Only the schema UI calls it."
+)
 
 LIST_SERVICES = (
     "Lists every virtual API service: its name, its status (drafted, released or retired) and its description. "
@@ -151,14 +193,15 @@ SERVICE_TRANSITION = (
 )
 
 
-def answer(call: str, outcome: dict | Refusal | Failure) -> CallToolResult:
+def answer(call: str, outcome: dict | Refusal | Failure, logged: bool = True) -> CallToolResult:
     if isinstance(outcome, Refusal):
         log.info("%s refused: %s", call, outcome.check)
         return did_not_go_ahead(outcome)
     if isinstance(outcome, Failure):
         log.info("%s failed: %s", call, outcome.failure)
         return did_not_go_ahead(outcome)
-    log.info("%s done", call)
+    if logged:
+        log.info("%s done", call)
     return CallToolResult(
         content=[TextContent(type="text", text=json.dumps(outcome, ensure_ascii=False))],
         structured_content=outcome,
@@ -171,6 +214,97 @@ def did_not_go_ahead(outcome: Refusal | Failure) -> CallToolResult:
         structured_content=outcome.as_data(),
         is_error=True,
     )
+
+
+def words_about_a_proposal(proposed: dict) -> str:
+    proposal = proposed["proposal"]
+    saved = proposed["saved_spec"]
+    kind = "a new service" if saved is None else "a change to the draft"
+    words = [
+        f"The spec of `{proposal['service_name']}` is proposed as {kind}, and the schema UI shows it.",
+        "It is not saved yet. Nothing is saved until the user presses Save schema in the view.",
+    ]
+    changes = saved is not None and (
+        proposal["request_schema"] != saved["request_schema"] or proposal["response_schema"] != saved["response_schema"]
+    )
+    if changes and proposed["challenges"] > 0:
+        words.append(
+            f"Saving it clears the draft's {proposed['challenges']} challenges, "
+            "with the validation report and the steering report. The view asks the user to agree first."
+        )
+    words.append("Ask the user to check the fields and to press Save schema.")
+    return " ".join(words)
+
+
+def answer_with_a_view(call: str, outcome: dict | Refusal) -> CallToolResult:
+    if isinstance(outcome, Refusal):
+        return answer(call, outcome)
+    log.info("%s done", call)
+    return CallToolResult(
+        content=[TextContent(type="text", text=words_about_a_proposal(outcome))],
+        structured_content=outcome,
+    )
+
+
+def register_view_tools(apps: Apps, operations: Operations) -> None:
+    @apps.tool(
+        resource_uri=SCHEMA_UI,
+        meta={"ui/resourceUri": SCHEMA_UI},
+        name="write-spec",
+        description=WRITE_SPEC,
+        annotations=PROPOSES,
+    )
+    async def write_spec(
+        name: ServiceName,
+        request_schema: JsonSchema,
+        response_schema: JsonSchema,
+        description: Annotated[
+            str | None,
+            Field(description="What the service does, in a sentence or two. Left out, a draft keeps its description."),
+        ] = None,
+    ) -> CallToolResult:
+        outcome = operations.write_spec(name, description, request_schema, response_schema)
+        return answer_with_a_view("write-spec", outcome)
+
+    @apps.tool(
+        resource_uri=SCHEMA_UI,
+        visibility=["app"],
+        meta={"ui/resourceUri": SCHEMA_UI},
+        name="save-schema",
+        description=SAVE_SCHEMA,
+        annotations=CHANGES_THINGS,
+    )
+    async def save_schema(
+        ctx: Context,
+        proposal_id: Annotated[int, Field(description="The number of the proposal that the view shows.")],
+        request_schema: JsonSchema,
+        response_schema: JsonSchema,
+        clear_challenges: Annotated[
+            bool,
+            Field(description="True when the user ticked the box that agrees to clear the challenges."),
+        ] = False,
+    ) -> CallToolResult:
+        teammate = (ctx.headers or {}).get(TEAMMATE_HEADER, "")
+        outcome = operations.save_schema(proposal_id, request_schema, response_schema, clear_challenges, teammate)
+        return answer("save-schema", outcome)
+
+    @apps.tool(
+        resource_uri=SCHEMA_UI,
+        visibility=["app"],
+        meta={"ui/resourceUri": SCHEMA_UI},
+        name="sync-proposal",
+        description=SYNC_PROPOSAL,
+        annotations=PROPOSES,
+    )
+    async def sync_proposal(
+        proposal_id: Annotated[int, Field(description="The number of the proposal that the view shows.")],
+        unsaved_edits: Annotated[
+            dict[str, Any] | None,
+            Field(description="What the user changed in the view and did not save. Left out, the call only asks for the state."),
+        ] = None,
+    ) -> CallToolResult:
+        outcome = operations.sync_proposal(proposal_id, unsaved_edits)
+        return answer("sync-proposal", outcome, logged=unsaved_edits is not None)
 
 
 def register_tools(mcp: MCPServer, operations: Operations) -> None:

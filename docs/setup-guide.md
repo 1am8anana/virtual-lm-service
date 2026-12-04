@@ -2,7 +2,7 @@
 
 How to connect your Claude desktop app to the Virtual API Service Builder on the internal server.
 
-> **Draft, written on 2026-12-04, before anyone had connected from the Claude desktop app.** The check of step 2 and the bridge of step 3 were tried on the server itself. The port-forward of step 1, and steps 4 and 5, were not tried yet. The table at the end lists what usually goes wrong with such a setup: none of it was seen here. The two views are not built yet, so everything comes back as Claude's text for now.
+> **Draft, written on 2026-12-04, before anyone had connected from the Claude desktop app.** The check of step 2 and the bridge of step 3 were tried on the server itself. The port-forward of step 1, and steps 4 and 5, were not tried yet. The table at the end lists what usually goes wrong with such a setup: none of it was seen here. Of the two views, the schema UI is built. Nobody has seen it in the Claude desktop app yet.
 
 ## What you need
 
@@ -81,7 +81,13 @@ Open a normal chat and ask:
 
 > Show my services.
 
-Claude calls `list-services` and answers with a table. The first time, Claude asks whether it may use the tool. "Always allow" is safe for the tools that only read. Think before you always allow `service-transition`: it releases, retires and deletes, and none of the three can be undone.
+Then ask for a new service, in your own words:
+
+> Create a service called ticket-triage@helpdesk.3.0. It reads a helpdesk ticket and says what it is about, how urgent it is, and whether a person has to take over.
+
+Claude calls `write-spec`, and the schema UI opens in the conversation with the fields Claude proposes. Nothing is saved until you press Save schema there.
+
+For the first request, Claude calls `list-services` and answers with a table. The first time, Claude asks whether it may use the tool. "Always allow" is safe for the tools that only read. Think before you always allow `service-transition`: it releases, retires and deletes, and none of the three can be undone.
 
 ## When it does not work
 

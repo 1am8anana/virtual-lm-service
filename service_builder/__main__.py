@@ -1,4 +1,5 @@
 import logging
+from pathlib import Path
 
 from mcp.server.transport_security import TransportSecuritySettings
 
@@ -15,8 +16,16 @@ ONLY_THIS_MACHINE = TransportSecuritySettings(
 )
 
 
+def read_view(folder: Path, name: str) -> str:
+    file = folder / name
+    if not file.exists():
+        raise SystemExit(f"The view {file} is not built. Run `npm install` and `npm run build` in views/ first.")
+    return file.read_text()
+
+
 def main() -> None:
     settings = read_settings()
+    schema_ui = read_view(settings.views_folder, "schema-ui.html")
     settings.log_file.parent.mkdir(parents=True, exist_ok=True)
     logging.basicConfig(
         level=logging.INFO,
@@ -27,7 +36,7 @@ def main() -> None:
     claude = ClaudeApiClient(settings.claude_time_limit_seconds)
     operations = build_operations(settings, store, build_worker_client(settings), claude)
     logging.getLogger("service_builder").info("after the restart: %s", operations.after_a_restart())
-    server = build_server(operations)
+    server = build_server(operations, schema_ui)
     server.run(
         "streamable-http",
         host=settings.host,
