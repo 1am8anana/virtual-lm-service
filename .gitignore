@@ -9,3 +9,5 @@ worker/models/
 data/
 .pytest_cache/
 .env
+views/dist/
+views/shots/

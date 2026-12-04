@@ -1,0 +1,23 @@
+{
+  "name": "virtual-api-service-views",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test \"tests/*.test.ts\"",
+    "check": "tsc --noEmit",
+    "shots": "node dev/shots.mjs",
+    "walk": "node dev/walk.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/ext-apps": "1.7.5",
+    "preact": "11.2.0"
+  },
+  "devDependencies": {
+    "@fontsource/inter": "5.3.0",
+    "@fontsource/jetbrains-mono": "5.3.0",
+    "esbuild": "0.28.2",
+    "puppeteer-core": "26.0.0",
+    "typescript": "7.0.2"
+  }
+}

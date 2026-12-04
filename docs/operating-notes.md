@@ -2,7 +2,7 @@
 
 How to run the Virtual API Service Builder on the internal server. Every command runs on the server, from the top of the repository.
 
-> **Draft, written on 2026-12-04, during the build.** It describes what is built so far: the server with 14 tools and the HTTP test endpoint, and the worker. The two views are not built yet. The commands here were run on the server on that day, except four: `docker compose down`, `git pull`, going back to a backup, and a restart of the machine.
+> **Draft, written on 2026-12-04, during the build.** It describes what is built so far: the server with 14 tools and the HTTP test endpoint, and the worker. Of the two views, the schema UI is built, and it is not connected to the server yet. The commands here were run on the server on that day, except four: `docker compose down`, `git pull`, going back to a backup, and a restart of the machine.
 
 ## What runs
 
@@ -11,6 +11,7 @@ How to run the Virtual API Service Builder on the internal server. Every command
 | The product's server | The container `vas-server` | Port 8765, on this machine's own address only |
 | The worker | llama-cpp in the container `vas-worker`, on the processor only | Port 8081, on this machine's own address only |
 | The spike of stage 0 | A Python process, in the tmux session `vas-spike` | Port 8080. Stop it when the spike is finished |
+| The development page of the views | A Python file server, in the tmux session `vas-views` | Port 8770, on this machine's own address only. For the build only: stop it when the views are finished |
 
 `compose.yaml` at the top of the repository describes the two containers. The server calls the worker over the containers' own network, and the Claude API over the internet, for the trainer and the reviewers.
 

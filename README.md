@@ -10,6 +10,7 @@ A working title. The product lets a team design, test and release virtual API se
 | `diagrams/` | The accepted diagrams. The code follows them |
 | `service_builder/` | The product's server, in Python |
 | `tests/` | The tests of the rules, with stand-ins for the worker and for the Claude API, and the sample services |
+| `views/` | The views of the MCP App, in TypeScript. So far the schema UI, with a development page that stands in for Claude. `views/README.md` has the commands |
 | `compose.yaml`, `Dockerfile` | How the product's server and the worker are kept running, in two containers |
 | `worker/` | The worker's model file, and notes on the worker |
 | `spike/` | Stage 0 of the build: a hello-world MCP App that confirms the route. Not part of the product |
