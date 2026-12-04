@@ -2,10 +2,13 @@ import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 
 import { isStillBeingNamed, problemOf } from "./checks.ts";
 import { type Field, type Schema, type Side, countFields, fieldsOf, isObject, newField, propertiesOf, same, sameFields, schemaOf } from "./fields.ts";
-import { type Host, type Proposed, type ProposalState, type Refused, type Synced, isRefused, reasonOf } from "./host.ts";
+import { Notice } from "../shared/parts.tsx";
+import { type Refused, isRefused, reasonOf } from "../shared/refusal.ts";
+import type { Host, Proposed, ProposalState, Synced } from "./host.ts";
 import * as notes from "./notes.ts";
-import { ClearChallenges, FieldRow, Footer, JsonPreview, JsonRow, OneLine, OpenField, Refusal, Skeleton, SmallButton, Summary, nearestWord } from "./parts.tsx";
-import { MANY_FIELDS_FROM, SYNC_EVERY_MS, TYPING_PAUSE_MS } from "./settings.ts";
+import { ClearChallenges, FieldRow, Footer, JsonPreview, JsonRow, OneLine, OpenField, Skeleton, SmallButton, Summary, nearestWord } from "./parts.tsx";
+import { ASK_THE_SERVER_EVERY_MS } from "../shared/settings.ts";
+import { MANY_FIELDS_FROM, TYPING_PAUSE_MS } from "./settings.ts";
 import { tagOf } from "./tags.ts";
 import * as words from "./words.ts";
 
@@ -108,7 +111,7 @@ export function SchemaUi({ host }: { host: Host }) {
 
   useEffect(() => {
     if (stage !== "open" || !proposed) return;
-    const timer = setInterval(() => ask(null, edits, proposed), SYNC_EVERY_MS);
+    const timer = setInterval(() => ask(null, edits, proposed), ASK_THE_SERVER_EVERY_MS);
     return () => clearInterval(timer);
   }, [edits, stage, proposed]);
 
@@ -133,7 +136,13 @@ export function SchemaUi({ host }: { host: Host }) {
     host.tellClaude(note).catch(() => undefined);
   }
 
-  if (notProposed) return <Refusal title={words.NOT_PROPOSED} reason={reasonOf(notProposed)} />;
+  if (notProposed) {
+    return (
+      <Notice kind="refused" icon="problem-large" title={words.NOT_PROPOSED}>
+        <p>{reasonOf(notProposed)}</p>
+      </Notice>
+    );
+  }
   if (!proposed || !proposal || stage === "loading") return <Skeleton />;
 
   const name = proposal.service_name;
@@ -274,7 +283,11 @@ export function SchemaUi({ host }: { host: Host }) {
       />
       {jsonOn ? <JsonPreview schemas={schemas} side={jsonSide} onSide={setJsonSide} /> : SIDES.map(section)}
       {mustAgree && <ClearChallenges challenges={proposed.challenges} agreed={agreed} disabled={frozen} onAgree={setAgreed} />}
-      {refusal !== null && <Refusal title={words.NOT_SAVED} reason={refusal} />}
+      {refusal !== null && (
+        <Notice kind="refused" icon="problem-large" title={words.NOT_SAVED}>
+          <p>{refusal}</p>
+        </Notice>
+      )}
       <Footer
         hint={hint()}
         button={frozen ? words.SAVING : words.SAVE_SCHEMA}

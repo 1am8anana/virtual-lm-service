@@ -3,10 +3,10 @@ import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 
 import { type Field, type FieldType, type Json, type Schema, type Side, TYPES, isObject, nameOf } from "./fields.ts";
 import { jsonText } from "./json_text.ts";
+import { Badge, Icon, type Tone } from "../shared/parts.tsx";
 import type { Tag } from "./tags.ts";
 import * as words from "./words.ts";
 
-export type Tone = "info" | "success" | "plain";
 
 const NEAREST_WORD: Record<string, string> = {
   string: "Text",
@@ -20,14 +20,6 @@ const NEAREST_WORD: Record<string, string> = {
 export function nearestWord(property: Json | undefined): string {
   const type = isObject(property) && typeof property.type === "string" ? property.type : "";
   return NEAREST_WORD[type] ?? "Other";
-}
-
-export function Icon({ shape, small }: { shape: string; small?: boolean }) {
-  return <span class={`icon icon-${shape}${small ? " small" : ""}`} aria-hidden="true" />;
-}
-
-export function Badge({ tone, children }: { tone: Tone; children: ComponentChildren }) {
-  return <span class={`badge ${tone}`}>{children}</span>;
 }
 
 export function Switch(props: { on: boolean; label: string; disabled?: boolean; onChange: (on: boolean) => void }) {
@@ -303,20 +295,6 @@ export function ClearChallenges(props: { challenges: number; agreed: boolean; di
             />
             <span>{words.clearThem(props.challenges)}</span>
           </label>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-export function Refusal({ title, reason }: { title: string; reason: string }) {
-  return (
-    <div class="notice-space">
-      <div class="notice refused" role="alert">
-        <Icon shape="problem-large" />
-        <div class="notice-text">
-          <p class="notice-title">{title}</p>
-          <p>{reason}</p>
         </div>
       </div>
     </div>

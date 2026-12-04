@@ -15,7 +15,7 @@ async function open(query) {
   await page.goto(`${PAGE}?${query}`);
   await page.waitForSelector('body[data-ready="yes"]');
   const frame = await (await page.$("#frame")).contentFrame();
-  await frame.waitForSelector(".schema-ui, .one-line, .notice, .skeleton");
+  await frame.waitForSelector(".schema-ui, .steering-progress, .one-line, .notice, .skeleton");
   return {
     page,
     frame,
@@ -143,6 +143,42 @@ await walk("a view whose proposal was replaced finds out within one interval", "
   assert.deepEqual(await words(".one-line"), [
     "Replacedticket-triage@helpdesk.3.0A newer proposal is below. This one can no longer be saved.",
   ]);
+});
+
+await walk("the steering view follows a run to its end, tells Claude and then asks no more", "view=steering-progress&state=short-run", async ({ words, log }) => {
+  assert.deepEqual(await words(".badge"), ["Running"]);
+  assert.deepEqual(await words(".progress h2"), ["Round 3 of 3"]);
+  assert.deepEqual(await words(".explain"), []);
+  await pause(6000);
+  assert.deepEqual(await words(".badge"), ["All passed"]);
+  assert.deepEqual(await words(".notice-title"), ["All 5 challenges passed in round 3 of 3"]);
+  assert.deepEqual(await words(".legend-item"), ["Baseline: 2 of 5", "Kept: round 3, 5 of 5"]);
+  assert.match(await log("told"), /has ended: All passed/);
+  await pause(6000);
+  assert.equal((await log("calls")).trim().split("\n").length, 2);
+});
+
+await walk("Explain this result posts the question into the chat", "view=steering-progress&state=8", async ({ frame, words, log }) => {
+  assert.deepEqual(await words(".hint"), ["For each round’s instruction and diagnosis, ask Claude in the chat."]);
+  await frame.click(".explain");
+  await pause(300);
+  assert.equal(await log("posted"), "Explain this result of prompt-steering on ticket-triage@helpdesk.3.0.");
+});
+
+await walk("a replaced run says so, is dimmed and has no button", "view=steering-progress&state=12", async ({ words }) => {
+  await pause(500);
+  assert.deepEqual(await words(".replaced-notice"), ["A newer run is below. This view no longer updates."]);
+  assert.deepEqual(await words(".badge"), ["Replaced"]);
+  assert.deepEqual(await words(".dimmed .notice-title"), ["Round limit reached. The best instruction passed 4 of 5"]);
+  assert.deepEqual(await words(".explain"), []);
+  assert.deepEqual(await words(".hint"), ["Ask Claude about the newer run below."]);
+});
+
+await walk("a failed run shows its results as a sentence, and the button", "view=steering-progress&state=11", async ({ words }) => {
+  assert.deepEqual(await words(".notice-title"), ["The run stopped in round 2: the worker could not be reached"]);
+  assert.deepEqual(await words(".results-sentence"), ["Baseline: 2 of 5. Round 1: 3 of 5. Neither changed the draft."]);
+  assert.deepEqual(await words(".chart"), []);
+  assert.deepEqual(await words(".explain"), ["Explain this result"]);
 });
 
 await browser.disconnect();

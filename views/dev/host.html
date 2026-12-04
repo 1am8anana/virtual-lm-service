@@ -3,15 +3,17 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Schema UI · development page</title>
+    <title>The views · development page</title>
     <style>
       /*STYLE*/
     </style>
   </head>
   <body>
     <nav>
-      <h1>Schema UI · development page</h1>
+      <h1>The views · development page</h1>
       <p>This page stands in for Claude. It runs the real view file, and a pretend server answers its calls.</p>
+      <h2>View</h2>
+      <div class="links" id="views"></div>
       <h2>State</h2>
       <div class="links column" id="states"></div>
       <h2>To reach it</h2>
@@ -20,15 +22,17 @@
       <div class="links" id="widths"></div>
       <h2>Theme</h2>
       <div class="links" id="themes"></div>
-      <h2>On Save schema, the server</h2>
-      <div class="links" id="saves"></div>
-      <h2>A newer proposal</h2>
-      <button type="button" id="replace">Replace this proposal</button>
+      <div class="for-the-schema-ui">
+        <h2>On Save schema, the server</h2>
+        <div class="links" id="saves"></div>
+        <h2>A newer proposal</h2>
+        <button type="button" id="replace">Replace this proposal</button>
+      </div>
     </nav>
     <main>
       <div id="card">
         <div id="card-header"><span id="logo"></span>Virtual API Service Builder</div>
-        <iframe id="frame" sandbox="allow-scripts" title="Schema UI"></iframe>
+        <iframe id="frame" sandbox="allow-scripts"></iframe>
       </div>
       <p class="measure"><span id="height"></span> · <span id="mockup-height"></span></p>
     </main>
@@ -39,8 +43,10 @@
       <pre id="posted"></pre>
       <h2>Calls to the server</h2>
       <pre id="calls"></pre>
-      <h2>What Save schema sent</h2>
-      <pre id="sent"></pre>
+      <div class="for-the-schema-ui">
+        <h2>What Save schema sent</h2>
+        <pre id="sent"></pre>
+      </div>
     </aside>
     <script type="module">
       /*SCRIPT*/

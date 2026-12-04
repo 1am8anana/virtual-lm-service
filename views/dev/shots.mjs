@@ -2,13 +2,16 @@ import { mkdir } from "node:fs/promises";
 import puppeteer from "puppeteer-core";
 
 import { STATES } from "./states.ts";
+import { STEERING_STATES } from "./steering_states.ts";
 
 const BROWSER = "http://127.0.0.1:9223";
 const PAGE = "file:///work/dist/dev.html";
-const VIEW_IS_DRAWN = ".schema-ui, .one-line, .notice, .skeleton";
+const VIEW_IS_DRAWN = ".schema-ui, .steering-progress, .one-line, .notice, .skeleton";
 
-const [onlyStates, onlyWidths, onlyThemes] = process.argv.slice(2).map((list) => list.split(","));
-const states = STATES.filter((state) => !onlyStates || onlyStates[0] === "all" || onlyStates.includes(state.id));
+const [view, onlyStates, onlyWidths, onlyThemes] = process.argv.slice(2).map((list) => list.split(","));
+const everyState = view?.[0] === "steering-progress" ? STEERING_STATES : STATES;
+const viewName = view?.[0] === "steering-progress" ? "steering-progress" : "schema-ui";
+const states = everyState.filter((state) => !onlyStates || onlyStates[0] === "all" || onlyStates.includes(state.id));
 const widths = (onlyWidths ?? ["720"]).map(Number);
 const themes = onlyThemes ?? ["light"];
 
@@ -18,7 +21,7 @@ function pause(milliseconds) {
 
 async function take(browser, state, width, theme) {
   const page = await browser.newPage();
-  await page.goto(`${PAGE}?state=${state.id}&width=${width}&theme=${theme}&plain=1`);
+  await page.goto(`${PAGE}?view=${viewName}&state=${state.id}&width=${width}&theme=${theme}&plain=1`);
   await page.waitForSelector('body[data-ready="yes"]');
   const frame = await (await page.$("#frame")).contentFrame();
   await frame.waitForSelector(VIEW_IS_DRAWN);
@@ -34,7 +37,7 @@ async function take(browser, state, width, theme) {
   await pause(1300);
   const card = await page.$("#card");
   const height = Math.round((await card.boundingBox()).height);
-  await card.screenshot({ path: `shots/${state.id}-${width}-${theme}.png` });
+  await card.screenshot({ path: `shots/${viewName}-${state.id}-${width}-${theme}.png` });
   await page.close();
   const drawn = state.heights[width];
   const difference = drawn ? `${height - drawn > 0 ? "+" : ""}${height - drawn}` : "";

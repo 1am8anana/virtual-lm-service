@@ -34,10 +34,14 @@ async function write(name, html) {
 
 await mkdir("dist", { recursive: true });
 
-const view = await bundle("src/schema-ui/main.tsx");
-const viewHtml = await page("src/view.html", { "/*TITLE*/": "Schema UI", "/*STYLE*/": view.style, "/*SCRIPT*/": view.script });
-await write("schema-ui.html", viewHtml);
+const VIEWS = { "schema-ui": "Schema UI", "steering-progress": "Steering progress" };
+const built = {};
+for (const [name, title] of Object.entries(VIEWS)) {
+  const view = await bundle(`src/${name}/main.tsx`);
+  built[name] = await page("src/view.html", { "/*TITLE*/": title, "/*STYLE*/": view.style, "/*SCRIPT*/": view.script });
+  await write(`${name}.html`, built[name]);
+}
 
 const fonts = await bundle("dev/fonts.css");
-const host = await bundle("dev/host.ts", { VIEW_HTML: JSON.stringify(viewHtml), FONT_CSS: JSON.stringify(fonts.style) });
+const host = await bundle("dev/host.ts", { VIEWS_HTML: JSON.stringify(built), FONT_CSS: JSON.stringify(fonts.style) });
 await write("dev.html", await page("dev/host.html", { "/*STYLE*/": host.style, "/*SCRIPT*/": host.script }));

@@ -1,0 +1,350 @@
+@import "../shared/base.css";
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 24px 16px;
+}
+
+.progress h2 {
+  font-size: var(--font-heading-md-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-heading-md-line-height);
+}
+
+.progress p {
+  color: var(--color-text-secondary);
+}
+
+.progress .small-line,
+.note {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-text-xs-size);
+  line-height: var(--font-text-xs-line-height);
+}
+
+.steps {
+  display: flex;
+  gap: 4px;
+}
+
+.steps span {
+  flex: 1 0 0;
+  min-width: 1px;
+  height: 4px;
+  border-radius: var(--border-radius-full);
+  background: var(--color-border-tertiary);
+}
+
+.steps span.done {
+  background: var(--color-text-primary);
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 24px 10px;
+  border-top: var(--border-width-regular) solid var(--color-border-secondary);
+}
+
+.results h2 {
+  padding-bottom: 6px;
+  font-size: var(--font-text-sm-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-text-sm-line-height);
+}
+
+.results-sentence {
+  color: var(--color-text-secondary);
+}
+
+.note {
+  padding: 6px 0 2px;
+}
+
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 4px 0;
+}
+
+.chart-title,
+.side,
+.across-row {
+  color: var(--color-text-tertiary);
+  font-size: var(--font-text-xs-size);
+  line-height: var(--font-text-xs-line-height);
+}
+
+.plot-row,
+.across-row {
+  display: flex;
+  gap: 8px;
+}
+
+.plot-row {
+  padding-top: 22px;
+}
+
+.side {
+  position: relative;
+  flex-shrink: 0;
+  width: 40px;
+  height: 80px;
+}
+
+.side span {
+  position: absolute;
+  right: 0;
+  transform: translateY(-50%);
+}
+
+.plot {
+  position: relative;
+  flex: 1 0 0;
+  min-width: 1px;
+  height: 80px;
+  container-type: inline-size;
+}
+
+.grid {
+  position: absolute;
+  right: 0;
+  left: 0;
+  margin-top: calc(-1 * var(--border-width-regular));
+  border-top: var(--border-width-regular) solid var(--color-border-tertiary);
+}
+
+.grid.zero {
+  border-color: var(--color-border-secondary);
+}
+
+.baseline {
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 1px;
+  margin-top: -1px;
+  background: repeating-linear-gradient(to right, var(--color-text-secondary) 0 4px, transparent 4px 8px) -2px 0;
+}
+
+.baseline.kept {
+  height: 1.5px;
+  margin-top: -1.5px;
+  background: repeating-linear-gradient(to right, var(--color-text-success) 0 4px, transparent 4px 8px) -2px 0;
+}
+
+.line {
+  position: absolute;
+  top: 0;
+  right: 20px;
+  left: 20px;
+  width: calc(100% - 40px);
+  height: 80px;
+  overflow: visible;
+}
+
+.line polyline {
+  fill: none;
+  stroke: var(--color-text-tertiary);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.point {
+  --size: clamp(3px, calc((100cqw - 40px) / var(--gaps) - 3px), 6px);
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  border-radius: var(--border-radius-full);
+  background: var(--color-text-secondary);
+  transform: translate(-50%, -50%);
+}
+
+.point.shown {
+  width: 10px;
+  height: 10px;
+  box-shadow: 0 0 0 2px var(--color-background-primary);
+}
+
+.point.best,
+.dot-sample.best {
+  background: var(--color-text-info);
+}
+
+.point.kept,
+.dot-sample.kept {
+  background: var(--color-text-success);
+}
+
+.value {
+  position: absolute;
+  font-size: var(--font-text-xs-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-text-xs-line-height);
+  transform: translateX(-50%);
+}
+
+.value.best {
+  color: var(--color-text-info);
+}
+
+.value.kept {
+  color: var(--color-text-success);
+}
+
+.value.at-the-end {
+  right: 2px;
+  transform: none;
+}
+
+.across-title {
+  flex-shrink: 0;
+  width: 40px;
+  text-align: right;
+}
+
+.across {
+  position: relative;
+  flex: 1 0 0;
+  min-width: 1px;
+  height: 17px;
+}
+
+.across span {
+  position: absolute;
+  transform: translateX(-50%);
+}
+
+.across .now {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  padding-top: 8px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-secondary);
+  font-size: var(--font-text-xs-size);
+  line-height: var(--font-text-xs-line-height);
+}
+
+.legend-item.shown {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-semibold);
+}
+
+.dash-sample {
+  width: 16px;
+  height: 1px;
+  background: linear-gradient(
+    to right,
+    var(--color-text-secondary) 0 2.29px,
+    transparent 2.29px 5.71px,
+    var(--color-text-secondary) 5.71px 10.29px,
+    transparent 10.29px 13.71px,
+    var(--color-text-secondary) 13.71px
+  );
+}
+
+.dash-sample.kept {
+  height: 1.5px;
+  background: linear-gradient(
+    to right,
+    var(--color-text-success) 0 2.29px,
+    transparent 2.29px 5.71px,
+    var(--color-text-success) 5.71px 10.29px,
+    transparent 10.29px 13.71px,
+    var(--color-text-success) 13.71px
+  );
+}
+
+.dot-sample {
+  width: 8px;
+  height: 8px;
+  border-radius: var(--border-radius-full);
+}
+
+.explain {
+  flex-shrink: 0;
+  height: 36px;
+  padding: 0 16px;
+  border: var(--border-width-regular) solid var(--color-border-primary);
+  border-radius: var(--border-radius-md);
+  background: none;
+  font-size: var(--font-heading-sm-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--font-heading-sm-line-height);
+  white-space: nowrap;
+}
+
+.replaced-notice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  border-bottom: var(--border-width-regular) solid var(--color-border-secondary);
+  background: var(--color-background-secondary);
+}
+
+.replaced-notice p {
+  flex: 1 0 0;
+  min-width: 1px;
+}
+
+.dimmed {
+  opacity: 0.5;
+}
+
+.skeleton-summary,
+.skeleton-progress,
+.skeleton-results {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 24px 14px;
+}
+
+.skeleton-progress {
+  padding: 4px 24px 16px;
+}
+
+.skeleton-results {
+  padding: 14px 24px;
+}
+
+.skeleton-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.skeleton-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.skeleton .steps .bar {
+  border-radius: var(--border-radius-full);
+  background: var(--color-text-ghost);
+}
+
+.skeleton-footer {
+  padding: 12px 24px 14px;
+}

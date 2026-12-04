@@ -1,5 +1,6 @@
 import { type Field, type Schema, fieldsOf, newField } from "../src/schema-ui/fields.ts";
-import type { Proposal, Proposed, ProposalState, Refused, SavedSpec } from "../src/schema-ui/host.ts";
+import type { Proposal, Proposed, ProposalState, SavedSpec } from "../src/schema-ui/host.ts";
+import type { Refused } from "../src/shared/refusal.ts";
 
 export type Step = { click: string } | { type: string; into: string } | { leave: string };
 export type SaveAnswer = "saves" | "refuses" | "never answers" | "cannot be reached";

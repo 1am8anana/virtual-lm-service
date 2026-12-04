@@ -1,3 +1,4 @@
+import type { Refused } from "../shared/refusal.ts";
 import type { Schema } from "./fields.ts";
 
 export type ProposalState = "open" | "saved" | "replaced";
@@ -24,14 +25,6 @@ export type Proposed = {
   proposal: Proposal;
   saved_spec: SavedSpec | null;
   challenges: number;
-};
-
-export type Refused = {
-  refused: true;
-  check: string;
-  what: string;
-  why: string;
-  next_step: string;
 };
 
 export type Saved = {
@@ -62,11 +55,3 @@ export type Host = {
   tellClaude(note: string): Promise<void>;
   postIntoTheChat(line: string): Promise<void>;
 };
-
-export function isRefused(answer: object): answer is Refused {
-  return "refused" in answer;
-}
-
-export function reasonOf(refused: Refused): string {
-  return `${refused.what} ${refused.why} ${refused.next_step}`;
-}

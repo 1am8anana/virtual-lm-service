@@ -132,6 +132,10 @@ pre:empty::before {
   content: "Nothing yet.";
 }
 
+body.steering-progress .for-the-schema-ui {
+  display: none;
+}
+
 body.plain {
   padding: 16px;
 }
