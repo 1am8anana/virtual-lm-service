@@ -59,15 +59,17 @@ class DeploymentDiagram(ClassDiagram):
             self.text(x + 12 + indent, y + 41 + 16 * i, line.strip(), size=12,
                       anchor="start")
 
-    def says(self, x, y, lines, anchor="middle"):
-        """How a connection talks, in words, on a white ground."""
+    def says(self, x, y, lines, anchor="middle", ground="#FFFFFF"):
+        """How a connection talks, in words, on a ground of its own.
+
+        ground is the colour of what the words stand on."""
         if isinstance(lines, str):
             lines = [lines]
         width = max(len(line) for line in lines) * 6.1 + 10
         left = {"middle": x - width / 2, "start": x - 5, "end": x - width + 5}
         self.items.append(
             f'<rect x="{left[anchor]}" y="{y - 12}" width="{width}" '
-            f'height="{15 * len(lines) + 3}" fill="#FFFFFF" opacity="0.92"/>'
+            f'height="{15 * len(lines) + 3}" fill="{ground}" opacity="0.92"/>'
         )
         self.text(x, y, lines, size=12, anchor=anchor, style="italic",
                   leading=15)

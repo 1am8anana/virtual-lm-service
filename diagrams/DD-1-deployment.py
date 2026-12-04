@@ -7,9 +7,10 @@ Sources: requirements v0.39, sections 10.1 to 10.6, 11.5, 11.6 and 11.7, the
 build kit's build-reference.md (section 6) and implementation-brief.md
 (sections 4 and 5), and diagrams DFD-0, CD-2 and SD-04.
 
-Layout: the internet is the band at the top, and the internal network is the
-band under it. A call goes from the left to the right: from the teammate's
-computer to the internal server. What goes out to the internet goes up.
+Layout: the internet is the large frame, and the internal network is the
+frame inside it, at the lower right. A call goes from the left to the right:
+from the teammate's computer, which is outside the internal network, to the
+internal server. What goes out to Anthropic goes up.
 """
 
 from pathlib import Path
@@ -17,14 +18,16 @@ from pathlib import Path
 from deployment import DEPTH, FACE, OUTSIDE, SOFT, DeploymentDiagram
 from gane_sarson import INK
 
-W = 1740
+W = 1760
 
 # ---- the two networks -----------------------------------------------------
 
 NET_X, NET_W = 40, W - 80
-INTERNET_Y, INTERNET_H = 92, 200
+INTERNET_Y = 92
 GAP_TEXT_Y = 327
 INSIDE_Y = 352
+INSIDE_X = 950
+NET_FILL = "#FAFAFA"       # the ground of the internet
 
 # ---- the machines ---------------------------------------------------------
 
@@ -34,7 +37,9 @@ TX, TW = 80, 720            # a teammate's computer
 SX, SW = 980, 690           # the internal server
 NODE_BOTTOM = NODE_Y + NODE_H
 INSIDE_H = NODE_BOTTOM + 30 - INSIDE_Y
-BOTTOM = INSIDE_Y + INSIDE_H
+INSIDE_W = NET_X + NET_W - 18 - INSIDE_X
+BOTTOM = INSIDE_Y + INSIDE_H + 20
+INTERNET_H = BOTTOM - INTERNET_Y
 
 # ---- what runs on them ----------------------------------------------------
 
@@ -68,12 +73,12 @@ def middle(box):
 NOTE_Y = BOTTOM + 26
 NOTE_H = 26 + 18 + 16 * 5
 
-d = DeploymentDiagram(width=W, height=int(NOTE_Y + NOTE_H + 292))
+d = DeploymentDiagram(width=W, height=int(NOTE_Y + NOTE_H + 306))
 
 d.text(40, 38, "DD-1  Deployment: what runs where", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "Which machines there are, what runs on each of them, and how "
-       "they reach each other. UML deployment diagram. Accepted 2026-12-03.",
+       "they reach each other. UML deployment diagram. Draft 2.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- the internet ---------------------------------------------------------
@@ -92,10 +97,11 @@ d.unit(*CLAUDE_API, "Claude API", [
 
 # ---- the internal network -------------------------------------------------
 
-d.frame(NET_X, INSIDE_Y, NET_W, INSIDE_H, "The internal network")
+d.frame(INSIDE_X, INSIDE_Y, INSIDE_W, INSIDE_H, "The internal network",
+        fill="#F1F1F1")
 
 d.node(TX, NODE_Y, TW, NODE_H, "A teammate's computer",
-       "one for each teammate")
+       "one for each teammate, anywhere")
 d.unit(*APP, "Claude desktop app", [
     "where the teammate chats",
 ], outside=True)
@@ -131,9 +137,11 @@ d.unit(*LLAMA, "llama-cpp", [
     "on a port of its own",
 ], outside=True)
 d.unit(*SSH_SERVICE, "SSH service", [
-    "the only way in:",
-    "teammates sign in with",
-    "an account (R-02)",
+    "the only way in. It can",
+    "be reached from the",
+    "internet: teammates",
+    "sign in with a key or",
+    "a password (R-02)",
 ], outside=True)
 d.unit(*SERVER, "The product's server", [
     "one process, with the twelve parts of CD-2.",
@@ -155,7 +163,7 @@ chat_x = middle(CLAUDE)
 d.flow([(chat_x, APP[1]), (chat_x, bottom(CLAUDE))])
 d.says(chat_x + 12, GAP_TEXT_Y,
        "HTTPS: the chat, every tool call and every answer of a tool",
-       anchor="start")
+       anchor="start", ground=NET_FILL)
 
 # the app runs the bridge
 run_x = middle(BRIDGE)
@@ -176,8 +184,9 @@ d.says((right(POSTMAN) + SSH_CLIENT[0]) / 2, postman_y - 24,
 # the port-forward
 tunnel_y = SSH_CLIENT[1] + SSH_CLIENT[3] / 2
 d.flow([(right(SSH_CLIENT), tunnel_y), (SSH_SERVICE[0], tunnel_y)])
-d.says((TX + TW + DEPTH + SX) / 2, tunnel_y - 24,
-       ["SSH, encrypted:", "the port-forward"])
+d.says((TX + TW + DEPTH + INSIDE_X) / 2, tunnel_y - 39,
+       ["SSH, encrypted,", "over the internet:", "the port-forward"],
+       ground=NET_FILL)
 d.flow([(right(SSH_SERVICE), tunnel_y), (SERVER[0], tunnel_y)])
 d.says((right(SSH_SERVICE) + SERVER[0]) / 2, tunnel_y - 24,
        ["HTTP, on this", "machine only"])
@@ -198,7 +207,7 @@ api_x = middle(CLAUDE_API)
 d.flow([(api_x, SERVER[1]), (api_x, bottom(CLAUDE_API))])
 d.says(api_x - 12, GAP_TEXT_Y,
        "HTTPS, with the API key: the trainer's and the reviewers' calls",
-       anchor="end")
+       anchor="end", ground=NET_FILL)
 
 # ---- what the lines cannot show -------------------------------------------
 
@@ -209,19 +218,21 @@ d.note(NET_X, NOTE_Y, 810, "What each machine needs", [
     "that come from the server.",
     "The internal server: the product's server with its database file, "
     "llama-cpp with the worker's model,",
-    "  and a way out to the Claude API on the internet.",
+    "  an SSH service that can be reached from the internet, and a way "
+    "out to the Claude API.",
     "Anthropic: nothing of the product. Claude and the Claude API are used "
     "as they are.",
 ])
-d.note(NET_X + 840, NOTE_Y, NET_W - 840, "What leaves the internal network", [
-    "To Claude, through the app: what the teammate types and attaches, and "
-    "every answer of the product's tools,",
-    "  such as specs, challenges, results and reports.",
-    "To the Claude API, from the server: what the trainer and the reviewers "
-    "are given (requirements 8.5 and 9.5).",
+d.note(NET_X + 840, NOTE_Y, NET_W - 840,
+       "What crosses the edge of the internal network", [
+    "In, over SSH: every call of a tool, and every test call over HTTP. "
+    "This is the only way in.",
+    "Out, over the same SSH connection: every answer of the product's "
+    "tools, such as specs, challenges,",
+    "  results and reports. The app then hands them to Claude.",
+    "Out, to the Claude API, from the server: what the trainer and the "
+    "reviewers are given (requirements 8.5 and 9.5).",
     "Calls to the worker never leave the internal server.",
-    "Nothing comes in from the internet. Both connections to Anthropic are "
-    "opened from inside.",
 ])
 
 # ---- key ------------------------------------------------------------------
@@ -275,6 +286,10 @@ key_text(103, key_y + 62, [
     "only. So SSH is the only way in, for Claude and for testing over HTTP "
     "alike, and both come in on one port. There is no login besides SSH in "
     "UAT (R-02).",
+    "The SSH service is reached over the internet, so a teammate can work "
+    "from anywhere. It is the one door into the internal network, so how "
+    "teammates sign in is what protects the server: a key is safer than a "
+    "password.",
     "P stands for the port, which is chosen in the build. llama-cpp has a "
     "port of its own, and the two must differ. The server's settings hold "
     "both, and the worker's address.",
@@ -285,20 +300,22 @@ key_text(103, key_y + 62, [
     "server. The SSH password stays with the teammates. Neither is written "
     "into a file of the product.",
     "Confirmed by the user: llama-cpp runs on the internal server itself, "
-    "and the server can reach the internet (R-03). The spike tries the "
-    "Claude API itself.",
+    "and the server can reach the internet (R-03). Seen on 2026-12-04: the "
+    "user reaches the server over the internet. The spike tries the Claude "
+    "API itself.",
     "Not drawn: what the server is made of (CD-2), how the server is kept "
     "running, backups of the database file, and Route B, a public address "
     "for the server, which is not used in UAT (requirements 10.4).",
 ])
 
-d.text(40, key_y + 182, [
+d.text(40, key_y + 196, [
     "Sources: requirements v0.39, sections 10.1 to 10.6, 11.5, 11.6, 11.7, "
     "the build kit's build-reference.md (section 6) and "
     "implementation-brief.md (sections 4 and 5), and diagrams DFD-0, CD-2 "
     "and SD-04.",
     "What this diagram decided is in sections 10.4 and 11.7 of v0.40. "
-    "Where llama-cpp runs was confirmed in v0.41.",
+    "Where llama-cpp runs was confirmed in v0.41. Draft 2 moves the "
+    "teammate's computer out of the internal network.",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))
