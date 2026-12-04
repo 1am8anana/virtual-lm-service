@@ -199,7 +199,8 @@ key_text(103, key_y + 62,
           "the next step.",
           "Save schema, the tool that only the view can call, passes the same "
           "checks as write-spec. It must also carry a proposal that is still "
-          "open, and the user's agreement when challenges would be cleared."])
+          "open, and the user's agreement when challenges would be cleared. "
+          "For a new service too, what these two calls carry is checked before they go ahead."])
 
 d.text(40, key_y + 112,
        "Sources: requirements v0.21, sections 5, 6.3, 6.4, 7.5, 8.1 to 8.4, "
