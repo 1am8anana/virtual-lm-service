@@ -12,7 +12,8 @@ A working title. The product lets a team design, test and release virtual API se
 | `tests/` | The tests of the rules, with stand-ins for the worker and for the Claude API, and the sample services |
 | `worker/` | How the worker's llama-cpp is started |
 | `spike/` | Stage 0 of the build: a hello-world MCP App that confirms the route. Not part of the product |
-| `scripts/rebuild_kit.py` | Rebuilds the kit ZIP after the requirements change |
+| `docs/` | The setup guide for teammates and the operating notes. Both are drafts |
+| `scripts/` | Small helpers: rebuild the kit ZIP after the requirements change, back up the database, and add up what the Claude API has cost |
 
 The kit is unzipped to `virtual-api-service-build-kit/`, which git ignores. So are `.venv/` for Python, `.tools/` for Node.js, `data/` for the database and the log, and `worker/models/` for the model file.
 
