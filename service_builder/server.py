@@ -29,8 +29,9 @@ def build_worker_client(settings: Settings) -> WorkerClient:
     )
 
 
-def build_server(store: Store, worker: WorkerClient) -> MCPServer:
-    operations = Operations(store, CallChecks(store), RunAService(worker))
+def build_server(settings: Settings, store: Store, worker: WorkerClient) -> MCPServer:
+    checks = CallChecks(store, most_challenges=settings.most_challenges)
+    operations = Operations(store, checks, RunAService(worker))
     mcp = MCPServer(SERVER_NAME, instructions=INSTRUCTIONS)
     register_tools(mcp, operations)
     register_http_endpoint(mcp, operations)

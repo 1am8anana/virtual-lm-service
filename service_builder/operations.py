@@ -7,6 +7,7 @@ from service_builder.store import Store
 
 SPEC_FIELDS = ("name", "status", "description", "request_schema", "response_schema")
 INSTRUCTION_FIELDS = ("name", "instruction", "instruction_written_by")
+FIRST_ROWS_SHOWN = 5
 
 
 def failure_for_the_caller(name: str, answer: Answer) -> Failure:
@@ -54,6 +55,27 @@ class Operations:
             return refusal
         service = self.store.read_service(name)
         return {field: service[field] for field in INSTRUCTION_FIELDS}
+
+    def import_challenges(self, name: str, rows: list) -> dict | Refusal:
+        refusal = self.checks.check("import-challenges", name, carried=rows)
+        if refusal is not None:
+            return refusal
+        removed = self.store.replace_challenges(name, rows)
+        challenges = self.store.read_challenges(name)
+        return {
+            "name": name,
+            "imported": len(challenges),
+            "first_rows": challenges[:FIRST_ROWS_SHOWN],
+            "replaced": removed["replaced"],
+            "validation_report_removed": removed["validation_report_removed"],
+            "steering_run_removed": removed["steering_run_removed"],
+        }
+
+    def read_challenges(self, name: str) -> dict | Refusal:
+        refusal = self.checks.check("read-challenges", name)
+        if refusal is not None:
+            return refusal
+        return {"name": name, "challenges": self.store.read_challenges(name)}
 
     async def call_service(self, name: str, request: object) -> dict | Refusal | Failure:
         refusal = self.checks.check("call-service", name, carried=request)

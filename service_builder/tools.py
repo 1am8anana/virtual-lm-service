@@ -18,8 +18,7 @@ ServiceName = Annotated[
 ]
 
 ONLY_READS = ToolAnnotations(read_only_hint=True)
-CHANGES_A_DRAFT = ToolAnnotations(read_only_hint=False, destructive_hint=False)
-CANNOT_BE_UNDONE = ToolAnnotations(read_only_hint=False, destructive_hint=True)
+CHANGES_THINGS = ToolAnnotations(read_only_hint=False, destructive_hint=True)
 
 LIST_SERVICES = (
     "Lists every virtual API service: its name, its status (drafted, released or retired) and its description. "
@@ -41,6 +40,32 @@ WRITE_INSTRUCTION = (
 READ_INSTRUCTION = (
     "Reads the instruction of one service, and who wrote it: the user, or prompt-steering. "
     "The instruction is null when the service has none yet. It works in every status."
+)
+
+IMPORT_CHALLENGES = (
+    "Stores the challenges of a draft: the test cases that validation and prompt-steering run. "
+    "Each row is an object with `input`, which has the fields of the service's request, "
+    "and `expected_output`, which has the fields of its response. "
+    "How to prepare the rows: "
+    "1. Call read-spec first, to know the fields and their types. "
+    "2. Take the rows from the user's file, which must be .xlsx or .csv. "
+    "For any other format, ask the user to export it as one of the two, and do not call this tool. "
+    "3. Parse the file with code in your sandbox. Do not retype the rows. "
+    "4. Work out from the field names which columns are the input and which are the expected output. "
+    "Ask the user only when that is unclear. "
+    "5. Convert each value to the type its field needs, for example the text \"true\" to true. "
+    "The server converts nothing. "
+    "An import takes 1 to 100 rows and is all or nothing: if any row does not fit, nothing is stored, "
+    "and the refusal lists every such row by its number, counted from 1 in the order sent. "
+    "An import takes the place of every challenge the draft already has, "
+    "and removes its validation report and its steering run, without asking. "
+    "Afterwards, show the stored rows back to the user so they can check that the rows arrived unchanged, "
+    "and say what was removed. Only a draft can be changed."
+)
+
+READ_CHALLENGES = (
+    "Reads every challenge of one service: its number, its input and its expected output. "
+    "Show them to the user as a table. It works in every status."
 )
 
 CALL_SERVICE = (
@@ -91,7 +116,7 @@ def register_tools(mcp: MCPServer, operations: Operations) -> None:
     async def read_spec(name: ServiceName) -> CallToolResult:
         return answer("read-spec", operations.read_spec(name))
 
-    @mcp.tool(name="write-instruction", description=WRITE_INSTRUCTION, annotations=CHANGES_A_DRAFT)
+    @mcp.tool(name="write-instruction", description=WRITE_INSTRUCTION, annotations=CHANGES_THINGS)
     async def write_instruction(
         name: ServiceName,
         instruction: Annotated[str, Field(min_length=1, description="The full text of the instruction.")],
@@ -102,6 +127,20 @@ def register_tools(mcp: MCPServer, operations: Operations) -> None:
     async def read_instruction(name: ServiceName) -> CallToolResult:
         return answer("read-instruction", operations.read_instruction(name))
 
+    @mcp.tool(name="import-challenges", description=IMPORT_CHALLENGES, annotations=CHANGES_THINGS)
+    async def import_challenges(
+        name: ServiceName,
+        rows: Annotated[
+            list[dict[str, Any]],
+            Field(description="The challenges, in order. Each row is an object with `input` and `expected_output`."),
+        ],
+    ) -> CallToolResult:
+        return answer("import-challenges", operations.import_challenges(name, rows))
+
+    @mcp.tool(name="read-challenges", description=READ_CHALLENGES, annotations=ONLY_READS)
+    async def read_challenges(name: ServiceName) -> CallToolResult:
+        return answer("read-challenges", operations.read_challenges(name))
+
     @mcp.tool(name="call-service", description=CALL_SERVICE, annotations=ONLY_READS)
     async def call_service(
         name: ServiceName,
@@ -109,7 +148,7 @@ def register_tools(mcp: MCPServer, operations: Operations) -> None:
     ) -> CallToolResult:
         return answer("call-service", await operations.call_service(name, request))
 
-    @mcp.tool(name="service-transition", description=SERVICE_TRANSITION, annotations=CANNOT_BE_UNDONE)
+    @mcp.tool(name="service-transition", description=SERVICE_TRANSITION, annotations=CHANGES_THINGS)
     async def service_transition(
         name: ServiceName,
         action: Annotated[Literal["release", "retire", "delete"], Field(description="What to do with the service.")],

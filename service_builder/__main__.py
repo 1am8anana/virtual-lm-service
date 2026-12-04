@@ -13,7 +13,7 @@ def main() -> None:
         format="%(asctime)s %(name)s %(message)s",
         handlers=[logging.StreamHandler(), logging.FileHandler(settings.log_file)],
     )
-    server = build_server(Store(settings.database), build_worker_client(settings))
+    server = build_server(settings, Store(settings.database), build_worker_client(settings))
     server.run("streamable-http", host=HOST, port=settings.port, stateless_http=True)
 
 

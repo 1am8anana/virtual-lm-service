@@ -58,6 +58,46 @@ class Store:
                 (instruction, written_by, name),
             )
 
+    def count_challenges(self, name: str) -> int:
+        row = self.db.execute("SELECT COUNT(*) FROM challenge WHERE service_name = ?", (name,)).fetchone()
+        return row[0]
+
+    def read_challenges(self, name: str) -> list[dict]:
+        rows = self.db.execute(
+            "SELECT number, input, expected_output FROM challenge WHERE service_name = ? ORDER BY number",
+            (name,),
+        )
+        return [
+            {
+                "number": row["number"],
+                "input": json.loads(row["input"]),
+                "expected_output": json.loads(row["expected_output"]),
+            }
+            for row in rows
+        ]
+
+    def replace_challenges(self, name: str, rows: list[dict]) -> dict:
+        replaced = self.count_challenges(name)
+        with self.db:
+            report = self.db.execute("DELETE FROM validation WHERE report_of_service = ?", (name,))
+            run = self.db.execute("DELETE FROM steering_run WHERE service_name = ?", (name,))
+            self.db.execute("DELETE FROM challenge WHERE service_name = ?", (name,))
+            for number, row in enumerate(rows, start=1):
+                self.db.execute(
+                    "INSERT INTO challenge (service_name, number, input, expected_output) VALUES (?, ?, ?, ?)",
+                    (
+                        name,
+                        number,
+                        json.dumps(row["input"], ensure_ascii=False),
+                        json.dumps(row["expected_output"], ensure_ascii=False),
+                    ),
+                )
+        return {
+            "replaced": replaced,
+            "validation_report_removed": report.rowcount > 0,
+            "steering_run_removed": run.rowcount > 0,
+        }
+
     def delete_service(self, name: str) -> None:
         with self.db:
             self.db.execute("DELETE FROM service WHERE name = ?", (name,))

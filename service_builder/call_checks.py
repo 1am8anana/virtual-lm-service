@@ -70,7 +70,10 @@ def check_new_name(call: str, name: str) -> Refusal | None:
             check=NO_SUCH_SERVICE,
             what=f"No service is named `{name}`.",
             why="This call needs a service that exists.",
-            next_step="Call `list-services` to see the names of the services.",
+            next_step=(
+                "Call `list-services` to see the names of the services. "
+                "A new service exists once its spec is saved with the Save schema button."
+            ),
         )
     wrong = names.what_is_wrong(name)
     if wrong is None:
@@ -126,10 +129,8 @@ def check_what_the_service_has(call: str, service: dict) -> Refusal | None:
     )
 
 
-def check_what_the_call_carries(call: str, service: dict, carried: object) -> Refusal | None:
-    if call != "call-service":
-        return None
-    problems = schemas.problems(carried, service["request_schema"])
+def check_request(service: dict, request: object) -> Refusal | None:
+    problems = schemas.problems(request, service["request_schema"])
     if not problems:
         return None
     return Refusal(
@@ -137,6 +138,52 @@ def check_what_the_call_carries(call: str, service: dict, carried: object) -> Re
         what=f"The request does not fit the request of `{service['name']}`.",
         why="; ".join(problems) + ".",
         next_step="Send a request with the fields that `read-spec` shows.",
+    )
+
+
+def row_schema(service: dict) -> dict:
+    return {
+        "type": "object",
+        "properties": {
+            "input": service["request_schema"],
+            "expected_output": service["response_schema"],
+        },
+        "required": ["input", "expected_output"],
+        "additionalProperties": False,
+    }
+
+
+def check_rows(service: dict, rows: list, most_challenges: int) -> Refusal | None:
+    if len(rows) == 0:
+        return Refusal(
+            check=CALL_CARRIES_SOMETHING_UNACCEPTABLE,
+            what="The import has no rows.",
+            why="An import takes the place of the challenges a service has, so it needs at least one row.",
+            next_step="Send at least one row. Nothing was imported.",
+        )
+    if len(rows) > most_challenges:
+        return Refusal(
+            check=CALL_CARRIES_SOMETHING_UNACCEPTABLE,
+            what=f"The import has {len(rows)} rows.",
+            why=f"A service holds at most {most_challenges} challenges.",
+            next_step=f"Send {most_challenges} rows or fewer. Nothing was imported.",
+        )
+    schema = row_schema(service)
+    unfit = []
+    for number, row in enumerate(rows, start=1):
+        problems = schemas.problems(row, schema)
+        if problems:
+            unfit.append(f"Row {number}: " + "; ".join(problems) + ".")
+    if not unfit:
+        return None
+    return Refusal(
+        check=CALL_CARRIES_SOMETHING_UNACCEPTABLE,
+        what=f"{len(unfit)} of the {len(rows)} rows do not fit the request and the response of `{service['name']}`.",
+        why=" ".join(unfit),
+        next_step=(
+            "Nothing was imported. Correct these rows and send every row again. "
+            "The server converts no values, so each value must already have the type of its field."
+        ),
     )
 
 
@@ -150,8 +197,9 @@ def body_is_not_json() -> Refusal:
 
 
 class CallChecks:
-    def __init__(self, store: Store):
+    def __init__(self, store: Store, most_challenges: int = 100):
         self.store = store
+        self.most_challenges = most_challenges
 
     def check(self, call: str, name: str, carried: object = None) -> Refusal | None:
         service = self.store.read_service(name)
@@ -167,4 +215,8 @@ class CallChecks:
         refusal = check_what_the_service_has(call, service)
         if refusal is not None:
             return refusal
-        return check_what_the_call_carries(call, service, carried)
+        if call == "call-service":
+            return check_request(service, carried)
+        if call == "import-challenges":
+            return check_rows(service, carried, self.most_challenges)
+        return None

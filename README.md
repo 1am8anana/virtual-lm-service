@@ -68,6 +68,7 @@ To put the six sample services into the database, in their starting state:
 | `VAS_WORKER_URL` | `http://127.0.0.1:8081` | The address of the worker's llama-cpp |
 | `VAS_WORKER_SLOTS` | `1` | How many requests the worker takes at once |
 | `VAS_WORKER_TIME_LIMIT_SECONDS` | `60` | The time limit for one answer of the worker |
+| `VAS_MOST_CHALLENGES` | `100` | The most challenges a service holds |
 | `ANTHROPIC_API_KEY` | none | The Claude API key, for the trainer and the reviewers |
 
 The server reads the file `.env` at the top of the repository when it starts, and git ignores that file. The key goes there, as in `.env.example`. A variable that is already set in the environment wins over the file.
