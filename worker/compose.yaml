@@ -6,7 +6,7 @@ services:
     container_name: vas-worker
     restart: unless-stopped
     ports:
-      - "127.0.0.1:8081:8081"
+      - "127.0.0.1:8081:8080"
     volumes:
       - ./models:/models:ro
     command:
@@ -14,10 +14,6 @@ services:
       - /models/LFM3-1.7B-Q4_K_M.gguf
       - --alias
       - lfm3-1.7b
-      - --host
-      - 0.0.0.0
-      - --port
-      - "8081"
       - --ctx-size
       - "32768"
       - --parallel
