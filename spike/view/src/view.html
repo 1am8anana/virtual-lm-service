@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light dark">
+<title>Spike view</title>
+<style>
+  body { margin: 0; font: 13px/1.45 system-ui, sans-serif; color: CanvasText; background: Canvas; }
+  #ruler { position: relative; height: 2000px; }
+  .mark { position: absolute; left: 0; right: 0; height: 18px; border-bottom: 1px solid currentColor; padding-left: 6px; font-size: 12px; font-weight: 600; }
+  #panel { position: absolute; top: 8px; left: 96px; right: 8px; padding: 10px 12px; border: 1px solid currentColor; border-radius: 8px; background: Canvas; }
+  h1 { margin: 0 0 6px; font-size: 15px; }
+  dl { margin: 0; display: grid; grid-template-columns: 120px 1fr; gap: 3px 10px; }
+  dt { font-weight: 600; }
+  dd { margin: 0; overflow-wrap: anywhere; font-family: ui-monospace, monospace; font-size: 12px; }
+  .row { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  button { font: inherit; padding: 4px 10px; border: 1px solid currentColor; border-radius: 6px; background: Canvas; color: CanvasText; cursor: pointer; }
+</style>
+</head>
+<body>
+<div id="ruler">
+  <div id="panel">
+    <h1>Spike view</h1>
+    <dl>
+      <dt>This page</dt><dd id="page"></dd>
+      <dt>Tool input</dt><dd id="input">none yet</dd>
+      <dt>Tool result</dt><dd id="result">none yet</dd>
+      <dt>Poll</dt><dd id="tick">none yet</dd>
+      <dt>Host</dt><dd id="host">none yet</dd>
+      <dt>Sizes</dt><dd id="sizes"></dd>
+      <dt>Ruler</dt><dd id="length"></dd>
+    </dl>
+    <div class="row">
+      <button id="post">Post a message into the chat</button>
+      <span id="post-status"></span>
+    </div>
+    <div class="row">
+      <button id="context">Update Claude's context</button>
+      <span id="context-status"></span>
+    </div>
+    <div class="row">
+      <span>Ruler length:</span>
+      <button data-length="400">400</button>
+      <button data-length="800">800</button>
+      <button data-length="1200">1200</button>
+      <button data-length="1600">1600</button>
+      <button data-length="2000">2000</button>
+      <button data-length="3000">3000</button>
+    </div>
+  </div>
+</div>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>

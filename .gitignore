@@ -1,1 +1,7 @@
 __pycache__/
+virtual-api-service-build-kit/
+.venv/
+.tools/
+node_modules/
+spike/view/dist/
+*.log
