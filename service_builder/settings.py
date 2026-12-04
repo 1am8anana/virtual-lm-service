@@ -5,6 +5,7 @@ from pathlib import Path
 HOST = "127.0.0.1"
 SERVER_NAME = "virtual-api-service"
 TEAMMATE_HEADER = "x-teammate"
+ENV_FILE = Path(".env")
 
 
 @dataclass(frozen=True)
@@ -12,12 +13,32 @@ class Settings:
     port: int = 8765
     database: Path = Path("data/service-builder.db")
     log_file: Path = Path("data/server.log")
+    worker_url: str = "http://127.0.0.1:8081"
+    worker_slots: int = 1
+    worker_time_limit_seconds: float = 60.0
+
+
+def load_env_file(path: Path = ENV_FILE) -> None:
+    if not path.exists():
+        return
+    for line in path.read_text().splitlines():
+        line = line.strip()
+        if line == "" or line.startswith("#") or "=" not in line:
+            continue
+        key, value = line.split("=", 1)
+        os.environ.setdefault(key.strip(), value.strip().strip("'\""))
 
 
 def read_settings() -> Settings:
+    load_env_file()
     defaults = Settings()
     return Settings(
         port=int(os.environ.get("VAS_PORT", defaults.port)),
         database=Path(os.environ.get("VAS_DATABASE", defaults.database)),
         log_file=Path(os.environ.get("VAS_LOG_FILE", defaults.log_file)),
+        worker_url=os.environ.get("VAS_WORKER_URL", defaults.worker_url),
+        worker_slots=int(os.environ.get("VAS_WORKER_SLOTS", defaults.worker_slots)),
+        worker_time_limit_seconds=float(
+            os.environ.get("VAS_WORKER_TIME_LIMIT_SECONDS", defaults.worker_time_limit_seconds)
+        ),
     )

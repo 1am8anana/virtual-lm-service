@@ -1,10 +1,13 @@
 from mcp.server.mcpserver import MCPServer
 
 from service_builder.call_checks import CallChecks
+from service_builder.http_endpoint import register_http_endpoint
 from service_builder.operations import Operations
+from service_builder.run_a_service import RunAService
 from service_builder.settings import SERVER_NAME, Settings
 from service_builder.store import Store
 from service_builder.tools import register_tools
+from service_builder.worker_client import WorkerClient
 
 INSTRUCTIONS = (
     "The Virtual API Service Builder lets a team design, test and release virtual API services. "
@@ -18,9 +21,17 @@ INSTRUCTIONS = (
 )
 
 
-def build_server(settings: Settings) -> MCPServer:
-    store = Store(settings.database)
-    operations = Operations(store, CallChecks(store))
+def build_worker_client(settings: Settings) -> WorkerClient:
+    return WorkerClient(
+        url=settings.worker_url,
+        slots=settings.worker_slots,
+        time_limit_seconds=settings.worker_time_limit_seconds,
+    )
+
+
+def build_server(store: Store, worker: WorkerClient) -> MCPServer:
+    operations = Operations(store, CallChecks(store), RunAService(worker))
     mcp = MCPServer(SERVER_NAME, instructions=INSTRUCTIONS)
     register_tools(mcp, operations)
+    register_http_endpoint(mcp, operations)
     return mcp

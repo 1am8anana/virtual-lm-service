@@ -1,7 +1,8 @@
 import logging
 
-from service_builder.server import build_server
+from service_builder.server import build_server, build_worker_client
 from service_builder.settings import HOST, read_settings
+from service_builder.store import Store
 
 
 def main() -> None:
@@ -12,7 +13,7 @@ def main() -> None:
         format="%(asctime)s %(name)s %(message)s",
         handlers=[logging.StreamHandler(), logging.FileHandler(settings.log_file)],
     )
-    server = build_server(settings)
+    server = build_server(Store(settings.database), build_worker_client(settings))
     server.run("streamable-http", host=HOST, port=settings.port, stateless_http=True)
 
 

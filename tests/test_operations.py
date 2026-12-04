@@ -52,3 +52,29 @@ def test_a_refused_action_changes_nothing(operations):
     assert operations.read_spec(DRAFT)["status"] == "drafted"
     assert operations.read_spec(RELEASED)["status"] == "released"
     assert operations.read_spec(RETIRED)["status"] == "retired"
+
+
+def test_flow_a2_the_instruction_is_written_and_read_back(operations):
+    written = operations.write_instruction(DRAFT, "Summarize the ticket in one sentence.")
+    assert written == {
+        "name": DRAFT,
+        "instruction": "Summarize the ticket in one sentence.",
+        "instruction_written_by": "user",
+    }
+    assert operations.read_instruction(DRAFT) == written
+
+
+def test_a_service_with_no_instruction_reads_as_none(operations):
+    assert operations.read_instruction(DRAFT) == {"name": DRAFT, "instruction": None, "instruction_written_by": None}
+
+
+def test_a_new_instruction_takes_the_place_of_the_earlier_one(operations):
+    operations.write_instruction(DRAFT, "First.")
+    operations.write_instruction(DRAFT, "Second.")
+    assert operations.read_instruction(DRAFT)["instruction"] == "Second."
+
+
+def test_only_a_draft_takes_an_instruction(operations):
+    assert operations.write_instruction(RELEASED, "Classify.").check == STATUS_DOES_NOT_ALLOW
+    assert operations.write_instruction(RETIRED, "Classify.").check == STATUS_DOES_NOT_ALLOW
+    assert operations.read_instruction(RELEASED)["instruction"] is None

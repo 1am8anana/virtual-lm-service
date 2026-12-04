@@ -51,6 +51,13 @@ class Store:
         with self.db:
             self.db.execute("UPDATE service SET status = ? WHERE name = ?", (status, name))
 
+    def write_instruction(self, name: str, instruction: str, written_by: str) -> None:
+        with self.db:
+            self.db.execute(
+                "UPDATE service SET instruction = ?, instruction_written_by = ? WHERE name = ?",
+                (instruction, written_by, name),
+            )
+
     def delete_service(self, name: str) -> None:
         with self.db:
             self.db.execute("DELETE FROM service WHERE name = ?", (name,))

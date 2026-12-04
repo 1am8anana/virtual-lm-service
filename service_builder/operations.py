@@ -1,14 +1,35 @@
+from service_builder import run_a_service
 from service_builder.call_checks import CallChecks
+from service_builder.failure import Failure
 from service_builder.refusal import Refusal
+from service_builder.run_a_service import Answer, RunAService
 from service_builder.store import Store
 
 SPEC_FIELDS = ("name", "status", "description", "request_schema", "response_schema")
+INSTRUCTION_FIELDS = ("name", "instruction", "instruction_written_by")
+
+
+def failure_for_the_caller(name: str, answer: Answer) -> Failure:
+    if answer.failure == run_a_service.WORKER_NOT_REACHED:
+        return Failure(
+            failure=answer.failure,
+            what=f"`{name}` could not answer, because the worker could not be reached.",
+            why=answer.detail,
+            next_step="Try again shortly. If it keeps failing, the worker's llama-cpp needs a look.",
+        )
+    return Failure(
+        failure=answer.failure,
+        what=f"`{name}` could not answer, because the worker gave no usable answer.",
+        why=answer.detail,
+        next_step="Try again. If it keeps happening, improve the instruction.",
+    )
 
 
 class Operations:
-    def __init__(self, store: Store, checks: CallChecks):
+    def __init__(self, store: Store, checks: CallChecks, run_a_service: RunAService):
         self.store = store
         self.checks = checks
+        self.run_a_service = run_a_service
 
     def list_services(self) -> dict:
         return {"services": self.store.list_services()}
@@ -19,6 +40,30 @@ class Operations:
             return refusal
         service = self.store.read_service(name)
         return {field: service[field] for field in SPEC_FIELDS}
+
+    def write_instruction(self, name: str, instruction: str) -> dict | Refusal:
+        refusal = self.checks.check("write-instruction", name)
+        if refusal is not None:
+            return refusal
+        self.store.write_instruction(name, instruction, written_by="user")
+        return self.read_instruction(name)
+
+    def read_instruction(self, name: str) -> dict | Refusal:
+        refusal = self.checks.check("read-instruction", name)
+        if refusal is not None:
+            return refusal
+        service = self.store.read_service(name)
+        return {field: service[field] for field in INSTRUCTION_FIELDS}
+
+    async def call_service(self, name: str, request: object) -> dict | Refusal | Failure:
+        refusal = self.checks.check("call-service", name, carried=request)
+        if refusal is not None:
+            return refusal
+        service = self.store.read_service(name)
+        answer = await self.run_a_service.run(service["instruction"], request, service["response_schema"])
+        if answer.failure is not None:
+            return failure_for_the_caller(name, answer)
+        return {"service": name, "status": service["status"], "response": answer.response}
 
     def release(self, name: str) -> dict | Refusal:
         refusal = self.checks.check("release", name)

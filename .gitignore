@@ -8,3 +8,4 @@ spike/view/dist/
 worker/models/
 data/
 .pytest_cache/
+.env

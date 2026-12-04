@@ -2,13 +2,23 @@ import pytest
 
 from service_builder.call_checks import CallChecks
 from service_builder.operations import Operations
+from service_builder.run_a_service import RunAService
 from service_builder.store import Store
 from tests.load_sample_services import load_sample_services
+from tests.stand_ins import StandInWorker
 
 DRAFT = "ticket-summary@helpdesk.1.0"
 RELEASED = "ticket-triage@helpdesk.2.0"
 RETIRED = "ticket-triage@helpdesk.1.0"
 NOBODY = "nobody-home@helpdesk.1.0"
+
+TICKET = {"subject": "Charged twice this month", "body": "I was billed twice for my November subscription."}
+SUMMARY = {"summary": "The customer was charged twice in November."}
+
+
+@pytest.fixture
+def anyio_backend() -> str:
+    return "asyncio"
 
 
 @pytest.fixture
@@ -24,8 +34,13 @@ def checks(store: Store) -> CallChecks:
 
 
 @pytest.fixture
-def operations(store: Store, checks: CallChecks) -> Operations:
-    return Operations(store, checks)
+def worker() -> StandInWorker:
+    return StandInWorker()
+
+
+@pytest.fixture
+def operations(store: Store, checks: CallChecks, worker: StandInWorker) -> Operations:
+    return Operations(store, checks, RunAService(worker))
 
 
 def start_steering_run(store: Store, name: str, state: str = "waiting") -> None:

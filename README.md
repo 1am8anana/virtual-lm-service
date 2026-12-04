@@ -9,7 +9,7 @@ A working title. The product lets a team design, test and release virtual API se
 | `virtual-api-service-build-kit.zip` | The requirements, the record of the mockup, the brief for the build, the flows and the sample data. The requirements in it are the source of truth |
 | `diagrams/` | The accepted diagrams. The code follows them |
 | `service_builder/` | The product's server, in Python |
-| `tests/` | The tests of the rules, and the sample services |
+| `tests/` | The tests of the rules, with a stand-in for the worker, and the sample services |
 | `worker/` | How the worker's llama-cpp is started |
 | `spike/` | Stage 0 of the build: a hello-world MCP App that confirms the route. Not part of the product |
 | `scripts/rebuild_kit.py` | Rebuilds the kit ZIP after the requirements change |
@@ -23,9 +23,14 @@ Diagram CD-2 names twelve parts. Each one is a file of `service_builder`, and a 
 | Part of CD-2 | File | Since |
 |---|---|---|
 | Tools | `tools.py` | Stage 1 |
+| HTTP endpoint | `http_endpoint.py` | Stage 3 |
 | Operations | `operations.py` | Stage 1 |
 | Call checks | `call_checks.py`, with `names.py` and `refusal.py` | Stage 1 |
+| Run a service | `run_a_service.py`, with `failure.py` | Stage 3 |
 | Store | `store.py`, with `schema.sql` | Stage 1 |
+| Worker client | `worker_client.py` | Stage 3 |
+
+`schemas.py` checks a value against a JSON Schema and says in plain words what does not fit.
 
 `server.py` puts the parts together, `settings.py` holds the settings, and `__main__.py` starts the process.
 
@@ -60,3 +65,9 @@ To put the six sample services into the database, in their starting state:
 | `VAS_PORT` | `8765` | The port of the server |
 | `VAS_DATABASE` | `data/service-builder.db` | The database file |
 | `VAS_LOG_FILE` | `data/server.log` | The log file |
+| `VAS_WORKER_URL` | `http://127.0.0.1:8081` | The address of the worker's llama-cpp |
+| `VAS_WORKER_SLOTS` | `1` | How many requests the worker takes at once |
+| `VAS_WORKER_TIME_LIMIT_SECONDS` | `60` | The time limit for one answer of the worker |
+| `ANTHROPIC_API_KEY` | none | The Claude API key, for the trainer and the reviewers |
+
+The server reads the file `.env` at the top of the repository when it starts, and git ignores that file. The key goes there, as in `.env.example`. A variable that is already set in the environment wins over the file.

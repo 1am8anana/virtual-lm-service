@@ -59,8 +59,8 @@ Then add the bridge to `claude_desktop_config.json` and restart the app:
 
 ## The Claude API check
 
-Run it in a terminal on the server, in a shell that has the key. `read -s` takes the key without showing it or writing it anywhere.
+Run it in a terminal on the server, from the top of the repository. It takes the key from the file `.env`, which git ignores.
 
 ```bash
-read -s ANTHROPIC_API_KEY && export ANTHROPIC_API_KEY && .venv/bin/python spike/check_claude_api.py
+set -a && . ./.env && set +a && .venv/bin/python spike/check_claude_api.py
 ```

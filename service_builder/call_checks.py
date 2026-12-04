@@ -1,8 +1,10 @@
-from service_builder import names
+from service_builder import names, schemas
 from service_builder.refusal import (
+    CALL_CARRIES_SOMETHING_UNACCEPTABLE,
     NAME_DOES_NOT_FIT,
     NO_SUCH_SERVICE,
     RUN_IS_GOING,
+    SERVICE_LACKS_SOMETHING,
     STATUS_DOES_NOT_ALLOW,
     Refusal,
 )
@@ -106,11 +108,52 @@ def run_is_going(name: str) -> Refusal:
     )
 
 
+def check_what_the_service_has(call: str, service: dict) -> Refusal | None:
+    if call != "call-service" or service["instruction"]:
+        return None
+    if service["status"] == "released":
+        return Refusal(
+            check=SERVICE_LACKS_SOMETHING,
+            what=f"`{service['name']}` was released without an instruction.",
+            why="A service needs an instruction to answer, and a released service cannot be changed.",
+            next_step="Retire it, and create a new version that has an instruction.",
+        )
+    return Refusal(
+        check=SERVICE_LACKS_SOMETHING,
+        what=f"`{service['name']}` has no instruction yet.",
+        why="A service needs an instruction before it can answer a request.",
+        next_step="Write one with `write-instruction`, or let prompt-steering write it with `steering`.",
+    )
+
+
+def check_what_the_call_carries(call: str, service: dict, carried: object) -> Refusal | None:
+    if call != "call-service":
+        return None
+    problems = schemas.problems(carried, service["request_schema"])
+    if not problems:
+        return None
+    return Refusal(
+        check=CALL_CARRIES_SOMETHING_UNACCEPTABLE,
+        what=f"The request does not fit the request of `{service['name']}`.",
+        why="; ".join(problems) + ".",
+        next_step="Send a request with the fields that `read-spec` shows.",
+    )
+
+
+def body_is_not_json() -> Refusal:
+    return Refusal(
+        check=CALL_CARRIES_SOMETHING_UNACCEPTABLE,
+        what="The body of the request is not JSON.",
+        why="A service takes its request as JSON.",
+        next_step="Send the request as a JSON object, with the header Content-Type: application/json.",
+    )
+
+
 class CallChecks:
     def __init__(self, store: Store):
         self.store = store
 
-    def check(self, call: str, name: str) -> Refusal | None:
+    def check(self, call: str, name: str, carried: object = None) -> Refusal | None:
         service = self.store.read_service(name)
         if service is None:
             return check_new_name(call, name)
@@ -121,4 +164,7 @@ class CallChecks:
             return refusal
         if self.store.run_going(name) and call not in USES:
             return run_is_going(name)
-        return None
+        refusal = check_what_the_service_has(call, service)
+        if refusal is not None:
+            return refusal
+        return check_what_the_call_carries(call, service, carried)
