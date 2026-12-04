@@ -93,7 +93,7 @@ ROUND = [
     ("PK", "id", "number"),
     ("FK", "run_id", "its steering run"),
     ("", "number", "1 up to the round limit"),
-    ("", "instruction", "text. Written by the trainer"),
+    ("", "instruction", "text, or none until it is written"),
     ("", "diagnosis", "JSON, or none"),
     ("", "step", "1 to 5: the step it has reached"),
 ]
@@ -128,13 +128,13 @@ ROW_3 = validation_bottom + 96
 BOTTOM = ROW_3 + table_height(RESULT)
 NOTES = BOTTOM + 52
 
-d = ERDiagram(width=int(right(3) + 60), height=int(NOTES + 172 + 240))
+d = ERDiagram(width=int(right(3) + 60), height=int(NOTES + 188 + 240))
 
 d.text(40, 38, "ER-1  The data model", size=19, anchor="start", weight="bold")
 d.text(40, 59, "The tables behind the domain classes of CD-1, their keys, how "
        "their rows belong together, and what is removed when. "
        "Entity-relationship diagram, crow's foot notation. "
-       "Accepted 2026-12-03.",
+       "Accepted 2026-12-04, as draft 2.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- tables ---------------------------------------------------------------
@@ -235,11 +235,12 @@ d.note(left(1) + NOTE_W + 30, NOTES, NOTE_W, "Rules the lines cannot show", [
     "A run is going on a service while its steering run has not ended, or its validation report is",
     "  running. After a restart, such a steering run is marked failed and such a report stopped.",
     "There is no table of teammates. created_by is the name that comes with the call.",
+    "A round is added when its step 1 begins. Its instruction is none until the trainer has written it.",
 ])
 
 # ---- key ------------------------------------------------------------------
 
-key_y = NOTES + 172 + 70
+key_y = NOTES + 188 + 70
 d.raw(f'<line x1="40" y1="{key_y - 22}" x2="{d.width - 40}" y2="{key_y - 22}" '
       f'stroke="#BBBBBB" stroke-width="1"/>')
 d.text(40, key_y + 6, "Key", size=12.5, anchor="start", weight="bold")
@@ -293,7 +294,8 @@ d.text(40, key_y + 140, [
     "implementation-brief.md, and diagrams DFD-1, DFD-2.1, FC-1, CD-1 and "
     "CD-2.",
     "What this diagram decided is in sections 7.5, 8.1, 8.3, 10.6 and 11.6 "
-    "of v0.27.",
+    "of v0.27. Draft 2 lets a round's instruction be none until the trainer "
+    "has written it, as SD-09 needs (v0.46).",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))
