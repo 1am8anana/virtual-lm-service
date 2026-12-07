@@ -48,7 +48,7 @@ d.text(40, 38, "SD-01  Propose and save a spec", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "What happens, step by step, from the moment a teammate "
        "describes a service until its request and response are saved. "
-       "UML sequence diagram. Accepted 2026-12-03. Draft 2 of 2026-12-08: "
+       "UML sequence diagram. Accepted 2026-12-08, as draft 2: "
        "steps 2, 6 and 12 carry the order of the fields.",
        size=12.5, anchor="start", fill="#444444")
 

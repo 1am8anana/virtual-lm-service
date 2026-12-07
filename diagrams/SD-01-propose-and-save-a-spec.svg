@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1674" height="1848" viewBox="0 0 1674 1848" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
 <rect width="1674" height="1848" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">SD-01  Propose and save a spec</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens, step by step, from the moment a teammate describes a service until its request and response are saved. UML sequence diagram. Accepted 2026-12-03. Draft 2 of 2026-12-08: steps 2, 6 and 12 carry the order of the fields.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens, step by step, from the moment a teammate describes a service until its request and response are saved. UML sequence diagram. Accepted 2026-12-08, as draft 2: steps 2, 6 and 12 carry the order of the fields.</text>
 <line x1="176" y1="148.0" x2="176" y2="1556" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="506" y1="148.0" x2="506" y2="1556" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="1166" y1="148.0" x2="1166" y2="1556" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
