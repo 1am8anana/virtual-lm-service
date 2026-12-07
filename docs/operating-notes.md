@@ -24,7 +24,7 @@ Another llama-cpp runs on this machine for other work, on port 8888. The product
 | The code of the server | `service_builder/` | Yes |
 | How the two containers are made and started | `Dockerfile`, `docker-entrypoint.sh`, `compose.yaml` | Yes |
 | The database | `data/service-builder.db`, one SQLite file | No |
-| The log | `data/server.log` | No |
+| The log | `data/server.log`, and up to five old ones beside it, `data/server.log.1` to `data/server.log.5` | No |
 | Backups of the database | `data/backups/` | No |
 | The Claude API key | `.env`, readable by this account only | No |
 | Python and its packages, for the tests and the scripts | `.venv/` | No |
@@ -128,7 +128,9 @@ The Claude API key is the line `ANTHROPIC_API_KEY=` in `.env`. Git ignores that 
 
 ## The logs
 
-`data/server.log` has one line for each call of a tool, and one for each call to the Claude API. Two calls are left out, because an open view makes them every 5 seconds: a schema UI that asks for the state of its proposal, and a steering progress view that asks how its run is going. It grows without limit, so look at its size from time to time.
+`data/server.log` has one line for each call of a tool, and one for each call to the Claude API. Two calls are left out, because an open view makes them every 5 seconds: a schema UI that asks for the state of its proposal, and a steering progress view that asks how its run is going.
+
+When the log reaches 5 megabytes, the server sets it aside as `data/server.log.1` and begins a new one. It keeps five old files, and `data/server.log.5` is the oldest. So the log takes 30 megabytes at most, and the oldest lines are lost when a file is dropped. Two settings change the numbers: `README.md` lists them.
 
 ```bash
 tail -n 50 data/server.log
@@ -143,6 +145,8 @@ docker logs --tail 50 vas-server
 ```bash
 docker logs --tail 50 vas-worker
 ```
+
+Docker keeps what each container prints in files of 5 megabytes, six for each container, and drops the oldest. `compose.yaml` sets that. Until 2026-12-08 it kept everything.
 
 ## When the worker is slow
 
@@ -166,7 +170,7 @@ To go back to a backup: stop the server, copy the backup over `data/service-buil
 
 ## What the Claude API has cost
 
-This adds up the tokens of every call in the log, by role and by model, and gives the cost at the prices written in the script. Check those prices against Anthropic's price list when it matters: they were right on 2026-12-04.
+This adds up the tokens of every call in the log and in the old log files that are still kept, by role and by model, and gives the cost at the prices written in the script. Check those prices against Anthropic's price list when it matters: they were right on 2026-12-04.
 
 ```bash
 .venv/bin/python -m scripts.claude_api_cost
