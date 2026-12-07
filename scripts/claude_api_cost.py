@@ -1,5 +1,6 @@
 import re
 
+from service_builder.server_log import log_files
 from service_builder.settings import read_settings
 
 DOLLARS_FOR_A_MILLION_TOKENS = {
@@ -14,7 +15,8 @@ ONE_CALL = re.compile(r"(trainer|reviewer) on (\S+): (\d+) tokens in, (\d+) toke
 def main() -> None:
     log_file = read_settings().log_file
     totals = {}
-    for line in log_file.read_text().splitlines():
+    lines = [line for file in log_files(log_file) for line in file.read_text().splitlines()]
+    for line in lines:
         found = ONE_CALL.search(line)
         if found is None:
             continue
@@ -31,7 +33,7 @@ def main() -> None:
             all_dollars += dollars
             line += f"   about ${dollars:.2f}"
         print(line)
-    print(f"all calls in {log_file}: about ${all_dollars:.2f}")
+    print(f"all calls in {log_file} and the old logs still kept: about ${all_dollars:.2f}")
 
 
 if __name__ == "__main__":

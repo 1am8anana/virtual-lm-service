@@ -62,12 +62,12 @@ The second command builds the server's image, with the views inside it, and star
 
 The server has 18 tools: 15 for Claude, and 3 that only a view calls. `write-spec` opens the schema UI in the conversation, and `steering` opens the steering progress view. `write-spec` also takes the order of the fields as two lists of names, because a schema can lose that order on its way to the server.
 
-The server listens on port 8765, on this machine's own address only. Its database is `data/service-builder.db` and its log is `data/server.log`.
+The server listens on port 8765, on this machine's own address only. Its database is `data/service-builder.db` and its log is `data/server.log`. When the log reaches 5 megabytes, the server sets it aside as `data/server.log.1` and begins a new one. It keeps five old files.
 
 The log has one line for every call to the Claude API, with the tokens in and out. To see them:
 
 ```bash
-grep claude_api_client data/server.log
+grep -h claude_api_client data/server.log*
 ```
 
 To put the six sample services into the database, in their starting state:
@@ -84,6 +84,8 @@ To put the six sample services into the database, in their starting state:
 | `VAS_PORT` | `8765` | The port of the server |
 | `VAS_DATABASE` | `data/service-builder.db` | The database file |
 | `VAS_LOG_FILE` | `data/server.log` | The log file |
+| `VAS_LOG_MEGABYTES` | `5` | How large the log file grows before it is set aside and a new one is begun |
+| `VAS_OLD_LOGS_KEPT` | `5` | How many old log files are kept. With `0` here or in the line above, the log is never set aside and grows without limit |
 | `VAS_VIEWS_FOLDER` | `views/dist` | Where the built views are. The server's image has them. Outside it, build them first: `views/README.md` |
 | `VAS_WORKER_URL` | `http://127.0.0.1:8081` | The address of the worker's llama-cpp |
 | `VAS_WORKER_SLOTS` | `1` | How many requests the worker takes at once |

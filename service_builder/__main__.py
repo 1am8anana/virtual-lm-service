@@ -5,6 +5,7 @@ from mcp.server.transport_security import TransportSecuritySettings
 
 from service_builder.claude_api_client import ClaudeApiClient
 from service_builder.server import build_operations, build_server, build_worker_client
+from service_builder.server_log import log_file_handler
 from service_builder.settings import read_settings
 from service_builder.store import Store
 
@@ -31,7 +32,10 @@ def main() -> None:
     logging.basicConfig(
         level=logging.INFO,
         format="%(asctime)s %(name)s %(message)s",
-        handlers=[logging.StreamHandler(), logging.FileHandler(settings.log_file)],
+        handlers=[
+            logging.StreamHandler(),
+            log_file_handler(settings.log_file, settings.log_megabytes, settings.old_logs_kept),
+        ],
     )
     store = Store(settings.database)
     claude = ClaudeApiClient(settings.claude_time_limit_seconds)

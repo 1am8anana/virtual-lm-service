@@ -1,11 +1,18 @@
 name: vas
 
+x-what-a-container-prints: &what-a-container-prints
+  driver: json-file
+  options:
+    max-size: 5m
+    max-file: "6"
+
 services:
   server:
     build: .
     image: vas-server
     container_name: vas-server
     restart: unless-stopped
+    logging: *what-a-container-prints
     depends_on:
       - worker
     ports:
@@ -28,6 +35,7 @@ services:
     image: ghcr.io/ggml-org/llama.cpp@sha256:10a38e6cc91760ab157f0a0a8546218d35f4a314432a70298abfa3d096829ad7
     container_name: vas-worker
     restart: unless-stopped
+    logging: *what-a-container-prints
     ports:
       - "127.0.0.1:8081:8080"
     volumes:
