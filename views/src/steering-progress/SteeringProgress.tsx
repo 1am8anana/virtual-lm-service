@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "preact/hooks";
 
 import { Badge, Icon, Notice, type Tone } from "../shared/parts.tsx";
 import { type Refused, isRefused, reasonOf } from "../shared/refusal.ts";
-import { ASK_THE_SERVER_EVERY_MS } from "../shared/settings.ts";
+import { ASKS_EVERY_SECONDS_IF_NOT_TOLD } from "../shared/settings.ts";
 import { Chart } from "./Chart.tsx";
 import type { Host } from "./host.ts";
 import * as notes from "./notes.ts";
@@ -145,6 +145,7 @@ export function SteeringProgress({ host }: { host: Host }) {
   const [notStarted, setNotStarted] = useState<Refused | null>(null);
   const [tornDown, setTornDown] = useState(false);
   const told = useRef(false);
+  const asksEvery = useRef(ASKS_EVERY_SECONDS_IF_NOT_TOLD);
 
   async function poll(runId: number, name: string) {
     try {
@@ -171,6 +172,7 @@ export function SteeringProgress({ host }: { host: Host }) {
         setNotStarted(answer);
         return;
       }
+      asksEvery.current = answer.ask_every_seconds ?? ASKS_EVERY_SECONDS_IF_NOT_TOLD;
       setReport(answer);
       poll(answer.run_id, answer.name);
     });
@@ -179,7 +181,7 @@ export function SteeringProgress({ host }: { host: Host }) {
   const follows = report !== null && report.state !== "ended" && replaced === null && !tornDown;
   useEffect(() => {
     if (!follows || report === null) return;
-    const timer = setInterval(() => poll(report.run_id, report.name), ASK_THE_SERVER_EVERY_MS);
+    const timer = setInterval(() => poll(report.run_id, report.name), asksEvery.current * 1000);
     return () => clearInterval(timer);
   }, [follows, report?.run_id]);
 

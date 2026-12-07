@@ -27,6 +27,7 @@ export type Proposed = {
   response_order?: string[];
   saved_spec: SavedSpec | null;
   challenges: number;
+  ask_every_seconds?: number;
 };
 
 export type Saved = {

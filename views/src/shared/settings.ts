@@ -1,1 +1,1 @@
-export const ASK_THE_SERVER_EVERY_MS = 5000;
+export const ASKS_EVERY_SECONDS_IF_NOT_TOLD = 5;

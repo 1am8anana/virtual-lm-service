@@ -28,6 +28,7 @@ export type Report = {
   best_round: number | null;
   kept_round: number | null;
   challenges_the_standard_did_not_cover: number;
+  ask_every_seconds?: number;
 };
 
 export type WhyReplaced = "a_newer_run" | "the_challenges_changed" | "the_service_was_deleted";

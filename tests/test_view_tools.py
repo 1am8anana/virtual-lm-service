@@ -281,3 +281,18 @@ async def test_save_schema_with_no_order_keeps_the_fields_as_they_arrive(client,
     proposed = await propose(client, **SORTED_BY_NAME, **AS_MEANT)
     await client.call_tool("save-schema", {"proposal_id": proposed["proposal"]["id"], **SORTED_BY_NAME})
     assert list(store.read_service(NOBODY)["request_schema"]["properties"]) == ["body", "subject"]
+
+
+async def test_both_views_are_told_how_often_to_ask_the_server(operations, worker):
+    async with Client(build_server(operations, A_VIEW, ANOTHER_VIEW, view_asks_every_seconds=2.5)) as client:
+        proposed = await propose(client)
+        assert proposed["ask_every_seconds"] == 2.5
+        started = (await start_a_run(client, operations, worker)).structured_content
+        assert started["ask_every_seconds"] == 2.5
+        polled = await client.call_tool("poll-steering", {"run_id": started["run_id"], "name": DRAFT})
+        assert "ask_every_seconds" not in polled.structured_content
+        worker.let_the_answers_go()
+
+
+async def test_a_view_is_told_to_ask_every_five_seconds_when_nothing_is_set(client):
+    assert (await propose(client))["ask_every_seconds"] == 5.0

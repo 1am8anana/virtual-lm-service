@@ -258,13 +258,13 @@ def words_about_a_proposal(proposed: dict) -> str:
     return " ".join(words)
 
 
-def answer_with_a_view(call: str, outcome: dict | Refusal) -> CallToolResult:
+def answer_with_a_view(call: str, outcome: dict | Refusal, words: str, ask_every_seconds: float) -> CallToolResult:
     if isinstance(outcome, Refusal):
         return answer(call, outcome)
     log.info("%s done", call)
     return CallToolResult(
-        content=[TextContent(type="text", text=words_about_a_proposal(outcome))],
-        structured_content=outcome,
+        content=[TextContent(type="text", text=words)],
+        structured_content={**outcome, "ask_every_seconds": ask_every_seconds},
     )
 
 
@@ -280,7 +280,7 @@ def words_about_a_started_run(report: dict) -> str:
     )
 
 
-def register_view_tools(apps: Apps, operations: Operations) -> None:
+def register_view_tools(apps: Apps, operations: Operations, ask_every_seconds: float) -> None:
     @apps.tool(
         resource_uri=SCHEMA_UI,
         meta={"ui/resourceUri": SCHEMA_UI},
@@ -300,7 +300,8 @@ def register_view_tools(apps: Apps, operations: Operations) -> None:
         ] = None,
     ) -> CallToolResult:
         outcome = operations.write_spec(name, description, request_schema, response_schema, request_order, response_order)
-        return answer_with_a_view("write-spec", outcome)
+        words = "" if isinstance(outcome, Refusal) else words_about_a_proposal(outcome)
+        return answer_with_a_view("write-spec", outcome, words, ask_every_seconds)
 
     @apps.tool(
         resource_uri=SCHEMA_UI,
@@ -363,13 +364,8 @@ def register_view_tools(apps: Apps, operations: Operations) -> None:
         ] = None,
     ) -> CallToolResult:
         outcome = operations.steering(name, pass_criteria, round_limit, knowledge)
-        if isinstance(outcome, Refusal):
-            return answer(f"steering {pass_criteria}", outcome)
-        log.info("steering %s done", pass_criteria)
-        return CallToolResult(
-            content=[TextContent(type="text", text=words_about_a_started_run(outcome))],
-            structured_content=outcome,
-        )
+        words = "" if isinstance(outcome, Refusal) else words_about_a_started_run(outcome)
+        return answer_with_a_view(f"steering {pass_criteria}", outcome, words, ask_every_seconds)
 
     @apps.tool(
         resource_uri=STEERING_PROGRESS,

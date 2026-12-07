@@ -52,9 +52,14 @@ def build_operations(settings: Settings, store: Store, worker: WorkerClient, cla
     )
 
 
-def build_server(operations: Operations, schema_ui: str, steering_progress: str) -> MCPServer:
+def build_server(
+    operations: Operations,
+    schema_ui: str,
+    steering_progress: str,
+    view_asks_every_seconds: float = Settings.view_asks_every_seconds,
+) -> MCPServer:
     apps = Apps()
-    register_view_tools(apps, operations)
+    register_view_tools(apps, operations, view_asks_every_seconds)
     apps.add_html_resource(SCHEMA_UI, schema_ui, name="Schema UI", prefers_border=True)
     apps.add_html_resource(STEERING_PROGRESS, steering_progress, name="Steering progress", prefers_border=True)
     mcp = MCPServer(SERVER_NAME, instructions=INSTRUCTIONS, extensions=[apps])

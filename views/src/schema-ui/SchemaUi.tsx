@@ -7,7 +7,7 @@ import { type Refused, isRefused, reasonOf } from "../shared/refusal.ts";
 import type { Host, Proposed, ProposalState, Synced } from "./host.ts";
 import * as notes from "./notes.ts";
 import { ClearChallenges, FieldRow, Footer, JsonPreview, JsonRow, OneLine, OpenField, Skeleton, SmallButton, Summary, nearestWord } from "./parts.tsx";
-import { ASK_THE_SERVER_EVERY_MS } from "../shared/settings.ts";
+import { ASKS_EVERY_SECONDS_IF_NOT_TOLD } from "../shared/settings.ts";
 import { MANY_FIELDS_FROM, TYPING_PAUSE_MS } from "./settings.ts";
 import { tagOf } from "./tags.ts";
 import * as words from "./words.ts";
@@ -121,7 +121,8 @@ export function SchemaUi({ host }: { host: Host }) {
 
   useEffect(() => {
     if (stage !== "open" || !proposed) return;
-    const timer = setInterval(() => ask(null, edits, proposed), ASK_THE_SERVER_EVERY_MS);
+    const seconds = proposed.ask_every_seconds ?? ASKS_EVERY_SECONDS_IF_NOT_TOLD;
+    const timer = setInterval(() => ask(null, edits, proposed), seconds * 1000);
     return () => clearInterval(timer);
   }, [edits, stage, proposed]);
 

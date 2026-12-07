@@ -90,6 +90,7 @@ To put the six sample services into the database, in their starting state:
 | `VAS_WORKER_TIME_LIMIT_SECONDS` | `60` | The time limit for one answer of the worker |
 | `VAS_MOST_CHALLENGES` | `100` | The most challenges a service holds |
 | `VAS_VALIDATE_WAIT_SECONDS` | `180` | How long `validate` waits before it answers "still running" |
+| `VAS_VIEW_ASKS_EVERY_SECONDS` | `5` | How often an open view asks the server for the state of its proposal or of its run |
 | `VAS_TRAINER_MODEL` | `claude-opus-5-5` | The Claude model of the trainer |
 | `VAS_REVIEWER_MODEL` | `claude-opus-5-5` | The Claude model of the reviewers |
 | `VAS_CLAUDE_TIME_LIMIT_SECONDS` | `110` | The time limit for one call to the Claude API |
