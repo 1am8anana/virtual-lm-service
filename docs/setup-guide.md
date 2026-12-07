@@ -2,7 +2,7 @@
 
 How to connect your Claude desktop app to the Virtual API Service Builder on the internal server.
 
-> **Draft, written on 2026-12-04, before anyone had connected from the Claude desktop app.** The check of step 2 and the bridge of step 3 were tried on the server itself. The port-forward of step 1, and steps 4 and 5, were not tried yet. The table at the end lists what usually goes wrong with such a setup: none of it was seen here. The two views are built. Nobody has seen them in the Claude desktop app yet.
+> **Written on 2026-12-04, and brought up to date on 2026-12-08.** One person has connected the Claude desktop app this way, on 2026-12-04: a proposal and a Save schema from the view reached the server through the port-forward and the bridge. The check of step 2 and the bridge of step 3 were also tried on the server itself. The table at the end lists what usually goes wrong with such a setup: none of it was seen here. Both views are built, and were tested end to end outside the app. Nobody has yet written down what a view looks like inside the app, such as how tall it may be.
 
 ## What you need
 

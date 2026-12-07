@@ -2,7 +2,7 @@
 
 How to run the Virtual API Service Builder on the internal server. Every command runs on the server, from the top of the repository.
 
-> **Draft, written on 2026-12-04, during the build.** It describes what is built so far: the server with 18 tools and the HTTP test endpoint, the worker, and the two views. The commands here were run on the server on that day, except four: `docker compose down`, `git pull`, going back to a backup, and a restart of the machine.
+> **Written on 2026-12-04, during the build, and brought up to date on 2026-12-08.** It describes the server with 18 tools and the HTTP test endpoint, the worker, and the two views. The commands here were run on the server on that day, except four: `docker compose down`, `git pull`, going back to a backup, and a restart of the machine.
 
 ## What runs
 
@@ -28,7 +28,8 @@ Another llama-cpp runs on this machine for other work, on port 8888. The product
 | Backups of the database | `data/backups/` | No |
 | The Claude API key | `.env`, readable by this account only | No |
 | Python and its packages, for the tests and the scripts | `.venv/` | No |
-| Node.js, for building the views later | `.tools/node/` | No |
+| Node.js, for the tests of the views | `.tools/node/` | No |
+| The reference host of the MCP Apps SDK, for the end-to-end test | `.tools/ext-apps/`, `.tools/basic-host/` | No |
 | The worker's model file | `worker/models/` | No |
 
 The server's container keeps nothing of its own. The database and the log are in `data/`, which the container is handed. The server runs there as the account that owns `data/`, so what it writes belongs to that account.
@@ -102,6 +103,22 @@ The tests run outside the containers, and need neither the worker nor the Claude
 The last command also builds the views, inside the image, so a change to a view needs nothing more. The views have tests of their own: `views/README.md`.
 
 A change to `service_builder/schema.sql` does not change a table that already exists in the database. During the build, such a table was dropped while it was empty and made again at the next start. That was done twice, last on 2026-12-04 for the table of steering runs. Once the database holds real data, a change to a table needs a step of its own.
+
+## Test the views end to end
+
+`views/README.md` says how. In short: start the rig, run the test, stop the rig. One run starts a real prompt-steering run, which costs about 17 cents on the Claude API, and makes services whose names start with `e2e-`, which it deletes at the end. Do not run it while a teammate has a run going: one steering run goes at a time on the whole server.
+
+```bash
+views/dev/e2e/rig.sh start
+```
+
+```bash
+cd views && npm run e2e
+```
+
+```bash
+views/dev/e2e/rig.sh stop
+```
 
 ## The settings
 
