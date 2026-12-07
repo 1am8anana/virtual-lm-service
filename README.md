@@ -60,7 +60,7 @@ docker compose down
 
 The second command builds the server's image, with the views inside it, and starts the server and the worker. `docs/operating-notes.md` has the rest.
 
-The server has 18 tools: 15 for Claude, and 3 that only a view calls. `write-spec` opens the schema UI in the conversation, and `steering` opens the steering progress view.
+The server has 18 tools: 15 for Claude, and 3 that only a view calls. `write-spec` opens the schema UI in the conversation, and `steering` opens the steering progress view. `write-spec` also takes the order of the fields as two lists of names, because a schema can lose that order on its way to the server.
 
 The server listens on port 8765, on this machine's own address only. Its database is `data/service-builder.db` and its log is `data/server.log`.
 

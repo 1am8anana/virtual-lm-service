@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 
 import { isStillBeingNamed, problemOf } from "./checks.ts";
-import { type Field, type Schema, type Side, countFields, fieldsOf, isObject, newField, propertiesOf, same, sameFields, schemaOf } from "./fields.ts";
+import { type Field, type Schema, type Side, countFields, fieldsOf, inThisOrder, isObject, newField, propertiesOf, same, sameFields, schemaOf } from "./fields.ts";
 import { Notice } from "../shared/parts.tsx";
 import { type Refused, isRefused, reasonOf } from "../shared/refusal.ts";
 import type { Host, Proposed, ProposalState, Synced } from "./host.ts";
@@ -26,6 +26,15 @@ function readEdits(kept: unknown): Edits | null {
   const { request, response } = kept as Record<string, unknown>;
   if (!Array.isArray(request) || !Array.isArray(response)) return null;
   return request.every(isField) && response.every(isField) ? { request, response } : null;
+}
+
+function asTheOrderSays(handed: Proposed): Proposed {
+  const proposal = {
+    ...handed.proposal,
+    request_schema: inThisOrder(handed.proposal.request_schema, handed.request_order),
+    response_schema: inThisOrder(handed.proposal.response_schema, handed.response_order),
+  };
+  return { ...handed, proposal };
 }
 
 export function SchemaUi({ host }: { host: Host }) {
@@ -67,11 +76,12 @@ export function SchemaUi({ host }: { host: Host }) {
     }
   }
 
-  async function arrive(answer: Proposed | Refused) {
-    if (isRefused(answer)) {
-      setNotProposed(answer);
+  async function arrive(handed: Proposed | Refused) {
+    if (isRefused(handed)) {
+      setNotProposed(handed);
       return;
     }
+    const answer = asTheOrderSays(handed);
     let state = answer.proposal.state;
     let kept = answer.proposal.unsaved_edits;
     try {
@@ -199,6 +209,8 @@ export function SchemaUi({ host }: { host: Host }) {
         proposal_id: from.proposal.id,
         request_schema: schemas.request,
         response_schema: schemas.response,
+        request_order: Object.keys(propertiesOf(schemas.request)),
+        response_order: Object.keys(propertiesOf(schemas.response)),
         clear_challenges: mustAgree && agreed,
       });
       if (isRefused(answer)) {

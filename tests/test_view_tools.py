@@ -27,8 +27,11 @@ async def client(operations):
         yield connected
 
 
+NO_ORDER = {"request_order": [], "response_order": []}
+
+
 def a_spec(**changes) -> dict:
-    return {"name": NOBODY, "description": "Sorts tickets.", **A_SPEC, **changes}
+    return {"name": NOBODY, "description": "Sorts tickets.", **A_SPEC, **NO_ORDER, **changes}
 
 
 async def propose(client, **changes) -> dict:
@@ -81,7 +84,7 @@ async def test_write_spec_answers_in_two_parts(client, store):
 
 async def test_write_spec_for_a_draft_with_challenges_says_what_saving_clears(client, operations):
     operations.import_challenges(DRAFT, [{"input": TICKET, "expected_output": SUMMARY}])
-    result = await client.call_tool("write-spec", {"name": DRAFT, **A_SPEC})
+    result = await client.call_tool("write-spec", {"name": DRAFT, **A_SPEC, **NO_ORDER})
     words = result.content[0].text
     assert f"`{DRAFT}` is proposed as a change to the draft" in words
     assert "clears the draft's 1 challenges" in words
@@ -92,7 +95,7 @@ async def test_write_spec_that_changes_nothing_says_nothing_about_clearing(clien
     operations.import_challenges(DRAFT, [{"input": TICKET, "expected_output": SUMMARY}])
     saved = operations.read_spec(DRAFT)
     unchanged = {"request_schema": saved["request_schema"], "response_schema": saved["response_schema"]}
-    result = await client.call_tool("write-spec", {"name": DRAFT, **unchanged})
+    result = await client.call_tool("write-spec", {"name": DRAFT, **unchanged, **NO_ORDER})
     assert "clears" not in result.content[0].text
 
 
@@ -218,3 +221,63 @@ async def test_poll_steering_says_when_the_service_was_deleted(client, operation
     assert operations.delete(DRAFT)["deleted"]
     polled = await client.call_tool("poll-steering", {"run_id": run, "name": DRAFT})
     assert polled.structured_content["replaced_because"] == "the_service_was_deleted"
+
+
+SORTED_BY_NAME = {
+    "request_schema": {
+        "properties": {"body": {"type": "string"}, "subject": {"type": "string"}},
+        "required": ["subject", "body"],
+        "type": "object",
+    },
+    "response_schema": {
+        "properties": {
+            "category": {"type": "string"},
+            "needs_human": {"type": "boolean"},
+            "priority": {"type": "string"},
+        },
+        "type": "object",
+    },
+}
+AS_MEANT = {"request_order": ["subject", "body"], "response_order": ["category", "priority", "needs_human"]}
+
+
+async def test_write_spec_needs_the_two_orders(client):
+    tools = {tool.name: tool for tool in (await client.list_tools()).tools}
+    required = tools["write-spec"].input_schema["required"]
+    assert "request_order" in required
+    assert "response_order" in required
+    assert "request_order" not in tools["save-schema"].input_schema.get("required", [])
+
+
+async def test_write_spec_puts_the_fields_in_the_order_it_is_told(client, store):
+    proposed = await propose(client, **SORTED_BY_NAME, **AS_MEANT)
+    assert list(proposed["proposal"]["request_schema"]["properties"]) == ["subject", "body"]
+    assert list(proposed["proposal"]["response_schema"]["properties"]) == ["category", "priority", "needs_human"]
+    assert proposed["request_order"] == ["subject", "body"]
+    assert proposed["response_order"] == ["category", "priority", "needs_human"]
+    kept = store.read_proposal(proposed["proposal"]["id"])
+    assert list(kept["response_schema"]["properties"]) == ["category", "priority", "needs_human"]
+
+
+async def test_a_field_the_order_leaves_out_comes_last_and_a_name_that_is_no_field_is_ignored(client):
+    proposed = await propose(client, **SORTED_BY_NAME, request_order=["subject", "nothing"], response_order=["priority"])
+    assert proposed["request_order"] == ["subject", "body"]
+    assert proposed["response_order"] == ["priority", "category", "needs_human"]
+
+
+async def test_save_schema_puts_the_fields_in_the_order_the_view_tells(client, store):
+    proposed = await propose(client, **SORTED_BY_NAME, **AS_MEANT)
+    result = await client.call_tool(
+        "save-schema",
+        {"proposal_id": proposed["proposal"]["id"], **SORTED_BY_NAME, "request_order": ["body", "subject"], "response_order": ["needs_human"]},
+    )
+    assert not result.is_error
+    saved = store.read_service(NOBODY)
+    assert list(saved["request_schema"]["properties"]) == ["body", "subject"]
+    assert list(saved["response_schema"]["properties"]) == ["needs_human", "category", "priority"]
+
+
+async def test_save_schema_with_no_order_keeps_the_fields_as_they_arrive(client, store):
+    proposed = await propose(client, **SORTED_BY_NAME, **AS_MEANT)
+    await client.call_tool("save-schema", {"proposal_id": proposed["proposal"]["id"], **SORTED_BY_NAME})
+    assert list(store.read_service(NOBODY)["request_schema"]["properties"]) == ["body", "subject"]

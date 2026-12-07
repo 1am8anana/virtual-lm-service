@@ -54,6 +54,20 @@ def problem_with_a_schema(schema: object) -> str | None:
     return None
 
 
+def order_of(schema: dict) -> list[str]:
+    properties = schema.get("properties")
+    return list(properties) if isinstance(properties, dict) else []
+
+
+def in_this_order(schema: dict, order: list[str] | None) -> dict:
+    properties = schema.get("properties")
+    if order is None or not isinstance(properties, dict):
+        return schema
+    first = [name for name in order if name in properties]
+    rest = [name for name in properties if name not in first]
+    return {**schema, "properties": {name: properties[name] for name in first + rest}}
+
+
 def count_fields(schema: dict) -> int:
     return len(schema.get("properties", {}))
 

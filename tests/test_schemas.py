@@ -55,3 +55,19 @@ def test_a_value_that_is_not_an_object_is_a_problem():
 def test_any_other_rule_is_given_in_the_words_of_the_schema():
     schema = {"type": "object", "properties": {"code": {"type": "string", "maxLength": 3}}}
     assert schemas.problems({"code": "ABCDE"}, schema) == ["`code`: 'ABCDE' is too long"]
+
+
+def test_the_fields_of_a_schema_are_put_in_the_order_of_a_list():
+    schema = {"type": "object", "properties": {"a": {}, "b": {}, "c": {}}, "required": ["c"]}
+    ordered = schemas.in_this_order(schema, ["c", "a", "x"])
+    assert list(ordered["properties"]) == ["c", "a", "b"]
+    assert list(ordered) == ["type", "properties", "required"]
+    assert ordered == schema
+    assert schemas.order_of(ordered) == ["c", "a", "b"]
+
+
+def test_a_schema_with_no_list_or_no_fields_is_left_as_it_is():
+    schema = {"type": "object", "properties": {"b": {}, "a": {}}}
+    assert schemas.in_this_order(schema, None) is schema
+    assert schemas.in_this_order({"type": "object"}, ["a"]) == {"type": "object"}
+    assert schemas.order_of({"type": "object"}) == []

@@ -23,6 +23,8 @@ export type SavedSpec = {
 
 export type Proposed = {
   proposal: Proposal;
+  request_order?: string[];
+  response_order?: string[];
   saved_spec: SavedSpec | null;
   challenges: number;
 };
@@ -45,6 +47,8 @@ export type Save = {
   proposal_id: number;
   request_schema: Schema;
   response_schema: Schema;
+  request_order: string[];
+  response_order: string[];
   clear_challenges: boolean;
 };
 

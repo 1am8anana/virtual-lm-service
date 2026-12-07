@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { type Schema, countFields, fieldsOf, newField, schemaOf } from "../src/schema-ui/fields.ts";
+import { type Schema, countFields, fieldsOf, inThisOrder, newField, schemaOf } from "../src/schema-ui/fields.ts";
 
 const REQUEST: Schema = {
   type: "object",
@@ -160,4 +160,23 @@ test("what the editor cannot express is kept as it was, also beside an edit", ()
 test("the fields of a schema are counted by its properties", () => {
   assert.equal(countFields(REQUEST), 2);
   assert.equal(countFields({ type: "object" }), 0);
+});
+
+test("a schema whose fields came sorted by name is put back in the order of the list", () => {
+  const sorted: Schema = {
+    properties: { category: { type: "string" }, needs_human: { type: "boolean" }, priority: { type: "string" } },
+    required: ["category"],
+    type: "object",
+  };
+  const ordered = inThisOrder(sorted, ["category", "priority", "needs_human"]);
+  assert.deepEqual(Object.keys(ordered.properties as Schema), ["category", "priority", "needs_human"]);
+  assert.deepEqual(fieldsOf(ordered, "response").map((field) => field.name), ["category", "priority", "needs_human"]);
+  assert.deepEqual(Object.keys(ordered), ["properties", "required", "type"]);
+});
+
+test("a field the list leaves out comes last, a name that is no field is ignored, and no list changes nothing", () => {
+  const schema: Schema = { type: "object", properties: { a: {}, b: {}, c: {} } };
+  assert.deepEqual(Object.keys(inThisOrder(schema, ["c", "x"]).properties as Schema), ["c", "a", "b"]);
+  assert.equal(inThisOrder(schema, undefined), schema);
+  assert.deepEqual(inThisOrder({ type: "object" }, ["a"]), { type: "object" });
 });

@@ -19,7 +19,8 @@ const VIEW_IS_DRAWN = ".schema-ui, .steering-progress, .one-line, .notice";
 const RUN = "e2e-run@checks.1.0";
 const EDITED = "e2e-edit@checks.1.0";
 const QUICK = "e2e-quick@checks.1.0";
-const EVERY_SERVICE = [RUN, EDITED, QUICK];
+const SORTED = "e2e-sorted@checks.1.0";
+const EVERY_SERVICE = [RUN, EDITED, QUICK, SORTED];
 const only = process.argv.slice(2);
 
 const REQUEST = {
@@ -44,6 +45,20 @@ const RESPONSE = {
 };
 
 const DESCRIPTION = "Classifies an incoming helpdesk ticket by category and priority, and flags whether a human agent needs to take over.";
+
+function inOrder(request, response) {
+  return {
+    request_schema: request,
+    response_schema: response,
+    request_order: Object.keys(request.properties),
+    response_order: Object.keys(response.properties),
+  };
+}
+
+function sortedByName(value) {
+  if (Array.isArray(value) || value === null || typeof value !== "object") return value;
+  return Object.fromEntries(Object.keys(value).sort().map((key) => [key, sortedByName(value[key])]));
+}
 
 function pause(milliseconds) {
   return new Promise((done) => setTimeout(done, milliseconds));
@@ -303,7 +318,7 @@ await check("the reference host lists the tools for Claude and hides the three t
 });
 
 await check("write-spec opens the schema UI with the proposal, in the order it was written", async () => {
-  const view = await host.open("write-spec", { name: EDITED, description: DESCRIPTION, request_schema: REQUEST, response_schema: RESPONSE });
+  const view = await host.open("write-spec", { name: EDITED, description: DESCRIPTION, ...inOrder(REQUEST, RESPONSE) });
   state.first = view;
   await until(async () => (await view.words(".schema-ui")).length === 1, 15, "the proposal in the view");
   assert.equal(await view.word(".kind"), "New service");
@@ -358,7 +373,7 @@ await check("a second write-spec opens a second view, and the first turns to Rep
     properties: { category: RESPONSE.properties.category, priority: RESPONSE.properties.priority, needs_agent: RESPONSE.properties.needs_human },
     required: ["category", "priority", "needs_agent"],
   };
-  const second = await host.open("write-spec", { name: EDITED, description: DESCRIPTION, request_schema: request, response_schema: response });
+  const second = await host.open("write-spec", { name: EDITED, description: DESCRIPTION, ...inOrder(request, response) });
   state.second = second;
   await until(async () => (await second.words(".schema-ui")).length === 1, 15, "the second proposal in its view");
   assert.deepEqual(await second.words(".field-name"), ["subject", "body", "language", "category", "priority", "needs_agent"]);
@@ -419,8 +434,30 @@ await check("Save schema saves through the server, posts a line in the user's na
   await view.shot("schema-ui-saved");
 });
 
+await check("a proposal whose schemas came sorted by name is shown and saved in the order of its lists", async () => {
+  const view = await host.open("write-spec", {
+    name: SORTED,
+    description: DESCRIPTION,
+    request_schema: sortedByName(REQUEST),
+    response_schema: sortedByName(RESPONSE),
+    request_order: ["subject", "body"],
+    response_order: ["category", "priority", "needs_human"],
+  });
+  await until(async () => (await view.words(".schema-ui")).length === 1, 15, "the proposal");
+  assert.deepEqual(await view.words(".field-name"), ["subject", "body", "category", "priority", "needs_human"]);
+  await view.click('button[aria-label="Open priority"]');
+  await view.type(".panel .box:not(.name-box)", "How soon it needs an answer");
+  await view.click('button[aria-label="Close priority"]');
+  await view.click("button.save");
+  await until(async () => (await view.word(".one-line .badge")) === "Saved", 15, "the Saved line");
+  const saved = inTheDatabase("SELECT request_schema, response_schema FROM service WHERE name = ?", SORTED)[0];
+  assert.deepEqual(Object.keys(JSON.parse(saved.request_schema).properties), ["subject", "body"]);
+  assert.deepEqual(Object.keys(JSON.parse(saved.response_schema).properties), ["category", "priority", "needs_human"]);
+  assert.equal(JSON.parse(saved.response_schema).properties.priority.description, "How soon it needs an answer");
+});
+
 await check("a refused write-spec is shown as a refusal, with the server's reason", async () => {
-  const view = await host.open("write-spec", { name: "e2e-edit@checks.v2", request_schema: REQUEST, response_schema: RESPONSE });
+  const view = await host.open("write-spec", { name: "e2e-edit@checks.v2", ...inOrder(REQUEST, RESPONSE) });
   state.refused = view;
   assert.equal(await view.word(".notice-title"), "Not proposed");
   assert.match(await view.word(".notice-text p:last-child"), /The version, `v2`, does not fit/);
@@ -430,7 +467,7 @@ await check("a refused write-spec is shown as a refusal, with the server's reaso
 await check("a run on a draft that already passes ends with nothing to do, and calls no trainer", async () => {
   const request = { type: "object", properties: { text: { type: "string", description: "Any text" } }, required: ["text"] };
   const response = { type: "object", properties: { answer: { type: "string", enum: ["ok"], description: "Always ok" } }, required: ["answer"] };
-  const spec = await host.open("write-spec", { name: QUICK, description: "Answers ok to anything.", request_schema: request, response_schema: response });
+  const spec = await host.open("write-spec", { name: QUICK, description: "Answers ok to anything.", ...inOrder(request, response) });
   await until(async () => (await spec.words(".schema-ui")).length === 1, 15, "the proposal");
   await spec.click("button.save");
   await until(async () => (await spec.word(".one-line .badge")) === "Saved", 15, "the Saved line");
@@ -447,7 +484,7 @@ await check("a run on a draft that already passes ends with nothing to do, and c
 });
 
 await check("a draft for the run is proposed and saved through the view", async () => {
-  const view = await host.open("write-spec", { name: RUN, description: DESCRIPTION, request_schema: REQUEST, response_schema: RESPONSE });
+  const view = await host.open("write-spec", { name: RUN, description: DESCRIPTION, ...inOrder(REQUEST, RESPONSE) });
   await until(async () => (await view.words(".schema-ui")).length === 1, 15, "the proposal");
   await view.click("button.save");
   await until(async () => (await view.word(".one-line .badge")) === "Saved", 15, "the Saved line");
@@ -515,7 +552,7 @@ await check("Explain this result posts the question in the user's name", async (
 
 await check("a change to a draft with challenges needs the tick before it can be saved, and clears them", async () => {
   const request = { ...REQUEST, properties: { ...REQUEST.properties, language: { type: "string", description: "The customer's language" } } };
-  const view = await host.open("write-spec", { name: RUN, request_schema: request, response_schema: RESPONSE });
+  const view = await host.open("write-spec", { name: RUN, ...inOrder(request, RESPONSE) });
   await until(async () => (await view.words(".schema-ui")).length === 1, 15, "the proposal");
   assert.equal(await view.word(".kind"), "Change to an existing draft");
   assert.deepEqual(await view.words(".tag"), ["New"]);
@@ -546,7 +583,7 @@ await check("in a narrow host the view takes its narrow form", async () => {
   await narrowPage.goto(HOST_PAGE);
   await narrowPage.waitForSelector('select[class*="toolSelect"] option[value="write-spec"]', { timeout: 20000 });
   const narrowHost = new Host(narrowPage);
-  const view = await narrowHost.open("write-spec", { name: "e2e-narrow@checks.1.0", description: DESCRIPTION, request_schema: REQUEST, response_schema: RESPONSE });
+  const view = await narrowHost.open("write-spec", { name: "e2e-narrow@checks.1.0", description: DESCRIPTION, ...inOrder(REQUEST, RESPONSE) });
   await until(async () => (await view.words(".schema-ui")).length === 1, 15, "the proposal");
   state.narrowSize = await view.size();
   assert.ok(state.narrowSize.width < 560, `the view is ${state.narrowSize.width} px wide`);

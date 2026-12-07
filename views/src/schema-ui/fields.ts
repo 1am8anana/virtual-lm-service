@@ -74,6 +74,14 @@ export function propertiesOf(schema: Schema): Schema {
   return isObject(schema.properties) ? schema.properties : {};
 }
 
+export function inThisOrder(schema: Schema, order: string[] | undefined): Schema {
+  if (order === undefined || !isObject(schema.properties)) return schema;
+  const properties = schema.properties;
+  const first = order.filter((name) => name in properties);
+  const rest = Object.keys(properties).filter((name) => !first.includes(name));
+  return { ...schema, properties: Object.fromEntries([...first, ...rest].map((name) => [name, properties[name]])) };
+}
+
 export function requiredNamesOf(schema: Schema): string[] {
   return isListOfText(schema.required) ? schema.required : [];
 }

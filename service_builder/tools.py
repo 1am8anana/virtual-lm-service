@@ -24,6 +24,15 @@ JsonSchema = Annotated[
     Field(description="A JSON Schema of an object: `type` is `object`, and `properties` holds the fields."),
 ]
 
+OrderOfTheRequest = Annotated[
+    list[str],
+    Field(description="The names of the request's fields, in the order the user should see them."),
+]
+OrderOfTheResponse = Annotated[
+    list[str],
+    Field(description="The names of the response's fields, in the order the user should see them."),
+]
+
 ONLY_READS = ToolAnnotations(read_only_hint=True)
 CHANGES_THINGS = ToolAnnotations(read_only_hint=False, destructive_hint=True)
 PROPOSES = ToolAnnotations(read_only_hint=False, destructive_hint=False)
@@ -44,6 +53,9 @@ WRITE_SPEC = (
     "a string (shown as Text), an integer (Whole number), a number (Decimal number), a boolean (Yes/No), "
     "a string with `enum` (Choice) and an array of strings (List). "
     "Anything else, such as a nested object or a limit, is shown read-only there and is changed through you. "
+    "`request_order` and `response_order` list the names of the fields in the order the user should see them, "
+    "and the worker writes its answer in the order of the response. Always fill both, with every field: "
+    "the order inside a schema can get lost on the way to the server, and a list keeps it. "
     "`description` says in a sentence or two what the service does. Pass it for a new service. "
     "Left out, a draft keeps the description it has. "
     "The user may edit the proposal in the view before saving. The view tells you about unsaved edits in the background: "
@@ -280,12 +292,14 @@ def register_view_tools(apps: Apps, operations: Operations) -> None:
         name: ServiceName,
         request_schema: JsonSchema,
         response_schema: JsonSchema,
+        request_order: OrderOfTheRequest,
+        response_order: OrderOfTheResponse,
         description: Annotated[
             str | None,
             Field(description="What the service does, in a sentence or two. Left out, a draft keeps its description."),
         ] = None,
     ) -> CallToolResult:
-        outcome = operations.write_spec(name, description, request_schema, response_schema)
+        outcome = operations.write_spec(name, description, request_schema, response_schema, request_order, response_order)
         return answer_with_a_view("write-spec", outcome)
 
     @apps.tool(
@@ -305,9 +319,13 @@ def register_view_tools(apps: Apps, operations: Operations) -> None:
             bool,
             Field(description="True when the user ticked the box that agrees to clear the challenges."),
         ] = False,
+        request_order: OrderOfTheRequest | None = None,
+        response_order: OrderOfTheResponse | None = None,
     ) -> CallToolResult:
         teammate = (ctx.headers or {}).get(TEAMMATE_HEADER, "")
-        outcome = operations.save_schema(proposal_id, request_schema, response_schema, clear_challenges, teammate)
+        outcome = operations.save_schema(
+            proposal_id, request_schema, response_schema, clear_challenges, teammate, request_order, response_order
+        )
         return answer("save-schema", outcome)
 
     @apps.tool(

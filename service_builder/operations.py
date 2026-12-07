@@ -82,11 +82,15 @@ class Operations:
         description: str | None,
         request_schema: object,
         response_schema: object,
+        request_order: list[str] | None = None,
+        response_order: list[str] | None = None,
     ) -> dict | Refusal:
         carried = {"request_schema": request_schema, "response_schema": response_schema}
         refusal = self.checks.check("write-spec", name, carried=carried)
         if refusal is not None:
             return refusal
+        request_schema = schemas.in_this_order(request_schema, request_order)
+        response_schema = schemas.in_this_order(response_schema, response_order)
         saved = self.store.read_service(name)
         if description is None:
             description = "" if saved is None else saved["description"]
@@ -98,6 +102,8 @@ class Operations:
         saved = self.store.read_service(proposal["service_name"])
         return {
             "proposal": {field: proposal[field] for field in PROPOSAL_FIELDS},
+            "request_order": schemas.order_of(proposal["request_schema"]),
+            "response_order": schemas.order_of(proposal["response_schema"]),
             "saved_spec": None if saved is None else {field: saved[field] for field in SPEC_FIELDS},
             "challenges": self.store.count_challenges(proposal["service_name"]),
         }
@@ -109,6 +115,8 @@ class Operations:
         response_schema: object,
         clear_challenges: bool,
         teammate: str,
+        request_order: list[str] | None = None,
+        response_order: list[str] | None = None,
     ) -> dict | Refusal:
         proposal = self.store.read_proposal(proposal_id)
         if proposal is None:
@@ -124,6 +132,8 @@ class Operations:
         refusal = self.checks.check("save-schema", name, carried=carried)
         if refusal is not None:
             return refusal
+        request_schema = schemas.in_this_order(request_schema, request_order)
+        response_schema = schemas.in_this_order(response_schema, response_order)
         saved = self.store.read_service(name)
         changes = saved is not None and (
             request_schema != saved["request_schema"] or response_schema != saved["response_schema"]
