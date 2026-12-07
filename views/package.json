@@ -7,7 +7,8 @@
     "test": "node --test \"tests/*.test.ts\"",
     "check": "tsc --noEmit",
     "shots": "node dev/shots.mjs",
-    "walk": "node dev/walk.mjs"
+    "walk": "node dev/walk.mjs",
+    "e2e": "node dev/e2e/run.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/ext-apps": "1.7.5",
