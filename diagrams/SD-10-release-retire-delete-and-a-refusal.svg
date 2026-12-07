@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1628" height="1322" viewBox="0 0 1628 1322" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
 <rect width="1628" height="1322" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">SD-10  Release, retire, delete, and a refusal</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens when a teammate asks for one of the three actions that cannot be undone, and what a refusal looks like, for this tool and for every other. UML sequence diagram. Accepted 2026-12-03.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens when a teammate asks for one of the three actions that cannot be undone, and what a refusal looks like, for this tool and for every other. UML sequence diagram. Accepted 2026-12-03. Draft 2 of 2026-12-08: one note.</text>
 <line x1="190" y1="148.0" x2="190" y2="876" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="610" y1="148.0" x2="610" y2="876" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="1030" y1="148.0" x2="1030" y2="876" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
@@ -107,7 +107,7 @@
 <text x="742.0" y="964.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A refusal has three parts, in plain words: what is the case, why the call cannot go ahead,</text>
 <text x="754.0" y="980.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">and the next step. It also says which of the checks failed.</text>
 <text x="742.0" y="996.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">To Claude it comes as the tool's answer, marked as an error. Claude passes it on in its own</text>
-<text x="754.0" y="1012.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">words, and no view opens.</text>
+<text x="754.0" y="1012.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">words. If a host opens a view all the same, the view shows the refusal.</text>
 <text x="742.0" y="1028.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A view gets it as the answer of its own tool, and shows the reason (SD-01, steps 19 to 21).</text>
 <text x="742.0" y="1044.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Over HTTP it comes with a status code (SD-04).</text>
 <line x1="40" y1="1096" x2="1588" y2="1096" stroke="#BBBBBB" stroke-width="1"/>

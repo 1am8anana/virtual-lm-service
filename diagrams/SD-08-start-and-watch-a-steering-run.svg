@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1842" height="1644" viewBox="0 0 1842 1644" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
-<rect width="1842" height="1644" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1842" height="1658" viewBox="0 0 1842 1658" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1842" height="1658" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">SD-08  Start and watch a steering run</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">How a steering run is started, how the progress view follows it, and how the teammate and Claude learn how it ended. UML sequence diagram. Accepted 2026-12-03.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">How a steering run is started, how the progress view follows it, and how the teammate and Claude learn how it ended. UML sequence diagram. Accepted 2026-12-03. Draft 2 of 2026-12-08: steps 6 and 9 say what the build needs them to carry.</text>
 <line x1="170" y1="148.0" x2="170" y2="1384" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="470" y1="148.0" x2="470" y2="1384" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="1070" y1="148.0" x2="1070" y2="1384" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
@@ -58,9 +58,9 @@
 <text x="1094" y="434.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">5</text>
 <line x1="1070" y1="490" x2="470" y2="490" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
 <path d="M 481 485 L 470 490 L 481 495" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="611.0" y="452" width="318.0" height="31" fill="#FFFFFF"/>
+<rect x="599.0" y="452" width="342.0" height="31" fill="#FFFFFF"/>
 <text x="770.0" y="464" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“started”: words for Claude, and data for the view:</text>
-<text x="770.0" y="478" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the run's id and its settings</text>
+<text x="770.0" y="478" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the steering report, with the run's id and its settings</text>
 <circle cx="1046" cy="490" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
 <text x="1046" y="494.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">6</text>
 <line x1="470" y1="552" x2="649.0" y2="552" stroke="#111111" stroke-width="1.4"/>
@@ -92,9 +92,9 @@
 <text x="1520.0" y="786.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">steering report as soon as it is done.</text>
 <line x1="770" y1="726" x2="1061" y2="726" stroke="#111111" stroke-width="1.4"/>
 <polygon points="1059,721 1070,726 1059,731" fill="#111111"/>
-<rect x="818.0" y="688" width="204.0" height="31" fill="#FFFFFF"/>
-<text x="920.0" y="700" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">poll-steering, which only a view</text>
-<text x="920.0" y="714" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">can call (the run's id)</text>
+<rect x="791.0" y="688" width="258.0" height="31" fill="#FFFFFF"/>
+<text x="920.0" y="700" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">poll-steering, which only a view can call</text>
+<text x="920.0" y="714" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">(the run's id and the service's name)</text>
 <circle cx="794" cy="726" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
 <text x="794" y="730.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">9</text>
 <line x1="1070" y1="784" x2="770" y2="784" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
@@ -201,7 +201,8 @@
 <text x="103" y="1544" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">One steering run at a time on the whole server. Until its turn comes, the run is in the state “waiting”, and the view says so. From step 4 on, a run is going on the service (FC-1, FC-3).</text>
 <text x="103" y="1558" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Step 14 shows nothing in the chat: Claude knows how the run ended when the teammate next writes. Step 16 is a message in the chat, and Claude answers it at once.</text>
 <text x="103" y="1572" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A run that is no longer kept: a newer run was started, the challenges were changed, or the service was deleted. poll-steering then says so, and why. The view shows “Replaced” with that reason, and no button.</text>
-<text x="103" y="1586" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: what the run does (FC-3, SD-09). A steering call that fails a check in step 3 is answered with the refusal, and no view opens (SD-10).</text>
-<text x="40" y="1622" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.34, sections 9.3, 9.4, 9.6, 9.7, 10.5, 10.6, 11.3 to 11.5, the build kit's flows.md (flows A5, B and J), build-reference.md and views-from-mockup.md, and diagrams DFD-2.6, FC-1, FC-3, CD-2, ER-1 and SD-01.</text>
-<text x="40" y="1636" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What this diagram decided is in sections 9.4, 10.5, 11.4 and 11.5 of v0.35.</text>
+<text x="103" y="1586" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The server needs the service's name in step 9 to give that reason: a run that is gone has left nothing behind.</text>
+<text x="103" y="1600" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: what the run does (FC-3, SD-09). A steering call that fails a check in step 3 is answered with the refusal (SD-10). If the host opens the view all the same, the view shows the refusal.</text>
+<text x="40" y="1636" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.34, sections 9.3, 9.4, 9.6, 9.7, 10.5, 10.6, 11.3 to 11.5, the build kit's flows.md (flows A5, B and J), build-reference.md and views-from-mockup.md, and diagrams DFD-2.6, FC-1, FC-3, CD-2, ER-1 and SD-01.</text>
+<text x="40" y="1650" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What this diagram decided is in sections 9.4, 10.5, 11.4 and 11.5 of v0.35. Draft 2 follows sections 9.8 and 10.7 of v0.66.</text>
 </svg>

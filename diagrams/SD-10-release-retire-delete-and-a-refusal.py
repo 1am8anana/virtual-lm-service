@@ -50,7 +50,7 @@ d.text(40, 38, "SD-10  Release, retire, delete, and a refusal", size=19,
        anchor="start", weight="bold")
 d.text(40, 59, "What happens when a teammate asks for one of the three "
        "actions that cannot be undone, and what a refusal looks like, for "
-       "this tool and for every other. UML sequence diagram. Accepted 2026-12-03.",
+       "this tool and for every other. UML sequence diagram. Accepted 2026-12-03. Draft 2 of 2026-12-08: one note.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- lifelines ------------------------------------------------------------
@@ -123,7 +123,7 @@ d.note(FRAME_X + 670, NOTE_Y, 600, "A refusal, from this tool and from "
     "  and the next step. It also says which of the checks failed.",
     "To Claude it comes as the tool's answer, marked as an error. Claude "
     "passes it on in its own",
-    "  words, and no view opens.",
+    "  words. If a host opens a view all the same, the view shows the refusal.",
     "A view gets it as the answer of its own tool, and shows the reason "
     "(SD-01, steps 19 to 21).",
     "Over HTTP it comes with a status code (SD-04).",

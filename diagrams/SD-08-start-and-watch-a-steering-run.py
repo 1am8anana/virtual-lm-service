@@ -40,13 +40,14 @@ for step, gap in [
 
 BOTTOM = Y[19] + 50
 
-d = SequenceDiagram(width=int(D + HEAD_W / 2 + 60), height=int(BOTTOM + 260))
+d = SequenceDiagram(width=int(D + HEAD_W / 2 + 60), height=int(BOTTOM + 274))
 
 d.text(40, 38, "SD-08  Start and watch a steering run", size=19,
        anchor="start", weight="bold")
 d.text(40, 59, "How a steering run is started, how the progress view follows "
        "it, and how the teammate and Claude learn how it ended. "
-       "UML sequence diagram. Accepted 2026-12-03.",
+       "UML sequence diagram. Accepted 2026-12-03. Draft 2 of 2026-12-08: "
+       "steps 6 and 9 say what the build needs them to carry.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- lifelines ------------------------------------------------------------
@@ -78,7 +79,7 @@ d.call(S, D, Y[4], ["removes the earlier steering run of the service, and "
                     "draft's instruction"], 4)
 d.call(S, E, Y[5], ["hands over the run, and", "does not wait for it"], 5)
 d.answer(S, C, Y[6], ["“started”: words for Claude, and data for the view:",
-                      "the run's id and its settings"], 6)
+                      "the steering report, with the run's id and its settings"], 6)
 d.call(C, V - HEAD_W / 2, Y[7], ["opens the view, as in",
                                  "SD-01, steps 7 to 9"], 7)
 d.head(V, Y[7], HEAD_W, HEAD_H, "Steering progress view",
@@ -98,8 +99,8 @@ d.ref(E - HEAD_W / 2, Y["loop"], D - E + HEAD_W, Y["endloop"] - Y["loop"], [
     "steering report as soon as it is done.",
 ])
 
-d.call(V, S, Y[9], ["poll-steering, which only a view",
-                    "can call (the run's id)"], 9)
+d.call(V, S, Y[9], ["poll-steering, which only a view can call",
+                    "(the run's id and the service's name)"], 9)
 d.answer(S, V, Y[10], ["the steering report,", "as it is now"], 10)
 d.own(V, Y[11], OWN_W, ["shows where the run is: “Waiting”, then",
                         "“Round 2 of 3, step 3 of 5”, and the chart"], 11)
@@ -182,17 +183,20 @@ key_text(103, key_y + 62, [
     "A run that is no longer kept: a newer run was started, the challenges "
     "were changed, or the service was deleted. poll-steering then says so, "
     "and why. The view shows “Replaced” with that reason, and no button.",
+    "The server needs the service's name in step 9 to give that reason: a "
+    "run that is gone has left nothing behind.",
     "Not drawn: what the run does (FC-3, SD-09). A steering call that fails "
-    "a check in step 3 is answered with the refusal, and no view opens "
-    "(SD-10).",
+    "a check in step 3 is answered with the refusal (SD-10). If the host "
+    "opens the view all the same, the view shows the refusal.",
 ])
 
-d.text(40, key_y + 168, [
+d.text(40, key_y + 182, [
     "Sources: requirements v0.34, sections 9.3, 9.4, 9.6, 9.7, 10.5, 10.6, "
     "11.3 to 11.5, the build kit's flows.md (flows A5, B and J), "
     "build-reference.md and views-from-mockup.md, and diagrams DFD-2.6, "
     "FC-1, FC-3, CD-2, ER-1 and SD-01.",
-    "What this diagram decided is in sections 9.4, 10.5, 11.4 and 11.5 of v0.35.",
+    "What this diagram decided is in sections 9.4, 10.5, 11.4 and 11.5 of v0.35. "
+    "Draft 2 follows sections 9.8 and 10.7 of v0.66.",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))
