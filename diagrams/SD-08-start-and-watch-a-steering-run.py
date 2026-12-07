@@ -46,7 +46,7 @@ d.text(40, 38, "SD-08  Start and watch a steering run", size=19,
        anchor="start", weight="bold")
 d.text(40, 59, "How a steering run is started, how the progress view follows "
        "it, and how the teammate and Claude learn how it ended. "
-       "UML sequence diagram. Accepted 2026-12-03. Draft 2 of 2026-12-08: "
+       "UML sequence diagram. Accepted 2026-12-08, as draft 2: "
        "steps 6 and 9 say what the build needs them to carry.",
        size=12.5, anchor="start", fill="#444444")
 

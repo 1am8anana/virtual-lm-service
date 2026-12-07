@@ -50,7 +50,7 @@ d.text(40, 38, "SD-10  Release, retire, delete, and a refusal", size=19,
        anchor="start", weight="bold")
 d.text(40, 59, "What happens when a teammate asks for one of the three "
        "actions that cannot be undone, and what a refusal looks like, for "
-       "this tool and for every other. UML sequence diagram. Accepted 2026-12-03. Draft 2 of 2026-12-08: one note.",
+       "this tool and for every other. UML sequence diagram. Accepted 2026-12-08, as draft 2: one note.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- lifelines ------------------------------------------------------------

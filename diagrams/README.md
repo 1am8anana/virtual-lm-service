@@ -2,7 +2,7 @@
 
 The diagrams of the Virtual API Service Builder. They are the abstraction level of the product: the build follows them.
 
-They trace to the requirements, which are inside `virtual-api-service-build-kit.zip` at the top of this repository and are now at v0.66. Each diagram names the version and the sections it was drawn from.
+They trace to the requirements, which are inside `virtual-api-service-build-kit.zip` at the top of this repository and are now at v0.67. Each diagram names the version and the sections it was drawn from.
 
 ## The list
 
@@ -29,9 +29,9 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | 17 | SD-05 | Sequence: validate | Accepted 2026-12-03 |
 | 18 | SD-06 | Sequence: a validation that runs long | Accepted 2026-12-03 |
 | 19 | SD-07 | Sequence: the trainer writes a review standard | Accepted 2026-12-03 |
-| 20 | SD-08 | Sequence: start and watch a steering run | Accepted 2026-12-03. Draft 2 of 2026-12-08: what steps 6 and 9 carry, as the build needs it. Not yet accepted |
+| 20 | SD-08 | Sequence: start and watch a steering run | Accepted 2026-12-08, as draft 2: what steps 6 and 9 carry, as the build needs it |
 | 21 | SD-09 | Sequence: one steering round | Accepted 2026-12-03 |
-| 22 | SD-10 | Sequence: release, retire, delete, and a refusal | Accepted 2026-12-03. Draft 2 of 2026-12-08: one note, on a view that a host opens for a refused call. Not yet accepted |
+| 22 | SD-10 | Sequence: release, retire, delete, and a refusal | Accepted 2026-12-08, as draft 2: one note, on a view that a host opens for a refused call |
 | 23 | DD-1 | Deployment: what runs where | Accepted 2026-12-04, as draft 2 |
 | 24 | ST-1 | State diagram: a service | Not drawn |
 | 25 | ST-2 | State diagram: a proposal | Not drawn |
