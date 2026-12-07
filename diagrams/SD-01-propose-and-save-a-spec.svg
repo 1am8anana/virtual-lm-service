@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1674" height="1788" viewBox="0 0 1674 1788" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
-<rect width="1674" height="1788" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1674" height="1848" viewBox="0 0 1674 1848" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1674" height="1848" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">SD-01  Propose and save a spec</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens, step by step, from the moment a teammate describes a service until its request and response are saved. UML sequence diagram. Accepted 2026-12-03.</text>
-<line x1="176" y1="148.0" x2="176" y2="1528" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
-<line x1="506" y1="148.0" x2="506" y2="1528" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
-<line x1="1166" y1="148.0" x2="1166" y2="1528" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
-<line x1="1496" y1="148.0" x2="1496" y2="1528" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
-<line x1="836" y1="690.0" x2="836" y2="1528" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens, step by step, from the moment a teammate describes a service until its request and response are saved. UML sequence diagram. Accepted 2026-12-03. Draft 2 of 2026-12-08: steps 2, 6 and 12 carry the order of the fields.</text>
+<line x1="176" y1="148.0" x2="176" y2="1556" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="506" y1="148.0" x2="506" y2="1556" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="1166" y1="148.0" x2="1166" y2="1556" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="1496" y1="148.0" x2="1496" y2="1556" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
+<line x1="836" y1="704.0" x2="836" y2="1556" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <rect x="58.0" y="96.0" width="236" height="52" fill="#E9E9E9" stroke="#111111" stroke-width="1.6"/>
 <text x="176" y="119.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Teammate</text>
 <text x="176" y="136.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">the user</text>
@@ -26,182 +26,186 @@
 <text x="341.0" y="190" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">what goes in and what comes out</text>
 <circle cx="200" cy="202" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
 <text x="200" y="206.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">1</text>
-<line x1="506" y1="264" x2="1157" y2="264" stroke="#111111" stroke-width="1.4"/>
-<polygon points="1155,259 1166,264 1155,269" fill="#111111"/>
-<rect x="716.0" y="226" width="240.0" height="31" fill="#FFFFFF"/>
+<line x1="506" y1="278" x2="1157" y2="278" stroke="#111111" stroke-width="1.4"/>
+<polygon points="1155,273 1166,278 1155,283" fill="#111111"/>
+<rect x="716.0" y="226" width="240.0" height="45" fill="#FFFFFF"/>
 <text x="836.0" y="238" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">write-spec</text>
-<text x="836.0" y="252" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">(name, description, request, response)</text>
-<circle cx="530" cy="264" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="530" y="268.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">2</text>
-<rect x="1035.0" y="291.0" width="262" height="30" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="1166" y="311.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">makes the checks of FC-1</text>
-<circle cx="1035.0" cy="306" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="1035.0" y="310.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">3</text>
-<line x1="1166" y1="382" x2="1487" y2="382" stroke="#111111" stroke-width="1.4"/>
-<polygon points="1485,377 1496,382 1485,387" fill="#111111"/>
-<rect x="1214.0" y="330" width="234.0" height="45" fill="#FFFFFF"/>
-<text x="1331.0" y="342" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">marks the open proposal for this name</text>
-<text x="1331.0" y="356" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">as replaced, if there is one, and</text>
-<text x="1331.0" y="370" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">adds the new proposal as open</text>
-<circle cx="1190" cy="382" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="1190" y="386.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">4</text>
-<line x1="1496" y1="442" x2="1166" y2="442" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
-<path d="M 1177 437 L 1166 442 L 1177 447" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="1199.0" y="404" width="264.0" height="31" fill="#FFFFFF"/>
-<text x="1331.0" y="416" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the proposal's id, the saved spec if there</text>
-<text x="1331.0" y="430" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">is one, and the number of challenges</text>
-<circle cx="1472" cy="442" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="1472" y="446.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">5</text>
-<line x1="1166" y1="504" x2="506" y2="504" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
-<path d="M 517 499 L 506 504 L 517 509" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="620.0" y="466" width="432.0" height="31" fill="#FFFFFF"/>
-<text x="836.0" y="478" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">words for Claude: “proposed, not saved yet”</text>
-<text x="836.0" y="492" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">data for the view: the proposal, and what the store answered in step 5</text>
-<circle cx="1142" cy="504" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="1142" y="508.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">6</text>
-<line x1="506" y1="558" x2="1157" y2="558" stroke="#111111" stroke-width="1.4"/>
-<polygon points="1155,553 1166,558 1155,563" fill="#111111"/>
-<rect x="692.0" y="534" width="288.0" height="17" fill="#FFFFFF"/>
-<text x="836.0" y="546" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">reads the page of the schema UI, a UI resource</text>
-<circle cx="530" cy="558" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="530" y="562.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">7</text>
-<line x1="1166" y1="602" x2="506" y2="602" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
-<path d="M 517 597 L 506 602 L 517 607" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="806.0" y="578" width="60.0" height="17" fill="#FFFFFF"/>
-<text x="836.0" y="590" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the page</text>
-<circle cx="1142" cy="602" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="1142" y="606.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">8</text>
-<line x1="506" y1="664" x2="709.0" y2="664" stroke="#111111" stroke-width="1.4"/>
-<polygon points="707.0,659 718.0,664 707.0,669" fill="#111111"/>
-<rect x="531.0" y="626" width="162.0" height="31" fill="#FFFFFF"/>
-<text x="612.0" y="638" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">opens the view, and hands</text>
-<text x="612.0" y="652" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">it the data of step 6</text>
-<circle cx="530" cy="664" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="530" y="668.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">9</text>
-<rect x="718.0" y="638.0" width="236" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
-<text x="836" y="661.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Schema UI</text>
-<text x="836" y="678.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">a view, shown in the chat</text>
-<line x1="506" y1="730" x2="176" y2="730" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
-<path d="M 187 725 L 176 730 L 187 735" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="197.0" y="692" width="288.0" height="31" fill="#FFFFFF"/>
-<text x="341.0" y="704" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“Here is the request and response I'd propose.</text>
-<text x="341.0" y="718" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Press Save schema when they look right.”</text>
-<circle cx="482" cy="730" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="482" y="734.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">10</text>
-<line x1="176" y1="788" x2="827" y2="788" stroke="#111111" stroke-width="1.4"/>
-<polygon points="825,783 836,788 825,793" fill="#111111"/>
-<rect x="374.0" y="764" width="264.0" height="17" fill="#FFFFFF"/>
-<text x="506.0" y="776" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">checks the fields, and presses Save schema</text>
-<circle cx="200" cy="788" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="200" y="792.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">11</text>
-<line x1="836" y1="864" x2="1157" y2="864" stroke="#111111" stroke-width="1.4"/>
-<polygon points="1155,859 1166,864 1155,869" fill="#111111"/>
-<rect x="857.0" y="812" width="288.0" height="45" fill="#FFFFFF"/>
-<text x="1001.0" y="824" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">save-schema, which only a view can call</text>
-<text x="1001.0" y="838" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">(the proposal's id, the request, the response,</text>
-<text x="1001.0" y="852" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the agreement to clear challenges, if asked)</text>
-<circle cx="860" cy="864" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="860" y="868.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">12</text>
-<rect x="1035.0" y="892.0" width="262" height="44" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="1166" y="912.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">makes the same checks again, and</text>
-<text x="1166" y="926.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">checks that the proposal is still open</text>
-<circle cx="1035.0" cy="914" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="1035.0" y="918.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">13</text>
-<rect x="44.0" y="958" width="1584.0" height="540" fill="none" stroke="#111111" stroke-width="1.2"/><path d="M 44.0 958 L 90.0 958 L 90.0 972 L 82.0 980 L 44.0 980 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="65.0" y="973.0" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">alt</text>
-<rect x="98.0" y="961" width="120.0" height="18" fill="#FFFFFF"/>
-<text x="104.0" y="974.0" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">every check passes</text>
-<line x1="1166" y1="1040" x2="1487" y2="1040" stroke="#111111" stroke-width="1.4"/>
-<polygon points="1485,1035 1496,1040 1485,1045" fill="#111111"/>
-<rect x="1214.0" y="988" width="234.0" height="45" fill="#FFFFFF"/>
-<text x="1331.0" y="1000" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">saves the spec on the service, which</text>
-<text x="1331.0" y="1014" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">creates the draft when it is new, and</text>
-<text x="1331.0" y="1028" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">marks the proposal as saved</text>
-<circle cx="1190" cy="1040" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="1190" y="1044.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">14</text>
-<line x1="1166" y1="1100" x2="836" y2="1100" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
-<path d="M 847 1095 L 836 1100 L 847 1105" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="884.0" y="1062" width="234.0" height="31" fill="#FFFFFF"/>
-<text x="1001.0" y="1074" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">saved: the service's name, its status</text>
-<text x="1001.0" y="1088" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">and the number of its fields</text>
-<circle cx="1142" cy="1100" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="1142" y="1104.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">15</text>
-<rect x="705.0" y="1127.0" width="262" height="30" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="836" y="1147.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">shows “Saved”, as one line</text>
-<circle cx="705.0" cy="1142" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="705.0" y="1146.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">16</text>
-<line x1="836" y1="1204" x2="515" y2="1204" stroke="#111111" stroke-width="1.4"/>
-<polygon points="517,1199 506,1204 517,1209" fill="#111111"/>
-<rect x="584.0" y="1166" width="174.0" height="31" fill="#FFFFFF"/>
-<text x="671.0" y="1178" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">posts a line into the chat:</text>
-<text x="671.0" y="1192" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the spec is saved</text>
-<circle cx="812" cy="1204" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="812" y="1208.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">17</text>
-<line x1="506" y1="1264" x2="176" y2="1264" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
-<path d="M 187 1259 L 176 1264 L 187 1269" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="215.0" y="1226" width="252.0" height="31" fill="#FFFFFF"/>
-<text x="341.0" y="1238" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“Saved. It is now a draft. Next it needs</text>
-<text x="341.0" y="1252" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">an instruction and some challenges.”</text>
-<circle cx="482" cy="1264" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="482" y="1268.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">18</text>
-<line x1="44.0" y1="1294" x2="1628.0" y2="1294" stroke="#111111" stroke-width="1.2" stroke-dasharray="7 5"/>
-<rect x="98.0" y="1301" width="90.0" height="18" fill="#FFFFFF"/>
-<text x="104.0" y="1314.0" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">a check fails</text>
-<line x1="1166" y1="1356" x2="836" y2="1356" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
-<path d="M 847 1351 L 836 1356 L 847 1361" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="911.0" y="1318" width="180.0" height="31" fill="#FFFFFF"/>
-<text x="1001.0" y="1330" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the refusal, with its reason</text>
-<text x="1001.0" y="1344" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">and the next step</text>
-<circle cx="1142" cy="1356" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="1142" y="1360.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">19</text>
-<rect x="705.0" y="1380.0" width="262" height="44" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="836" y="1400.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">shows “Not saved” with the reason.</text>
-<text x="836" y="1414.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Save schema stays enabled</text>
-<circle cx="705.0" cy="1402" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="705.0" y="1406.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">20</text>
-<line x1="836" y1="1470" x2="515" y2="1470" stroke="#111111" stroke-width="1.4"/>
-<polygon points="517,1465 506,1470 517,1475" fill="#111111"/>
-<rect x="563.0" y="1432" width="216.0" height="31" fill="#FFFFFF"/>
-<text x="671.0" y="1444" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">tells Claude, in the background,</text>
-<text x="671.0" y="1458" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">that the save was refused, and why</text>
-<circle cx="812" cy="1470" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="812" y="1474.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">21</text>
-<line x1="40" y1="1576" x2="1634" y2="1576" stroke="#BBBBBB" stroke-width="1"/>
-<text x="40" y="1604.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Key</text>
-<rect x="103" y="1592" width="52" height="28" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/><line x1="129" y1="1620" x2="129" y2="1632" stroke="#777777" stroke-width="1.2" stroke-dasharray="4 3"/>
-<text x="167" y="1602" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A part of the product, and</text>
-<text x="167" y="1616" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">its time, which runs down</text>
-<rect x="350" y="1592" width="52" height="28" fill="#E9E9E9" stroke="#111111" stroke-width="1.4"/>
-<text x="414" y="1602" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not a part of</text>
-<text x="414" y="1616" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">the product</text>
-<line x1="530" y1="1606" x2="577" y2="1606" stroke="#111111" stroke-width="1.4"/>
-<polygon points="575,1601 586,1606 575,1611" fill="#111111"/>
-<rect x="552.0" y="1582" width="12.0" height="17" fill="#FFFFFF"/>
-<text x="558.0" y="1594" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
-<text x="598" y="1602" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Asks, calls</text>
-<text x="598" y="1616" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">or sends</text>
-<line x1="700" y1="1606" x2="756" y2="1606" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
-<path d="M 745 1601 L 756 1606 L 745 1611" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
-<rect x="722.0" y="1582" width="12.0" height="17" fill="#FFFFFF"/>
-<text x="728.0" y="1594" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
-<text x="768" y="1602" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Answers</text>
-<rect x="858" y="1593" width="52" height="26" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="922" y="1602" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Something a participant</text>
-<text x="922" y="1616" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">does by itself</text>
-<circle cx="1096" cy="1606" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="1096" y="1610.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">1</text>
-<text x="1116" y="1602" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The order</text>
-<text x="1116" y="1616" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">of the steps</text>
-<rect x="1222" y="1592" width="62" height="30" fill="none" stroke="#111111" stroke-width="1.2"/><path d="M 1222 1592 L 1268 1592 L 1268 1606 L 1260 1614 L 1222 1614 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
-<text x="1243" y="1607.0" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">alt</text>
-<text x="1296" y="1602" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Only one of the two cases happens.</text>
-<text x="1296" y="1616" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Each case is named in bold</text>
-<text x="103" y="1660" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">write-spec saves nothing on the service. From step 4 to step 14 the spec is only a proposal, and a new write-spec for the same name takes its place (SD-02).</text>
-<text x="103" y="1674" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The view never reaches the store. It reaches the server through tools that only a view can call. save-schema is the first of the three (CD-2).</text>
-<text x="103" y="1688" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The teammate's name comes with every call, from the settings of their bridge. Step 14 records it as created_by when the service is new.</text>
-<text x="103" y="1702" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A draft that has challenges: when the save would change its request or response, the view warns first, and step 12 must carry the teammate's agreement. Step 14 then also removes the challenges, the validation report and the steering run (ER-1).</text>
-<text x="103" y="1716" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Step 17 posts its line in the teammate's name, so that Claude answers at once. Step 21 shows nothing in the chat: Claude knows of the refusal when the teammate next writes.</text>
-<text x="103" y="1730" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: typing in the view, and a view that is replaced (SD-02). A write-spec that fails a check in step 3 is answered with the refusal, and no view opens (SD-10). What the view shows in each state is in views-from-mockup.md.</text>
-<text x="40" y="1766" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.27, sections 7.1, 7.3, 7.5, 10.5, 11.1, 11.2, 11.5, 11.6, the build kit's flows.md (flows A1, C and H), build-reference.md and views-from-mockup.md, and diagrams DFD-2.1, FC-1, CD-2 and ER-1.</text>
-<text x="40" y="1780" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What this diagram decided is in sections 7.5 and 11.5 of v0.28.</text>
+<text x="836.0" y="252" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">(name, description, request, response,</text>
+<text x="836.0" y="266" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">and the order of their fields)</text>
+<circle cx="530" cy="278" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="530" y="282.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">2</text>
+<rect x="1035.0" y="305.0" width="262" height="30" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1166" y="325.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">makes the checks of FC-1</text>
+<circle cx="1035.0" cy="320" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1035.0" y="324.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">3</text>
+<line x1="1166" y1="396" x2="1487" y2="396" stroke="#111111" stroke-width="1.4"/>
+<polygon points="1485,391 1496,396 1485,401" fill="#111111"/>
+<rect x="1214.0" y="344" width="234.0" height="45" fill="#FFFFFF"/>
+<text x="1331.0" y="356" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">marks the open proposal for this name</text>
+<text x="1331.0" y="370" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">as replaced, if there is one, and</text>
+<text x="1331.0" y="384" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">adds the new proposal as open</text>
+<circle cx="1190" cy="396" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1190" y="400.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">4</text>
+<line x1="1496" y1="456" x2="1166" y2="456" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 1177 451 L 1166 456 L 1177 461" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="1199.0" y="418" width="264.0" height="31" fill="#FFFFFF"/>
+<text x="1331.0" y="430" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the proposal's id, the saved spec if there</text>
+<text x="1331.0" y="444" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">is one, and the number of challenges</text>
+<circle cx="1472" cy="456" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1472" y="460.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">5</text>
+<line x1="1166" y1="518" x2="506" y2="518" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 517 513 L 506 518 L 517 523" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="545.0" y="480" width="582.0" height="31" fill="#FFFFFF"/>
+<text x="836.0" y="492" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">words for Claude: “proposed, not saved yet”</text>
+<text x="836.0" y="506" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">data for the view: the proposal, the order of its fields, and what the store answered in step 5</text>
+<circle cx="1142" cy="518" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1142" y="522.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">6</text>
+<line x1="506" y1="572" x2="1157" y2="572" stroke="#111111" stroke-width="1.4"/>
+<polygon points="1155,567 1166,572 1155,577" fill="#111111"/>
+<rect x="692.0" y="548" width="288.0" height="17" fill="#FFFFFF"/>
+<text x="836.0" y="560" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">reads the page of the schema UI, a UI resource</text>
+<circle cx="530" cy="572" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="530" y="576.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">7</text>
+<line x1="1166" y1="616" x2="506" y2="616" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 517 611 L 506 616 L 517 621" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="806.0" y="592" width="60.0" height="17" fill="#FFFFFF"/>
+<text x="836.0" y="604" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the page</text>
+<circle cx="1142" cy="616" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1142" y="620.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">8</text>
+<line x1="506" y1="678" x2="709.0" y2="678" stroke="#111111" stroke-width="1.4"/>
+<polygon points="707.0,673 718.0,678 707.0,683" fill="#111111"/>
+<rect x="531.0" y="640" width="162.0" height="31" fill="#FFFFFF"/>
+<text x="612.0" y="652" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">opens the view, and hands</text>
+<text x="612.0" y="666" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">it the data of step 6</text>
+<circle cx="530" cy="678" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="530" y="682.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">9</text>
+<rect x="718.0" y="652.0" width="236" height="52" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="836" y="675.0" font-size="13.5" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Schema UI</text>
+<text x="836" y="692.0" font-size="11.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#444444">a view, shown in the chat</text>
+<line x1="506" y1="744" x2="176" y2="744" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 187 739 L 176 744 L 187 749" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="197.0" y="706" width="288.0" height="31" fill="#FFFFFF"/>
+<text x="341.0" y="718" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“Here is the request and response I'd propose.</text>
+<text x="341.0" y="732" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Press Save schema when they look right.”</text>
+<circle cx="482" cy="744" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="482" y="748.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">10</text>
+<line x1="176" y1="802" x2="827" y2="802" stroke="#111111" stroke-width="1.4"/>
+<polygon points="825,797 836,802 825,807" fill="#111111"/>
+<rect x="374.0" y="778" width="264.0" height="17" fill="#FFFFFF"/>
+<text x="506.0" y="790" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">checks the fields, and presses Save schema</text>
+<circle cx="200" cy="802" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="200" y="806.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">11</text>
+<line x1="836" y1="892" x2="1157" y2="892" stroke="#111111" stroke-width="1.4"/>
+<polygon points="1155,887 1166,892 1155,897" fill="#111111"/>
+<rect x="857.0" y="826" width="288.0" height="59" fill="#FFFFFF"/>
+<text x="1001.0" y="838" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">save-schema, which only a view can call</text>
+<text x="1001.0" y="852" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">(the proposal's id, the request, the response,</text>
+<text x="1001.0" y="866" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the order of their fields, and the agreement</text>
+<text x="1001.0" y="880" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">to clear challenges, if asked)</text>
+<circle cx="860" cy="892" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="860" y="896.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">12</text>
+<rect x="1035.0" y="920.0" width="262" height="44" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1166" y="940.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">makes the same checks again, and</text>
+<text x="1166" y="954.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">checks that the proposal is still open</text>
+<circle cx="1035.0" cy="942" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1035.0" y="946.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">13</text>
+<rect x="44.0" y="986" width="1584.0" height="540" fill="none" stroke="#111111" stroke-width="1.2"/><path d="M 44.0 986 L 90.0 986 L 90.0 1000 L 82.0 1008 L 44.0 1008 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="65.0" y="1001.0" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">alt</text>
+<rect x="98.0" y="989" width="120.0" height="18" fill="#FFFFFF"/>
+<text x="104.0" y="1002.0" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">every check passes</text>
+<line x1="1166" y1="1068" x2="1487" y2="1068" stroke="#111111" stroke-width="1.4"/>
+<polygon points="1485,1063 1496,1068 1485,1073" fill="#111111"/>
+<rect x="1214.0" y="1016" width="234.0" height="45" fill="#FFFFFF"/>
+<text x="1331.0" y="1028" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">saves the spec on the service, which</text>
+<text x="1331.0" y="1042" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">creates the draft when it is new, and</text>
+<text x="1331.0" y="1056" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">marks the proposal as saved</text>
+<circle cx="1190" cy="1068" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1190" y="1072.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">14</text>
+<line x1="1166" y1="1128" x2="836" y2="1128" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 847 1123 L 836 1128 L 847 1133" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="884.0" y="1090" width="234.0" height="31" fill="#FFFFFF"/>
+<text x="1001.0" y="1102" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">saved: the service's name, its status</text>
+<text x="1001.0" y="1116" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">and the number of its fields</text>
+<circle cx="1142" cy="1128" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1142" y="1132.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">15</text>
+<rect x="705.0" y="1155.0" width="262" height="30" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="836" y="1175.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">shows “Saved”, as one line</text>
+<circle cx="705.0" cy="1170" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="705.0" y="1174.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">16</text>
+<line x1="836" y1="1232" x2="515" y2="1232" stroke="#111111" stroke-width="1.4"/>
+<polygon points="517,1227 506,1232 517,1237" fill="#111111"/>
+<rect x="584.0" y="1194" width="174.0" height="31" fill="#FFFFFF"/>
+<text x="671.0" y="1206" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">posts a line into the chat:</text>
+<text x="671.0" y="1220" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the spec is saved</text>
+<circle cx="812" cy="1232" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="812" y="1236.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">17</text>
+<line x1="506" y1="1292" x2="176" y2="1292" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 187 1287 L 176 1292 L 187 1297" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="215.0" y="1254" width="252.0" height="31" fill="#FFFFFF"/>
+<text x="341.0" y="1266" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">“Saved. It is now a draft. Next it needs</text>
+<text x="341.0" y="1280" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">an instruction and some challenges.”</text>
+<circle cx="482" cy="1292" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="482" y="1296.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">18</text>
+<line x1="44.0" y1="1322" x2="1628.0" y2="1322" stroke="#111111" stroke-width="1.2" stroke-dasharray="7 5"/>
+<rect x="98.0" y="1329" width="90.0" height="18" fill="#FFFFFF"/>
+<text x="104.0" y="1342.0" font-size="12" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">a check fails</text>
+<line x1="1166" y1="1384" x2="836" y2="1384" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 847 1379 L 836 1384 L 847 1389" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="911.0" y="1346" width="180.0" height="31" fill="#FFFFFF"/>
+<text x="1001.0" y="1358" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">the refusal, with its reason</text>
+<text x="1001.0" y="1372" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">and the next step</text>
+<circle cx="1142" cy="1384" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1142" y="1388.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">19</text>
+<rect x="705.0" y="1408.0" width="262" height="44" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="836" y="1428.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">shows “Not saved” with the reason.</text>
+<text x="836" y="1442.0" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Save schema stays enabled</text>
+<circle cx="705.0" cy="1430" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="705.0" y="1434.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">20</text>
+<line x1="836" y1="1498" x2="515" y2="1498" stroke="#111111" stroke-width="1.4"/>
+<polygon points="517,1493 506,1498 517,1503" fill="#111111"/>
+<rect x="563.0" y="1460" width="216.0" height="31" fill="#FFFFFF"/>
+<text x="671.0" y="1472" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">tells Claude, in the background,</text>
+<text x="671.0" y="1486" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">that the save was refused, and why</text>
+<circle cx="812" cy="1498" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="812" y="1502.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">21</text>
+<line x1="40" y1="1604" x2="1634" y2="1604" stroke="#BBBBBB" stroke-width="1"/>
+<text x="40" y="1632.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Key</text>
+<rect x="103" y="1620" width="52" height="28" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/><line x1="129" y1="1648" x2="129" y2="1660" stroke="#777777" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="167" y="1630" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A part of the product, and</text>
+<text x="167" y="1644" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">its time, which runs down</text>
+<rect x="350" y="1620" width="52" height="28" fill="#E9E9E9" stroke="#111111" stroke-width="1.4"/>
+<text x="414" y="1630" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not a part of</text>
+<text x="414" y="1644" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">the product</text>
+<line x1="530" y1="1634" x2="577" y2="1634" stroke="#111111" stroke-width="1.4"/>
+<polygon points="575,1629 586,1634 575,1639" fill="#111111"/>
+<rect x="552.0" y="1610" width="12.0" height="17" fill="#FFFFFF"/>
+<text x="558.0" y="1622" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="598" y="1630" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Asks, calls</text>
+<text x="598" y="1644" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">or sends</text>
+<line x1="700" y1="1634" x2="756" y2="1634" stroke="#111111" stroke-width="1.4" stroke-dasharray="6 4"/>
+<path d="M 745 1629 L 756 1634 L 745 1639" fill="none" stroke="#111111" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="722.0" y="1610" width="12.0" height="17" fill="#FFFFFF"/>
+<text x="728.0" y="1622" font-size="12" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="768" y="1630" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Answers</text>
+<rect x="858" y="1621" width="52" height="26" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="922" y="1630" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Something a participant</text>
+<text x="922" y="1644" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">does by itself</text>
+<circle cx="1096" cy="1634" r="10" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1096" y="1638.0" font-size="11" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">1</text>
+<text x="1116" y="1630" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The order</text>
+<text x="1116" y="1644" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">of the steps</text>
+<rect x="1222" y="1620" width="62" height="30" fill="none" stroke="#111111" stroke-width="1.2"/><path d="M 1222 1620 L 1268 1620 L 1268 1634 L 1260 1642 L 1222 1642 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<text x="1243" y="1635.0" font-size="12" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">alt</text>
+<text x="1296" y="1630" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Only one of the two cases happens.</text>
+<text x="1296" y="1644" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Each case is named in bold</text>
+<text x="103" y="1688" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">write-spec saves nothing on the service. From step 4 to step 14 the spec is only a proposal, and a new write-spec for the same name takes its place (SD-02).</text>
+<text x="103" y="1702" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The view never reaches the store. It reaches the server through tools that only a view can call. save-schema is the first of the three (CD-2).</text>
+<text x="103" y="1716" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The teammate's name comes with every call, from the settings of their bridge. Step 14 records it as created_by when the service is new.</text>
+<text x="103" y="1730" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A draft that has challenges: when the save would change its request or response, the view warns first, and step 12 must carry the teammate's agreement. Step 14 then also removes the challenges, the validation report and the steering run (ER-1).</text>
+<text x="103" y="1744" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Step 17 posts its line in the teammate's name, so that Claude answers at once. Step 21 shows nothing in the chat: Claude knows of the refusal when the teammate next writes.</text>
+<text x="103" y="1758" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The order of the fields travels as lists of names, in steps 2, 6 and 12. A list keeps its order on the way. A schema does not always: the Claude desktop app was seen to hand one over with its fields sorted by name.</text>
+<text x="103" y="1772" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A write-spec that fails a check in step 3 is answered with the refusal (SD-10). If the host opens the view all the same, the view shows the refusal.</text>
+<text x="103" y="1786" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Not drawn: typing in the view, and a view that is replaced (SD-02). What the view shows in each state is in views-from-mockup.md.</text>
+<text x="40" y="1824" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.27, sections 7.1, 7.3, 7.5, 10.5, 11.1, 11.2, 11.5, 11.6, the build kit's flows.md (flows A1, C and H), build-reference.md and views-from-mockup.md, and diagrams DFD-2.1, FC-1, CD-2 and ER-1.</text>
+<text x="40" y="1838" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What this diagram decided is in sections 7.5 and 11.5 of v0.28. Draft 2 follows sections 7.6 and 10.7 of v0.65.</text>
 </svg>

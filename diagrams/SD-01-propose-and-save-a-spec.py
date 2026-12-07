@@ -29,8 +29,8 @@ OWN_W = 262
 Y = {}
 y = HEAD_Y + 80
 for step, gap in [
-    (1, 0), (2, 62), (3, 42), (4, 76), (5, 60), (6, 62), (7, 54), (8, 44),
-    (9, 62), (10, 66), (11, 58), (12, 76), (13, 50),
+    (1, 0), (2, 76), (3, 42), (4, 76), (5, 60), (6, 62), (7, 54), (8, 44),
+    (9, 62), (10, 66), (11, 58), (12, 90), (13, 50),
     ("alt", 44),
     (14, 82), (15, 60), (16, 42), (17, 62), (18, 60),
     ("else", 30),
@@ -42,13 +42,14 @@ for step, gap in [
 
 BOTTOM = Y["end"] + 30
 
-d = SequenceDiagram(width=int(D + HEAD_W / 2 + 60), height=int(BOTTOM + 260))
+d = SequenceDiagram(width=int(D + HEAD_W / 2 + 60), height=int(BOTTOM + 292))
 
 d.text(40, 38, "SD-01  Propose and save a spec", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "What happens, step by step, from the moment a teammate "
        "describes a service until its request and response are saved. "
-       "UML sequence diagram. Accepted 2026-12-03.",
+       "UML sequence diagram. Accepted 2026-12-03. Draft 2 of 2026-12-08: "
+       "steps 2, 6 and 12 carry the order of the fields.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- lifelines ------------------------------------------------------------
@@ -69,7 +70,8 @@ d.head(D, HEAD_Y, HEAD_W, HEAD_H, "Store", "and the database")
 d.call(T, C, Y[1], ["describes the service: its name,",
                     "what goes in and what comes out"], 1)
 d.call(C, S, Y[2], ["write-spec",
-                    "(name, description, request, response)"], 2)
+                    "(name, description, request, response,",
+                    "and the order of their fields)"], 2)
 d.own(S, Y[3], OWN_W, "makes the checks of FC-1", 3)
 d.call(S, D, Y[4], ["marks the open proposal for this name",
                     "as replaced, if there is one, and",
@@ -77,8 +79,8 @@ d.call(S, D, Y[4], ["marks the open proposal for this name",
 d.answer(D, S, Y[5], ["the proposal's id, the saved spec if there",
                       "is one, and the number of challenges"], 5)
 d.answer(S, C, Y[6], ["words for Claude: “proposed, not saved yet”",
-                      "data for the view: the proposal, and what the store "
-                      "answered in step 5"], 6)
+                      "data for the view: the proposal, the order of its "
+                      "fields, and what the store answered in step 5"], 6)
 
 # ---- the view opens -------------------------------------------------------
 
@@ -95,7 +97,8 @@ d.answer(C, T, Y[10], ["“Here is the request and response I'd propose.",
 d.call(T, V, Y[11], "checks the fields, and presses Save schema", 11)
 d.call(V, S, Y[12], ["save-schema, which only a view can call",
                      "(the proposal's id, the request, the response,",
-                     "the agreement to clear challenges, if asked)"], 12)
+                     "the order of their fields, and the agreement",
+                     "to clear challenges, if asked)"], 12)
 d.own(S, Y[13], OWN_W, ["makes the same checks again, and",
                         "checks that the proposal is still open"], 13)
 
@@ -181,18 +184,24 @@ key_text(103, key_y + 62, [
     "Step 17 posts its line in the teammate's name, so that Claude answers "
     "at once. Step 21 shows nothing in the chat: Claude knows of the "
     "refusal when the teammate next writes.",
-    "Not drawn: typing in the view, and a view that is replaced (SD-02). "
+    "The order of the fields travels as lists of names, in steps 2, 6 and "
+    "12. A list keeps its order on the way. A schema does not always: the "
+    "Claude desktop app was seen to hand one over with its fields sorted by "
+    "name.",
     "A write-spec that fails a check in step 3 is answered with the "
-    "refusal, and no view opens (SD-10). What the view shows in each state "
-    "is in views-from-mockup.md.",
+    "refusal (SD-10). If the host opens the view all the same, the view "
+    "shows the refusal.",
+    "Not drawn: typing in the view, and a view that is replaced (SD-02). "
+    "What the view shows in each state is in views-from-mockup.md.",
 ])
 
-d.text(40, key_y + 168, [
+d.text(40, key_y + 198, [
     "Sources: requirements v0.27, sections 7.1, 7.3, 7.5, 10.5, 11.1, 11.2, "
     "11.5, 11.6, the build kit's flows.md (flows A1, C and H), "
     "build-reference.md and views-from-mockup.md, and diagrams DFD-2.1, "
     "FC-1, CD-2 and ER-1.",
-    "What this diagram decided is in sections 7.5 and 11.5 of v0.28.",
+    "What this diagram decided is in sections 7.5 and 11.5 of v0.28. "
+    "Draft 2 follows sections 7.6 and 10.7 of v0.65.",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))
