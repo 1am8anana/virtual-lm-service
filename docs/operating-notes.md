@@ -120,6 +120,28 @@ cd views && npm run e2e
 views/dev/e2e/rig.sh stop
 ```
 
+## Build the installer for teammates
+
+`installer/virtual-api-service.mcpb` is a file that a teammate opens with the Claude desktop app, in place of editing the app's configuration by hand (`docs/setup-guide.md`, step 3). It holds the bridge, `mcp-remote` 0.17.4, and asks the teammate for a name and for the forwarded port. It holds no address of the internal server and no name of an account.
+
+The built file is in the repository, so there is nothing to build until `installer/manifest.json` or the version of the bridge changes. Then raise `version` in the manifest, build, check, and commit the new file.
+
+```bash
+cd installer && npm install
+```
+
+```bash
+cd installer && npm run build
+```
+
+```bash
+cd installer && npm run check
+```
+
+The check unpacks the file, starts its bridge with the command the app would use, and saves a service through it. It runs on the internal server, with the product's server running, because it reads the database to see whose name was recorded. It makes the service `installer-check@checks.1.0` and deletes it again.
+
+Nobody has installed the file in the Claude desktop app yet.
+
 ## The settings
 
 The server reads its settings from environment variables. `README.md` at the top of the repository lists every setting and its default. To change one, add it under `environment` of the server in `compose.yaml`, and run `docker compose up -d`.

@@ -1,0 +1,50 @@
+{
+  "manifest_version": "0.3",
+  "name": "virtual-api-service",
+  "display_name": "Virtual API Service Builder",
+  "version": "0.1.0",
+  "description": "Connects the Claude desktop app to the Virtual API Service Builder on the internal server.",
+  "long_description": "The Virtual API Service Builder runs on the internal server, which is reached over SSH only. This extension starts the small bridge that carries Claude's calls through your SSH port-forward. Open the port-forward before you start the app: the setup guide says how. Nothing else of the product is put on your computer.",
+  "author": {
+    "name": "The Virtual API Service Builder team"
+  },
+  "server": {
+    "type": "node",
+    "entry_point": "node_modules/mcp-remote/dist/proxy.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/node_modules/mcp-remote/dist/proxy.js",
+        "http://localhost:${user_config.port}/mcp",
+        "--header",
+        "X-Teammate:${VAS_TEAMMATE}"
+      ],
+      "env": {
+        "VAS_TEAMMATE": "${user_config.teammate}"
+      }
+    }
+  },
+  "tools_generated": true,
+  "compatibility": {
+    "runtimes": {
+      "node": ">=20.18.1"
+    }
+  },
+  "user_config": {
+    "teammate": {
+      "type": "string",
+      "title": "Your name",
+      "description": "The server records it as the creator of every service you save.",
+      "required": true
+    },
+    "port": {
+      "type": "number",
+      "title": "Forwarded port",
+      "description": "The port on this computer that your SSH port-forward opens. Leave it at 8765 unless you forward another port.",
+      "default": 8765,
+      "min": 1,
+      "max": 65535,
+      "required": false
+    }
+  }
+}

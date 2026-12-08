@@ -9,11 +9,11 @@ How to connect your Claude desktop app to the Virtual API Service Builder on the
 | You need | Why |
 |---|---|
 | The Claude desktop app | It shows the product inside a conversation. Claude Code and the web app cannot reach the internal server this way |
-| Node.js, version 20 or newer | The app starts a small bridge with `npx` |
+| Node.js, version 20.18.1 or newer | A small bridge runs on it. With the installer of step 3, the Claude desktop app for macOS and for Windows brings its own, so you need none. On Linux that is not known yet |
 | An SSH client | The internal server is reached over SSH only |
 | SSH access to the internal server | Ask the person who runs the server for your own account or key. Do not share an account |
 
-Nothing of the product is installed on your computer.
+Of the product, only the small bridge is put on your computer, with your name and the port.
 
 ## Step 1. Open the port-forward
 
@@ -46,6 +46,23 @@ curl -s -X POST http://localhost:8765/services/none -d '{}'
 The answer is a refusal that begins with `{"refused":true,"check":"no_such_service"`. That is the right answer: it means the forward works and the server is running. No service is named `none`.
 
 ## Step 3. Add the bridge to the Claude desktop app
+
+There are two ways. Use one of them, not both: with both, Claude sees every tool twice.
+
+### The installer
+
+> **Not tried in the Claude desktop app yet.** The installer was built on 2026-12-08 and checked on the server: its bridge, started the way the app starts it, reached the product and saved a service under the right name. Nobody has installed it in the app. If it does not work for you, use the way by hand below, which one person has used.
+
+1. Get the file `virtual-api-service.mcpb`. It is in the folder `installer/` of the repository. If you cannot open the repository, ask the person who runs the server for the file.
+2. Open it with the Claude desktop app: double-click the file, or open Settings, then Extensions, and drag the file in.
+3. The app shows what the extension is and asks for two things. **Your name:** the server records it as the creator of a service you save. **Forwarded port:** leave it at 8765, unless you forward another port in step 1.
+4. Install it, and go on with step 4.
+
+To change your name or the port later, open the extension's settings in the same place.
+
+### By hand
+
+This way needs Node.js on your computer.
 
 Open Settings, then Developer, then "Edit Config". That opens the file `claude_desktop_config.json`.
 
@@ -94,8 +111,9 @@ For the first request, Claude calls `list-services` and answers with a table. Th
 | What you see | What to do |
 |---|---|
 | `curl` in step 2 says "Connection refused" | The forward is not open, or the server is not running. Open the forward again. If it still fails, ask the person who runs the server |
-| `ssh` says "Address already in use" | Something on your computer already uses port 8765. Use another local port, such as `-L 8766:localhost:8765`, and put 8766 into the address in step 3 |
-| Claude does not know the tools | Check the JSON for a missing comma or bracket, then quit the app completely and start it again |
+| `ssh` says "Address already in use" | Something on your computer already uses port 8765. Use another local port, such as `-L 8766:localhost:8765`, and put 8766 into the installer's "Forwarded port", or into the address in step 3 |
+| Claude does not know the tools | With the installer: check that the extension is switched on and that your name is filled in, and that the forward of step 1 is open. By hand: check the JSON for a missing comma or bracket. Then quit the app completely and start it again |
+| Claude shows every tool twice | Both ways of step 3 are in place. Remove the `virtual-api-service` entry from `claude_desktop_config.json`, or remove the extension |
 | The app's log says `spawn npx ENOENT` | The app cannot find Node.js. Install it, or put the full path of `npx` into `command` |
 | A tool answers with "could not be reached" | The forward closed while you worked. Open it again, and ask Claude to try once more |
 | A call is refused | That is the product at work, not a fault. The refusal says what is the case, why, and the next step |

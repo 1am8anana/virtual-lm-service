@@ -14,7 +14,8 @@ A working title. The product lets a team design, test and release virtual API se
 | `compose.yaml`, `Dockerfile` | How the product's server and the worker are kept running, in two containers |
 | `worker/` | The worker's model file, and notes on the worker |
 | `spike/` | Stage 0 of the build: a hello-world MCP App that confirms the route. Not part of the product |
-| `docs/` | The setup guide for teammates and the operating notes. Both are drafts |
+| `docs/` | The setup guide for teammates and the operating notes |
+| `installer/` | The installer for teammates, `virtual-api-service.mcpb`: a file the Claude desktop app opens, which holds the bridge to the server. With what it is built from. `docs/operating-notes.md` has the commands |
 | `scripts/` | Small helpers: rebuild the kit ZIP after the requirements change, back up the database, and add up what the Claude API has cost |
 
 The kit is unzipped to `virtual-api-service-build-kit/`, which git ignores. So are `.venv/` for Python, `.tools/` for Node.js, `data/` for the database and the log, and `worker/models/` for the model file.

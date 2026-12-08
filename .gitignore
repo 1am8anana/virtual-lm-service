@@ -11,3 +11,4 @@ data/
 .env
 views/dist/
 views/shots/
+installer/build/
