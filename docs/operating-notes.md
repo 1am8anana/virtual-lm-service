@@ -10,8 +10,11 @@ How to run the Virtual API Service Builder on the internal server. Every command
 |---|---|---|
 | The product's server | The container `vas-server` | Port 8765, on this machine's own address only |
 | The worker | llama-cpp in the container `vas-worker`, on the processor only | Port 8081, on this machine's own address only |
+| The development page of the views | `python3 -m http.server` in the tmux session `vas-views` | Port 8770, on this machine's own address only |
 
-Two more things ran during the build, and both were stopped on 2026-12-08: the spike of stage 0, on port 8080, and the development page of the views, on port 8770. Nothing of the product needs them. `spike/README.md` and `views/README.md` say how to start each one again.
+Nothing of the product needs the development page. It is there to look at the two views in a browser, with a pretend server behind them. It was stopped on 2026-12-08 and started again on the same day, when the user asked to see the views. It shows the views as they were last built: after a change, run `npm run build` in `views/` and load the page again. `views/README.md` says how to reach it from another computer. To stop it: `tmux kill-session -t vas-views`.
+
+The spike of stage 0, on port 8080, also ran during the build. It was stopped on 2026-12-08. `spike/README.md` says how to start it again.
 
 `compose.yaml` at the top of the repository describes the two containers. The server calls the worker over the containers' own network, and the Claude API over the internet, for the trainer and the reviewers.
 
