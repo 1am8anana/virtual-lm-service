@@ -73,12 +73,13 @@ def middle(box):
 NOTE_Y = BOTTOM + 26
 NOTE_H = 26 + 18 + 16 * 5
 
-d = DeploymentDiagram(width=W, height=int(NOTE_Y + NOTE_H + 306))
+d = DeploymentDiagram(width=W, height=int(NOTE_Y + NOTE_H + 318))
 
 d.text(40, 38, "DD-1  Deployment: what runs where", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "Which machines there are, what runs on each of them, and how "
-       "they reach each other. UML deployment diagram. Accepted 2026-12-04.",
+       "they reach each other. UML deployment diagram. Accepted 2026-12-04. "
+       "Draft 3 of 2026-12-08: two notes name the installer of the bridge.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- the internet ---------------------------------------------------------
@@ -124,10 +125,10 @@ d.unit(*SSH_CLIENT, "SSH client", [
     "of the internal server",
 ], outside=True)
 d.note(right(APP) + 28, APP[1], 232, "Set once, by each teammate", [
+    "with the installer, or by hand",
     "in the app's configuration:",
-    "the bridge, the address of the",
-    "forwarded port, and the",
-    "teammate's name",
+    "the bridge, the forwarded port",
+    "and the teammate's name",
 ])
 
 d.node(SX, NODE_Y, SW, NODE_H, "The internal server",
@@ -214,8 +215,8 @@ d.says(api_x - 12, GAP_TEXT_Y,
 d.note(NET_X, NOTE_Y, 810, "What each machine needs", [
     "A teammate's computer: the Claude desktop app, Node.js to run the "
     "bridge, and an SSH client.",
-    "  Nothing of the product is installed there. The two views are pages "
-    "that come from the server.",
+    "  Of the product, only an installer for the bridge is put there. "
+    "The views are pages from the server.",
     "The internal server: the product's server with its database file, "
     "llama-cpp with the worker's model,",
     "  an SSH service that can be reached from the internet, and a way "
@@ -316,6 +317,7 @@ d.text(40, key_y + 196, [
     "What this diagram decided is in sections 10.4 and 11.7 of v0.40. "
     "Where llama-cpp runs was confirmed in v0.41. Draft 2 moved the "
     "teammate's computer out of the internal network (v0.42).",
+    "Draft 3 names the installer of the bridge, which the user asked for on 2026-12-08 (v0.73).",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))
