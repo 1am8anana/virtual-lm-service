@@ -81,3 +81,40 @@ async def test_every_answer_but_200_carries_the_reason_and_the_next_step(http, w
     for reply in replies:
         body = reply.json()
         assert body["what"] and body["why"] and body["next_step"]
+
+
+TEMPLATE = "POST http://localhost:8765/services/<full name of the service>"
+
+
+async def test_the_template_claude_is_given_is_the_endpoint_as_it_is_built(http, worker, summary_service):
+    from service_builder.tools import CALL_SERVICE
+
+    assert TEMPLATE in CALL_SERVICE
+    assert "the header Content-Type: application/json" in CALL_SERVICE
+    assert "the request itself as the JSON body, not wrapped in anything" in CALL_SERVICE
+    path = TEMPLATE.removeprefix("POST http://localhost:8765").replace("<full name of the service>", summary_service)
+    worker.will_reply(answered(SUMMARY))
+    reply = await http.post(path, json=TICKET, headers={"Content-Type": "application/json"})
+    assert reply.status_code == 200
+    assert sorted(reply.json()) == ["response", "service", "status"]
+    assert "The answer is JSON with `service`, `status` and `response`." in CALL_SERVICE
+
+
+async def test_a_request_wrapped_in_something_is_answered_with_400(http, summary_service):
+    reply = await http.post(f"/services/{summary_service}", json={"request": TICKET})
+    assert reply.status_code == 400
+
+
+def test_claude_is_told_that_the_command_runs_on_the_users_computer():
+    from service_builder.tools import CALL_SERVICE
+
+    assert "call read-spec first and write a request that fits the service" in CALL_SERVICE
+    assert "use another port only if the user says they forward another one" in CALL_SERVICE
+    assert "Your own sandbox cannot reach the server, so do not run it there" in CALL_SERVICE
+
+
+def test_the_servers_own_text_gives_the_template_too():
+    from service_builder.server import INSTRUCTIONS
+
+    assert "POST http://localhost:8765/services/<full name>" in INSTRUCTIONS
+    assert "The description of call-service has the details." in INSTRUCTIONS

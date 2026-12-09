@@ -149,7 +149,7 @@ If the app does not show them, ask in your own words: "I am new here. What can I
 
 - Everyone on the team sees and can change every draft. There are no permissions in UAT.
 - Your challenges and the worker's answers are sent to the Claude API when you validate in review mode or run prompt-steering. Everything else stays on the internal server.
-- A service can also be tested without Claude, through the same forward:
+- A service can also be tested without Claude, through the same forward. Claude can write the command for a service of yours: ask "Write me a cURL command that calls this service." You run it in your own terminal, because Claude cannot reach the server from where it runs code.
 
 ```bash
 curl -s http://localhost:8765/services/<service-name> -H "Content-Type: application/json" -d '<the request as JSON>'

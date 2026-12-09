@@ -208,7 +208,18 @@ CALL_SERVICE = (
     "Uses a service once: sends it one request and returns its response, with the status of the service. "
     "The request must have the fields of the service's request, which read-spec shows. "
     "It works for a drafted and for a released service, and it changes nothing. "
-    "When the worker model cannot be reached or gives no usable answer, the answer says which of the two it was."
+    "When the worker model cannot be reached or gives no usable answer, the answer says which of the two it was. "
+    "The user can make the same call without you, over plain HTTP, with cURL, Postman or a script: "
+    "POST http://localhost:8765/services/<full name of the service>, with the header Content-Type: application/json "
+    "and the request itself as the JSON body, not wrapped in anything. "
+    "For example: curl -s http://localhost:8765/services/invoice-extract@finance.1.0 "
+    "-H \"Content-Type: application/json\" -d '{\"text\": \"Invoice 42, total 100 THB\"}'. "
+    "The answer is JSON with `service`, `status` and `response`. "
+    "A refusal or a failure comes with a status code from 400 to 503, and says what is the case, why, and the next step. "
+    "When the user asks for such a command or script, call read-spec first and write a request that fits the service. "
+    "localhost:8765 is the user's own port-forward to the server: use another port only if the user says they forward another one. "
+    "The command works on the user's computer only. Your own sandbox cannot reach the server, so do not run it there: "
+    "give it to the user to run, and use this tool when you want to try the service yourself."
 )
 
 SERVICE_TRANSITION = (
