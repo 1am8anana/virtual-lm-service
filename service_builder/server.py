@@ -5,6 +5,7 @@ from service_builder.call_checks import CallChecks
 from service_builder.claude_api_client import ClaudeApiClient
 from service_builder.http_endpoint import register_http_endpoint
 from service_builder.operations import Operations
+from service_builder.prompts import register_prompts
 from service_builder.reviewers import Reviewers
 from service_builder.run_a_service import RunAService
 from service_builder.settings import SERVER_NAME, Settings
@@ -76,5 +77,6 @@ def build_server(
     apps.add_html_resource(STEERING_PROGRESS, steering_progress, name="Steering progress", prefers_border=True)
     mcp = MCPServer(SERVER_NAME, instructions=INSTRUCTIONS, extensions=[apps])
     register_tools(mcp, operations)
+    register_prompts(mcp)
     register_http_endpoint(mcp, operations)
     return mcp

@@ -43,6 +43,8 @@ Diagram CD-2 names twelve parts. Each one is a file of `service_builder`, and a 
 
 `server.py` puts the parts together, `settings.py` holds the settings, and `__main__.py` starts the process.
 
+`prompts.py` holds the three ready-made messages for a teammate who is new: `get-started`, `new-service` and `continue-service`. They are fixed text and reach no operation, so CD-2 does not draw them.
+
 ## Run it
 
 Everything runs from the top of the repository.
@@ -61,7 +63,7 @@ docker compose down
 
 The second command builds the server's image, with the views inside it, and starts the server and the worker. `docs/operating-notes.md` has the rest.
 
-The server has 18 tools: 15 for Claude, and 3 that only a view calls. `write-spec` opens the schema UI in the conversation, and `steering` opens the steering progress view. `write-spec` also takes the order of the fields as two lists of names, because a schema can lose that order on its way to the server.
+The server has 18 tools: 15 for Claude, and 3 that only a view calls. `write-spec` opens the schema UI in the conversation, and `steering` opens the steering progress view. `write-spec` also takes the order of the fields as two lists of names, because a schema can lose that order on its way to the server. The server also offers three prompts, which are ready-made messages for a teammate who is new.
 
 The server listens on port 8765, on this machine's own address only. Its database is `data/service-builder.db` and its log is `data/server.log`. When the log reaches 5 megabytes, the server sets it aside as `data/server.log.1` and begins a new one. It keeps five old files.
 

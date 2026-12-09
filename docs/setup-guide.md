@@ -2,7 +2,7 @@
 
 How to connect your Claude desktop app to the Virtual API Service Builder on the internal server.
 
-> **Written on 2026-12-04, and brought up to date on 2026-12-08.** One person has connected the Claude desktop app this way, on 2026-12-04: a proposal and a Save schema from the view reached the server through the port-forward and the bridge. The check of step 2 and the bridge of step 3 were also tried on the server itself. The table at the end lists what usually goes wrong with such a setup: none of it was seen here. Both views are built, and were tested end to end outside the app. Nobody has yet written down what a view looks like inside the app, such as how tall it may be.
+> **Written on 2026-12-04, and brought up to date on 2026-12-09.** One person has connected the Claude desktop app this way, on 2026-12-04: a proposal and a Save schema from the view reached the server through the port-forward and the bridge. The check of step 2 and the bridge of step 3 were also tried on the server itself. The table at the end lists what usually goes wrong with such a setup: none of it was seen here. Both views are built, and were tested end to end outside the app. Nobody has yet written down what a view looks like inside the app, such as how tall it may be.
 
 ## What you need
 
@@ -105,6 +105,33 @@ Then ask for a new service, in your own words:
 Claude calls `write-spec`, and the schema UI opens in the conversation with the fields Claude proposes. Nothing is saved until you press Save schema there.
 
 For the first request, Claude calls `list-services` and answers with a table. The first time, Claude asks whether it may use the tool. "Always allow" is safe for the tools that only read. Think before you always allow `service-transition`: it releases, retires and deletes, and none of the three can be undone.
+
+## Your first service
+
+A service is built in six steps. You do not have to remember them. Ask Claude "What is the next step?" at any time, and it tells you.
+
+| Step | What you say or do | What happens |
+|---|---|---|
+| 1. The request and the response | "Create a service that reads a helpdesk ticket and says which language it is written in." | Claude proposes a name and the fields, and the schema UI opens. Change the fields there if you like, and press Save schema. That save creates the draft |
+| 2. The instruction | "Use this instruction: ..." You can also skip this step and let step 5 write the instruction | Claude saves the instruction |
+| 3. The challenges | Attach a file with examples, or paste them into the chat. Each example is an input with the output you expect. Any form works. `.xlsx` and `.csv` are the usual ones | Claude shapes them to fit the service, saves them, and shows them back for you to check. A service holds at most 100 |
+| 4. Validate | "Validate it." | The worker answers every challenge, and you see how many passed |
+| 5. Prompt-steering | "Run prompt-steering." | The trainer writes a better instruction, round by round. The steering progress view opens and follows the run |
+| 6. Try and release | "Try it on this ticket: ..." and then "Release it." | Claude shows the worker's answer. A released service can no longer be changed |
+
+### Three ready-made starts
+
+> **Not tried in the Claude desktop app yet.** The three were built on 2026-12-09 and checked on the server, through the bridge. Where the app shows them is taken from its documentation.
+
+The product also offers three ready-made messages. In the chat box, open the "+" menu and look under the name of the product.
+
+| Start | When to use it |
+|---|---|
+| Get started | On your first visit. Claude says what the product is, lists the services, and gives the steps |
+| Build a new service | For a new service. Type what it should do, or leave that empty and Claude asks. Claude then takes you through the steps, one at a time |
+| Continue a service | To go on with a service. Type its full name, or leave that empty and Claude lists the services. Claude says where the service stands and what comes next |
+
+If the app does not show them, ask in your own words: "I am new here. What can I do, and where do I start?"
 
 ## When it does not work
 

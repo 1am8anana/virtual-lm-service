@@ -115,6 +115,14 @@ await check("the bridge inside the installer reaches the server and hands on wha
   assert.equal(listed.tools.length, 18);
 });
 
+await check("the bridge hands on the three prompts, and the text of one of them", async () => {
+  const listed = await bridge.ask("prompts/list", {});
+  assert.deepEqual(listed.prompts.map((prompt) => prompt.name), ["get-started", "new-service", "continue-service"]);
+  const got = await bridge.ask("prompts/get", { name: "continue-service", arguments: { name: SERVICE } });
+  assert.equal(got.messages[0].role, "user");
+  assert.ok(got.messages[0].content.text.includes(`Its full name: ${SERVICE}`));
+});
+
 await check("a service saved through the installer's bridge is recorded under the teammate's name", async () => {
   await bridge.call("service-transition", { name: SERVICE, action: "delete" });
   const proposed = await bridge.call("write-spec", {

@@ -2,7 +2,7 @@
 
 How to run the Virtual API Service Builder on the internal server. Every command runs on the server, from the top of the repository.
 
-> **Written on 2026-12-04, during the build, and brought up to date on 2026-12-08.** It describes the server with 18 tools and the HTTP test endpoint, the worker, and the two views. The commands here were run on the server on that day, except four: `docker compose down`, `git pull`, going back to a backup, and a restart of the machine.
+> **Written on 2026-12-04, during the build, and brought up to date on 2026-12-09.** It describes the server with 18 tools, three prompts and the HTTP test endpoint, the worker, and the two views. The commands here were run on the server on that day, except four: `docker compose down`, `git pull`, going back to a backup, and a restart of the machine.
 
 ## What runs
 

@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "virtual-api-service",
   "display_name": "Virtual API Service Builder",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Connects the Claude desktop app to the Virtual API Service Builder on the internal server.",
   "long_description": "The Virtual API Service Builder runs on the internal server, which is reached over SSH only. This extension starts the small bridge that carries Claude's calls through your SSH port-forward. Open the port-forward before you start the app: the setup guide says how. Nothing else of the product is put on your computer.",
   "author": {
@@ -25,6 +25,7 @@
     }
   },
   "tools_generated": true,
+  "prompts_generated": true,
   "compatibility": {
     "runtimes": {
       "node": ">=20.18.1"
