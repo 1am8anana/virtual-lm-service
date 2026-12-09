@@ -53,8 +53,8 @@ d.text(40, 38, "SD-04  Call a service", size=19, anchor="start",
 d.text(40, 59, "What happens, step by step, when a service is used on one "
        "request: what is sent to the worker, who waits for whom, and what "
        "the caller is told when the worker gives no usable answer. "
-       "UML sequence diagram. Accepted 2026-12-03. Draft 2 of 2026-12-09: "
-       "a note on step 10.",
+       "UML sequence diagram. Accepted 2026-12-09, as draft 2: a note on "
+       "step 10.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- lifelines ------------------------------------------------------------

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1825" height="1787" viewBox="0 0 1825 1787" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
 <rect width="1825" height="1787" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">FC-2  One validation</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens from the moment a validation starts until its results are ready. Flowchart. Accepted 2026-12-03. Draft 2 of 2026-12-09: a note on what “equal” means for a Multiple choice field.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens from the moment a validation starts until its results are ready. Flowchart. Accepted 2026-12-09, as draft 2: a note on what “equal” means for a Multiple choice field.</text>
 <rect x="752.5" y="88.0" width="320" height="74" rx="37.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
 <text x="912.5" y="113.52499999999999" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">A validation starts:</text>
 <text x="912.5" y="129.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">validate was called, or</text>
