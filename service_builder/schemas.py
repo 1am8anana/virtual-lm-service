@@ -36,6 +36,8 @@ def in_plain_words(error: ValidationError) -> list[str]:
         return [f"`{field_name(error, name)}` is not one of the fields" for name in extra]
     if error.validator == "type" and error.validator_value in TYPE_IN_WORDS:
         return [f"{named(error)} must be {TYPE_IN_WORDS[error.validator_value]}"]
+    if error.validator == "uniqueItems":
+        return [f"{named(error)} names a value twice"]
     if error.validator == "enum":
         choices = ", ".join(str(choice) for choice in error.validator_value)
         return [f"{named(error)} must be one of: {choices}"]
@@ -66,6 +68,17 @@ def in_this_order(schema: dict, order: list[str] | None) -> dict:
     first = [name for name in order if name in properties]
     rest = [name for name in properties if name not in first]
     return {**schema, "properties": {name: properties[name] for name in first + rest}}
+
+
+def lists_that_take_no_value_twice(schema: dict) -> list[str]:
+    properties = schema.get("properties")
+    if not isinstance(properties, dict):
+        return []
+    return [
+        name
+        for name, shape in properties.items()
+        if isinstance(shape, dict) and shape.get("type") == "array" and shape.get("uniqueItems") is True
+    ]
 
 
 def count_fields(schema: dict) -> int:

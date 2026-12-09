@@ -50,6 +50,21 @@ const TRIAGE_RESPONSE: Schema = {
   additionalProperties: false,
 };
 
+const TOPICS_RESPONSE: Schema = {
+  type: "object",
+  properties: {
+    topics: {
+      type: "array",
+      items: { type: "string", enum: ["billing", "technical", "account", "shipping"] },
+      uniqueItems: true,
+      description: "Every topic the ticket is about",
+    },
+    needs_human: { type: "boolean", description: "Whether a human agent needs to take over" },
+  },
+  required: ["topics", "needs_human"],
+  additionalProperties: false,
+};
+
 const INVOICE_REQUEST: Schema = {
   type: "object",
   properties: {
@@ -133,6 +148,17 @@ const CHANGE: Proposed = {
   challenges: 0,
 };
 const MANY_FIELDS: Proposed = { proposal: INVOICE, saved_spec: null, challenges: 0 };
+const TOPICS: Proposed = {
+  proposal: {
+    ...TRIAGE,
+    id: 13,
+    service_name: "ticket-topics@helpdesk.1.0",
+    description: "Names every topic an incoming helpdesk ticket is about, and flags whether a human agent needs to take over.",
+    response_schema: TOPICS_RESPONSE,
+  },
+  saved_spec: null,
+  challenges: 0,
+};
 
 export const NAME_IS_USED: Refused = {
   refused: true,
@@ -240,6 +266,19 @@ export const STATES: DevState[] = [
     save: "cannot be reached",
     steps: [PRESS_SAVE],
     howTo: "Press Save schema. The call fails here.",
+  }),
+  state("multiple-choice", "Not drawn: a Multiple choice field", { drawn: false, answer: TOPICS }),
+  state("multiple-choice-open", "Not drawn: a Multiple choice field, open", {
+    drawn: false,
+    answer: TOPICS,
+    steps: [{ click: 'button[aria-label="Open topics"]' }],
+    howTo: "Open the field topics.",
+  }),
+  state("multiple-choice-json", "Not drawn: a Multiple choice field in the JSON preview", {
+    drawn: false,
+    answer: TOPICS,
+    steps: [SWITCH_ON_THE_JSON, { click: ".segment:nth-child(2)" }],
+    howTo: "Switch on the JSON preview, then press Response.",
   }),
   state("beyond", "Not drawn, and open: fields the editor cannot express", {
     drawn: false,

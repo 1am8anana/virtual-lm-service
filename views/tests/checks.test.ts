@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { NO_CHOICES, NO_NAME, isStillBeingNamed, problemOf } from "../src/schema-ui/checks.ts";
+import { NO_NAME, isStillBeingNamed, noChoices, problemOf } from "../src/schema-ui/checks.ts";
 import { type Field, newField } from "../src/schema-ui/fields.ts";
 
 function field(name: string, changes: Partial<Field> = {}): Field {
@@ -30,8 +30,21 @@ test("two fields with the same name both have a problem, and it names the list",
 
 test("a Choice field with no choices has a problem", () => {
   const fields = [field("needs_human", { type: "Choice" })];
-  assert.equal(problemOf(fields[0], fields, "response"), NO_CHOICES);
-  assert.equal(NO_CHOICES, "A Choice field needs at least one choice. Open the field to add one, or pick another type.");
+  assert.equal(problemOf(fields[0], fields, "response"), noChoices("Choice"));
+  assert.equal(noChoices("Choice"), "A Choice field needs at least one choice. Open the field to add one, or pick another type.");
+});
+
+test("a Multiple choice field with no choices has the same problem, under its own name", () => {
+  const fields = [field("topics", { type: "Multiple choice" })];
+  assert.equal(
+    problemOf(fields[0], fields, "response"),
+    "A Multiple choice field needs at least one choice. Open the field to add one, or pick another type.",
+  );
+});
+
+test("a Multiple choice field with a choice has no problem", () => {
+  const fields = [field("topics", { type: "Multiple choice", choices: ["billing"] })];
+  assert.equal(problemOf(fields[0], fields, "response"), null);
 });
 
 test("a Choice field with a choice has no problem", () => {

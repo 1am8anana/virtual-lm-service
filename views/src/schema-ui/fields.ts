@@ -2,8 +2,9 @@ export type Json = null | boolean | number | string | Json[] | { [key: string]: 
 export type Schema = { [key: string]: Json };
 export type Side = "request" | "response";
 
-export const TYPES = ["Text", "Whole number", "Decimal number", "Yes/No", "Choice", "List"] as const;
+export const TYPES = ["Text", "Whole number", "Decimal number", "Yes/No", "Choice", "Multiple choice", "List"] as const;
 export type FieldType = (typeof TYPES)[number];
+export type TypeWithChoices = "Choice" | "Multiple choice";
 
 export type Field = {
   id: string;
@@ -21,6 +22,7 @@ const SHAPES: Record<FieldType, Schema> = {
   "Decimal number": { type: "number" },
   "Yes/No": { type: "boolean" },
   "Choice": { type: "string" },
+  "Multiple choice": { type: "array", items: { type: "string" }, uniqueItems: true },
   "List": { type: "array", items: { type: "string" } },
 };
 
@@ -30,6 +32,10 @@ const PLAIN_TYPES: Record<string, FieldType> = {
   number: "Decimal number",
   boolean: "Yes/No",
 };
+
+export function hasChoices(type: FieldType | null): type is TypeWithChoices {
+  return type === "Choice" || type === "Multiple choice";
+}
 
 export function isObject(value: unknown): value is Schema {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -63,6 +69,18 @@ export function readType(property: Json): { type: FieldType; choices: string[] }
   }
   if (hasOnly(property, ["type", "enum", "description"]) && type === "string" && isListOfText(property.enum)) {
     return { type: "Choice", choices: property.enum };
+  }
+  const items = property.items;
+  if (
+    hasOnly(property, ["type", "items", "uniqueItems", "description"]) &&
+    type === "array" &&
+    property.uniqueItems === true &&
+    isObject(items) &&
+    hasOnly(items, ["type", "enum"]) &&
+    items.type === "string" &&
+    isListOfText(items.enum)
+  ) {
+    return { type: "Multiple choice", choices: items.enum };
   }
   if (hasOnly(property, ["type", "items", "description"]) && type === "array" && same(property.items, SHAPES.List.items)) {
     return { type: "List", choices: [] };
@@ -116,7 +134,7 @@ export function whatCounts(field: Field): Omit<Field, "id"> {
     name: nameOf(field),
     description: field.description.trim(),
     type: field.type,
-    choices: field.type === "Choice" ? field.choices : [],
+    choices: hasChoices(field.type) ? field.choices : [],
     required: field.required,
   };
 }
@@ -130,6 +148,7 @@ function propertyOf(field: Field, proposed: Schema): Json {
   if (field.type === null) return before === undefined ? {} : before;
   const property: Schema = { ...SHAPES[field.type] };
   if (field.type === "Choice") property.enum = field.choices;
+  if (field.type === "Multiple choice") property.items = { type: "string", enum: field.choices };
   if (field.description.trim() !== "") property.description = field.description.trim();
   return before !== undefined && same(property, before) ? before : property;
 }

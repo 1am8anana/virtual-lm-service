@@ -32,6 +32,7 @@ const EVERY_TYPE: Schema = {
     a_decimal_number: { type: "number" },
     a_yes_or_no: { type: "boolean" },
     a_choice: { type: "string", enum: ["one", "two"] },
+    a_multiple_choice: { type: "array", items: { type: "string", enum: ["one", "two"] }, uniqueItems: true },
     a_list: { type: "array", items: { type: "string" } },
   },
 };
@@ -60,9 +61,25 @@ test("a schema becomes one field for each property, in the same order", () => {
   assert.ok(fields.every((field) => field.required));
 });
 
-test("each of the six types is read from its own shape", () => {
-  const types = fieldsOf(EVERY_TYPE, "request").map((field) => field.type);
-  assert.deepEqual(types, ["Text", "Whole number", "Decimal number", "Yes/No", "Choice", "List"]);
+test("each of the seven types is read from its own shape", () => {
+  const fields = fieldsOf(EVERY_TYPE, "request");
+  assert.deepEqual(
+    fields.map((field) => field.type),
+    ["Text", "Whole number", "Decimal number", "Yes/No", "Choice", "Multiple choice", "List"],
+  );
+  assert.deepEqual(fields[5].choices, ["one", "two"]);
+});
+
+test("a list of allowed texts that may name a value twice is not a Multiple choice field", () => {
+  const schema: Schema = {
+    type: "object",
+    properties: {
+      may_repeat: { type: "array", items: { type: "string", enum: ["one", "two"] } },
+      says_false: { type: "array", items: { type: "string", enum: ["one", "two"] }, uniqueItems: false },
+      has_a_limit: { type: "array", items: { type: "string", enum: ["one", "two"] }, uniqueItems: true, maxItems: 1 },
+    },
+  };
+  assert.deepEqual(fieldsOf(schema, "response").map((field) => field.type), [null, null, null]);
 });
 
 test("a field with no entry under required is optional", () => {
@@ -127,6 +144,24 @@ test("a changed type gives the field the shape of the new type", () => {
     enum: ["yes", "no"],
     description: "Whether a human agent needs to take over",
   });
+});
+
+test("a field changed to Multiple choice is a list of its choices that takes no value twice", () => {
+  const fields = fieldsOf(RESPONSE, "response");
+  fields[0] = { ...fields[0], type: "Multiple choice" };
+  const schema = schemaOf(fields, RESPONSE, "response");
+  assert.deepEqual((schema.properties as Schema).category, {
+    type: "array",
+    items: { type: "string", enum: ["billing", "technical", "account", "other"] },
+    uniqueItems: true,
+    description: "What the ticket is about",
+  });
+  assert.deepEqual(fieldsOf(schema, "response")[0].type, "Multiple choice");
+  assert.deepEqual(fieldsOf(schema, "response")[0].choices, ["billing", "technical", "account", "other"]);
+});
+
+test("a Multiple choice field that nobody touched keeps its schema as it was", () => {
+  assert.equal(schemaOf(fieldsOf(EVERY_TYPE, "request"), EVERY_TYPE, "request"), EVERY_TYPE);
 });
 
 test("a field made optional leaves the required names", () => {

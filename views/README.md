@@ -9,7 +9,7 @@ Each view is built into one HTML file that carries its own script, style and ico
 | Path | What it is |
 |---|---|
 | `src/schema-ui/` | The schema UI |
-| `src/schema-ui/fields.ts` | A JSON Schema as a list of fields, and back. The six field types are listed here, in one place |
+| `src/schema-ui/fields.ts` | A JSON Schema as a list of fields, and back. The seven field types are listed here, in one place |
 | `src/schema-ui/checks.ts` | The three problems that stop a save, with their sentences |
 | `src/schema-ui/tags.ts` | Which field carries "New", "Edited" or "Added" |
 | `src/schema-ui/json_text.ts` | How the JSON preview is printed |

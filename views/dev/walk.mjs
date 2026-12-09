@@ -89,6 +89,54 @@ await walk("a field is added, named, typed and saved", "state=2", async ({ page,
   assert.match(await log("told"), /is saved, and the service is drafted/);
 });
 
+await walk("a field is made Multiple choice, given its choices and saved as a list that takes no value twice", "state=2", async ({ page, frame, words, cannotSave, log }) => {
+  await frame.click('button[aria-label="Open needs_human"]');
+  assert.deepEqual(await words(".option"), ["Text", "Whole number", "Decimal number", "Yes/No", "Choice", "Multiple choice", "List"]);
+  await frame.click(".option:nth-child(6)");
+  await pause(100);
+  assert.deepEqual(await words(".problem"), [
+    "A Multiple choice field needs at least one choice. Open the field to add one, or pick another type.",
+  ]);
+  assert.ok(await cannotSave());
+
+  await frame.type(".choice-box", "agent");
+  await page.keyboard.press("Enter");
+  await frame.type(".choice-box", "supervisor");
+  await page.keyboard.press("Enter");
+  await frame.type(".choice-box", "agent");
+  await page.keyboard.press("Enter");
+  await pause(100);
+  assert.deepEqual(await words(".choice"), ["agent", "supervisor"]);
+  assert.deepEqual(await words(".problem"), []);
+
+  await frame.click(".option:nth-child(5)");
+  await pause(100);
+  assert.deepEqual(await words(".choice"), ["agent", "supervisor"]);
+  await frame.click(".option:nth-child(6)");
+  await frame.click('button[aria-label="Close needs_human"]');
+  await pause(100);
+  assert.deepEqual((await words(".type-line")).at(-1), "Multiple choiceagentsupervisor");
+
+  await frame.click("button.save");
+  await pause(1500);
+  const sent = JSON.parse(await log("sent"));
+  assert.deepEqual(sent.response_schema.properties.needs_human, {
+    type: "array",
+    items: { type: "string", enum: ["agent", "supervisor"] },
+    uniqueItems: true,
+    description: "Whether a human agent needs to take over",
+  });
+});
+
+await walk("a proposed Multiple choice field shows its choices and can be opened", "state=multiple-choice", async ({ frame, words }) => {
+  assert.deepEqual((await words(".type-line"))[2], "Multiple choicebillingtechnicalaccountshipping");
+  assert.deepEqual(await words(".field-note"), []);
+  await frame.click('button[aria-label="Open topics"]');
+  await pause(100);
+  assert.deepEqual(await words(".option[aria-checked=\"true\"]"), ["Multiple choice"]);
+  assert.deepEqual(await words(".choice"), ["billing", "technical", "account", "shipping"]);
+});
+
 await walk("an untouched proposal is saved exactly as proposed", "state=2", async ({ frame, log }) => {
   await frame.click("button.save");
   await pause(1500);

@@ -1,7 +1,7 @@
 import type { ComponentChildren } from "preact";
 import { useEffect, useLayoutEffect, useRef, useState } from "preact/hooks";
 
-import { type Field, type FieldType, type Json, type Schema, type Side, TYPES, isObject, nameOf } from "./fields.ts";
+import { type Field, type FieldType, type Json, type Schema, type Side, TYPES, hasChoices, isObject, nameOf } from "./fields.ts";
 import { jsonText } from "./json_text.ts";
 import { Badge, Icon, type Tone } from "../shared/parts.tsx";
 import type { Tag } from "./tags.ts";
@@ -95,7 +95,7 @@ export function FieldRow(props: {
       <div class="field-details">
         <div class="type-line">
           <span class="type">{props.typeWord}</span>
-          {details && field.type === "Choice" && field.choices.map((choice) => <span class="chip">{choice}</span>)}
+          {details && hasChoices(field.type) && field.choices.map((choice) => <span class="chip">{choice}</span>)}
         </div>
         {details && field.description !== "" && <p class="field-description">{field.description}</p>}
         {field.type === null && <p class="field-note">{words.ASK_CLAUDE_TO_CHANGE_IT}</p>}
@@ -188,7 +188,7 @@ export function OpenField(props: {
             ))}
           </div>
         </div>
-        {field.type === "Choice" && (
+        {hasChoices(field.type) && (
           <div class="line top">
             <span class="label choices-label">{words.CHOICES}</span>
             <div class="choices-editor">

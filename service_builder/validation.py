@@ -2,7 +2,7 @@ import asyncio
 import logging
 from dataclasses import dataclass, field
 
-from service_builder import reviewers, run_a_service
+from service_builder import reviewers, run_a_service, schemas
 from service_builder.reviewers import BatchOutcome, Reviewers
 from service_builder.run_a_service import Answer, RunAService
 from service_builder.store import Store
@@ -32,15 +32,33 @@ class Outcome:
     results: list = field(default_factory=list)
 
 
-def fields_that_differ(answer: object, expected_output: object) -> list[str]:
+def same_values_in_any_order(answer: object, expected: object) -> bool:
+    if not isinstance(answer, list) or not isinstance(expected, list):
+        return answer == expected
+    return len(answer) == len(expected) and all(value in expected for value in answer)
+
+
+def fields_that_differ(answer: object, expected_output: object, order_does_not_count: list[str] = ()) -> list[str]:
     if not isinstance(answer, dict) or not isinstance(expected_output, dict):
         return []
     names = list(expected_output) + [name for name in answer if name not in expected_output]
     missing = object()
-    return [name for name in names if answer.get(name, missing) != expected_output.get(name, missing)]
+    differ = []
+    for name in names:
+        mine, expected = answer.get(name, missing), expected_output.get(name, missing)
+        same = same_values_in_any_order(mine, expected) if name in order_does_not_count else mine == expected
+        if not same:
+            differ.append(name)
+    return differ
 
 
-def judge(challenge: dict, answer: Answer) -> dict:
+def is_an_exact_match(answer: object, expected_output: object, order_does_not_count: list[str]) -> bool:
+    if isinstance(answer, dict) and isinstance(expected_output, dict):
+        return not fields_that_differ(answer, expected_output, order_does_not_count)
+    return answer == expected_output
+
+
+def judge(challenge: dict, answer: Answer, order_does_not_count: list[str] = ()) -> dict:
     result = {
         "challenge_id": challenge["id"],
         "number": challenge["number"],
@@ -52,12 +70,14 @@ def judge(challenge: dict, answer: Answer) -> dict:
     }
     if answer.failure is not None:
         return result
-    if answer.response == challenge["expected_output"]:
+    if is_an_exact_match(answer.response, challenge["expected_output"], order_does_not_count):
         result["passed"] = True
         result["why"] = EXACT_MATCH
         return result
     result["why"] = NOT_AN_EXACT_MATCH
-    result["fields_that_differ"] = fields_that_differ(answer.response, challenge["expected_output"])
+    result["fields_that_differ"] = fields_that_differ(
+        answer.response, challenge["expected_output"], order_does_not_count
+    )
     return result
 
 
@@ -219,12 +239,13 @@ class Validation:
         earlier_results: list[dict] = (),
         when_the_judging_begins=None,
     ) -> Outcome:
+        order_does_not_count = schemas.lists_that_take_no_value_twice(service["response_schema"])
         results = []
         for challenge in challenges:
             answer = await self.run_a_service.run(instruction, challenge["input"], service["response_schema"])
             if answer.failure == run_a_service.WORKER_NOT_REACHED:
                 return self.stop(validation_id, f"The worker could not be reached. {answer.detail}")
-            results.append(judge(challenge, answer))
+            results.append(judge(challenge, answer, order_does_not_count))
         if when_the_judging_begins is not None:
             when_the_judging_begins()
         if pass_criteria == REVIEW:
