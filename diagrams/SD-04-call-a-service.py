@@ -46,14 +46,15 @@ NOTE_Y = BOTTOM + 26
 NOTE_H = 26 + 18 + 16 * 7
 
 d = SequenceDiagram(width=int(W + HEAD_W / 2 + 60),
-                    height=int(NOTE_Y + NOTE_H + 264))
+                    height=int(NOTE_Y + NOTE_H + 292))
 
 d.text(40, 38, "SD-04  Call a service", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "What happens, step by step, when a service is used on one "
        "request: what is sent to the worker, who waits for whom, and what "
        "the caller is told when the worker gives no usable answer. "
-       "UML sequence diagram. Accepted 2026-12-03.",
+       "UML sequence diagram. Accepted 2026-12-03. Draft 2 of 2026-12-09: "
+       "a note on step 10.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- lifelines ------------------------------------------------------------
@@ -202,13 +203,19 @@ key_text(103, key_y + 62, [
     "a call does not wait behind a hundred challenges. That is for SD-05.",
     "Not drawn: a call that fails a check in step 3 is answered with the "
     "refusal, and steps 4 to 13 do not happen (FC-1, SD-10).",
+    "In step 10, a value that the worker names twice in a list which takes "
+    "no value twice, such as a Multiple choice field, counts once: the "
+    "repeat is dropped before the check. Nothing else of an answer is "
+    "changed.",
 ])
 
-d.text(40, key_y + 168, [
+d.text(40, key_y + 182, [
     "Sources: requirements v0.30, sections 6.4, 8.3, 10.3 (R-05), 10.5, "
     "11.1, 11.2, 11.7, the build kit's flows.md (flows A8, G and L), and "
     "diagrams DFD-1, FC-1, FC-2 and CD-2.",
     "What this diagram decided is in sections 6.4, 10.5 and 11.7 of v0.31.",
+    "Draft 2 adds the last line of the notes, for the Multiple choice type "
+    "that the user asked for on 2026-12-09 (v0.78).",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))

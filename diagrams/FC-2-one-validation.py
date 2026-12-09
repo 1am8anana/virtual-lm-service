@@ -55,11 +55,12 @@ F2_BOTTOM = LOOP + 30
 DIGEST = F2_BOTTOM + 82
 END = DIGEST + 114
 
-d = Flowchart(width=int(FRAME_X + FRAME_W + 50), height=int(END + 37 + 250))
+d = Flowchart(width=int(FRAME_X + FRAME_W + 50), height=int(END + 37 + 264))
 
 d.text(40, 38, "FC-2  One validation", size=19, anchor="start", weight="bold")
 d.text(40, 59, "What happens from the moment a validation starts until its "
-       "results are ready. Flowchart. Accepted 2026-12-03.",
+       "results are ready. Flowchart. Accepted 2026-12-03. Draft 2 of "
+       "2026-12-09: a note on what “equal” means for a Multiple choice field.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- symbols --------------------------------------------------------------
@@ -261,12 +262,17 @@ key_text(103, key_y + 62, [
     "The worker is called exactly as call-service calls it. Not drawn: how "
     "long validate waits for the result before it answers “still running”, "
     "which SD-06 will show.",
+    "“Equal the expected output”: in a list which takes no value twice, such "
+    "as a Multiple choice field, the order does not count. The answer equals "
+    "the expected output when both name the same values.",
 ])
 
-d.text(40, key_y + 126,
-       "Sources: requirements v0.22, sections 8.2 to 8.5, 9.1, 11.4, 11.6, "
-       "and diagram DFD-2.5. What this diagram decided is in sections 8.3, "
-       "8.5 and 11.6 of v0.23.",
-       size=11.5, anchor="start", fill="#444444")
+d.text(40, key_y + 140, [
+    "Sources: requirements v0.22, sections 8.2 to 8.5, 9.1, 11.4, 11.6, "
+    "and diagram DFD-2.5. What this diagram decided is in sections 8.3, "
+    "8.5 and 11.6 of v0.23.",
+    "Draft 2 adds the last line of the notes, for the Multiple choice type "
+    "that the user asked for on 2026-12-09 (v0.78).",
+], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))
