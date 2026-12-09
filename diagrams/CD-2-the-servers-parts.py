@@ -197,12 +197,13 @@ SERVER_BOTTOM = BAND5_BOTTOM + 22
 OUT_Y, OUT_H = SERVER_BOTTOM + 54, 58
 BOTTOM = OUT_Y + OUT_H
 
-d = ClassDiagram(width=int(SERVER_X + SERVER_W + 50), height=int(BOTTOM + 290))
+d = ClassDiagram(width=int(SERVER_X + SERVER_W + 50), height=int(BOTTOM + 318))
 
 d.text(40, 38, "CD-2  The server's parts", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "The parts the product is built from, what each one does, and "
-       "which part calls which. UML class diagram. Accepted 2026-12-03.",
+       "which part calls which. UML class diagram. Accepted 2026-12-03. "
+       "Draft 2 of 2026-12-09: a note names the fixed text the server hands out.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- in the Claude desktop app --------------------------------------------
@@ -403,14 +404,20 @@ key_text(103, key_y + 62, [
     "JSON against a schema, how the desktop app reaches the server "
     "(requirements, section 10.4), and the order in which things happen "
     "(the sequence diagrams).",
+    "Also not drawn: the fixed text the server hands out, which reaches no "
+    "operation. That is what the server says about itself, and its three "
+    "prompts for a teammate who is new (requirements, sections 11.1 and "
+    "11.8).",
 ])
 
-d.text(40, key_y + 168, [
+d.text(40, key_y + 182, [
     "Sources: requirements v0.25, sections 6.3, 6.4, 7.5, 8.3, 8.5, 9.4, "
     "9.7, 10.3, 11.1, 11.4, 11.5, 11.7, the build kit's diagram-brief.md, "
     "implementation-brief.md and worker-endpoint/README.md, and diagrams "
     "DFD-1, FC-1, FC-2, FC-3, UC-1 and CD-1.",
     "What this diagram decided is in section 10.5 of v0.26.",
+    "Draft 2 adds the last line of the notes, for the prompts that the "
+    "user asked for on 2026-12-09 (v0.76).",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))
