@@ -202,8 +202,8 @@ d = ClassDiagram(width=int(SERVER_X + SERVER_W + 50), height=int(BOTTOM + 318))
 d.text(40, 38, "CD-2  The server's parts", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "The parts the product is built from, what each one does, and "
-       "which part calls which. UML class diagram. Accepted 2026-12-03. "
-       "Draft 2 of 2026-12-09: a note names the fixed text the server hands out.",
+       "which part calls which. UML class diagram. Accepted 2026-12-09, as "
+       "draft 2: a note names the fixed text the server hands out.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- in the Claude desktop app --------------------------------------------

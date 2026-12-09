@@ -48,8 +48,8 @@ d.text(40, 38, "SD-03  Import challenges", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "What happens, step by step, from the moment a teammate "
        "gives the challenges until the rows are stored on the service, or "
-       "refused. UML sequence diagram. Accepted 2026-12-03. Draft 2 of "
-       "2026-12-09: the challenges can come in any form.",
+       "refused. UML sequence diagram. Accepted 2026-12-09, as draft 2: "
+       "the challenges can come in any form.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- lifelines ------------------------------------------------------------
