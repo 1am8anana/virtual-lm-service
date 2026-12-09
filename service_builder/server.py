@@ -26,6 +26,7 @@ INSTRUCTIONS = (
     "of the view that opens. That first save creates the draft. "
     "Second, write-instruction saves the instruction, when the user has one. "
     "Third, import-challenges saves the challenges: example inputs, each with the output that is expected. "
+    "The user can give them as a file of any kind, or as text in the chat. "
     "Fourth, validate tests the instruction on the challenges. "
     "Fifth, steering has the trainer write a better instruction, "
     "when challenges fail or the draft has no instruction yet. "

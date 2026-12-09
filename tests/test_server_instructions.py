@@ -32,6 +32,10 @@ async def test_the_instructions_name_the_steps_of_a_new_service_in_their_order(c
     assert places == sorted(places)
 
 
+async def test_the_instructions_say_that_challenges_come_in_any_form(client):
+    assert "as a file of any kind, or as text in the chat" in client.instructions
+
+
 async def test_every_step_the_instructions_name_is_a_tool_for_claude(client):
     tools = {tool.name: tool for tool in (await client.list_tools()).tools}
     for step in THE_STEPS_IN_THEIR_ORDER:

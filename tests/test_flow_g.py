@@ -45,7 +45,7 @@ def test_steering_with_no_challenges(operations):
     refusal = is_a_refusal(operations.steering(DRAFT, "exact_match", 3, None), SERVICE_LACKS_SOMETHING)
     assert refusal.what == f"`{DRAFT}` has no challenges yet."
     assert "`import-challenges`" in refusal.next_step
-    assert ".xlsx or a .csv" in refusal.next_step
+    assert "attach a file with them, or paste them into the chat" in refusal.next_step
 
 
 @pytest.mark.parametrize("going", ["steering run", "validation"])
@@ -106,11 +106,27 @@ def test_an_import_with_rows_that_do_not_fit(operations):
     assert refusal.next_step.startswith("Nothing was imported.")
 
 
-def test_a_file_that_is_not_xlsx_or_csv_is_turned_away_by_claude_from_the_tools_description():
+def test_challenges_in_any_form_are_taken_by_claude_from_the_tools_description():
     from service_builder.tools import IMPORT_CHALLENGES
 
-    assert "must be .xlsx or .csv" in IMPORT_CHALLENGES
-    assert "do not call this tool" in IMPORT_CHALLENGES
+    assert "in any form" in IMPORT_CHALLENGES
+    assert "rows typed or pasted into the chat" in IMPORT_CHALLENGES
+    assert "Do not ask for another format." in IMPORT_CHALLENGES
+    assert "must be" not in IMPORT_CHALLENGES
+
+
+def test_claude_fits_a_value_only_when_its_meaning_is_clear_and_says_so():
+    from service_builder.tools import IMPORT_CHALLENGES
+
+    assert "Fit a value to the spec when its meaning is clear" in IMPORT_CHALLENGES
+    assert "when fitting a value would be a guess" in IMPORT_CHALLENGES
+    assert "name every value you changed in step 5" in IMPORT_CHALLENGES
+
+
+def test_nothing_that_can_be_read_as_challenges_is_turned_away_by_claude_from_the_tools_description():
+    from service_builder.tools import IMPORT_CHALLENGES
+
+    assert "If you find no challenges in what the user gave, say so and do not call this tool." in IMPORT_CHALLENGES
 
 
 async def test_validate_or_a_call_with_no_instruction(operations):

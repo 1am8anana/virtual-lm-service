@@ -153,7 +153,10 @@ def lacks_challenges(service: dict) -> Refusal:
         check=SERVICE_LACKS_SOMETHING,
         what=f"`{service['name']}` has no challenges yet.",
         why="The challenges are what an instruction is tested on.",
-        next_step="Import them with `import-challenges`, from an .xlsx or a .csv file.",
+        next_step=(
+            "Import them with `import-challenges`. "
+            "The user can attach a file with them, or paste them into the chat."
+        ),
     )
 
 
