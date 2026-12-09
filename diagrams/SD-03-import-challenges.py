@@ -1,11 +1,13 @@
 """SD-03: import challenges.
 
-What happens, step by step, from the moment a teammate attaches a file of
-challenges until the rows are stored on the service, or refused.
+What happens, step by step, from the moment a teammate gives the challenges
+until the rows are stored on the service, or refused.
 UML sequence diagram. Run this file to write the SVG beside it.
 Sources: requirements v0.29, sections 8.1, 10.3 (R-06), 10.6, 11.1, 11.2 and
 11.6, the build kit's flows.md (flows A3 and G), and diagrams DFD-1, FC-1 and
 ER-1.
+Draft 2 of 2026-12-09, for requirements v0.75: the challenges can come in any
+form.
 
 Layout: as in SD-01. No view takes part, so there are four participants.
 """
@@ -28,7 +30,7 @@ OWN_W = 336
 Y = {}
 y = HEAD_Y + 80
 for step, gap in [
-    (1, 0), (2, 52), (3, 50), (4, 46), (5, 50), (6, 58), (7, 82), (8, 58),
+    (1, 0), (2, 52), (3, 50), (4, 46), (5, 50), (6, 70), (7, 106), (8, 58),
     ("alt", 52),
     (9, 82), (10, 66), (11, 80),
     ("else", 30),
@@ -40,13 +42,14 @@ for step, gap in [
 
 BOTTOM = Y["end"] + 30
 
-d = SequenceDiagram(width=int(D + HEAD_W / 2 + 60), height=int(BOTTOM + 260))
+d = SequenceDiagram(width=int(D + HEAD_W / 2 + 60), height=int(BOTTOM + 302))
 
 d.text(40, 38, "SD-03  Import challenges", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "What happens, step by step, from the moment a teammate "
-       "attaches a file of challenges until the rows are stored on the "
-       "service, or refused. UML sequence diagram. Accepted 2026-12-03.",
+       "gives the challenges until the rows are stored on the service, or "
+       "refused. UML sequence diagram. Accepted 2026-12-03. Draft 2 of "
+       "2026-12-09: the challenges can come in any form.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- lifelines ------------------------------------------------------------
@@ -70,10 +73,12 @@ d.call(S, D, Y[3], "looks up the service", 3)
 d.answer(D, S, Y[4], "its request and its response", 4)
 d.answer(S, C, Y[5], "the request and the response: the name and the type "
                      "of every field", 5)
-d.own(C, Y[6], OWN_W, ["reads the file with a script in its sandbox:",
-                       "works out which columns are the input and",
-                       "which the expected output, and converts",
-                       "each value to the type of its field"], 6)
+d.own(C, Y[6], OWN_W, ["reads the rows, here with a script in its",
+                       "sandbox: works out which columns are the",
+                       "input and which the expected output,",
+                       "converts each value to the type of its field,",
+                       "and fits a value to the spec only when its",
+                       "meaning is clear"], 6)
 
 # ---- the import -----------------------------------------------------------
 
@@ -150,13 +155,18 @@ key_text(1296, key_y + 4, ["Only one of the two cases happens.",
                            "Each case is named in bold"])
 
 key_text(103, key_y + 62, [
-    "The server never sees the file, only the rows of step 7. So the rule "
-    "“only .xlsx or .csv” is kept by Claude: for another kind of file it "
-    "says so, and calls no tool.",
-    "Step 6 happens in Claude's own sandbox, which is not a part of the "
-    "product. When the columns are unclear, Claude asks the teammate before "
-    "step 7. The server converts nothing: a value of the wrong type makes "
-    "its row unfit.",
+    "The challenges can come in any form: a file of any kind, as in step 1, "
+    "or rows typed or pasted into the chat. The server never sees what the "
+    "teammate gave, only the rows of step 7.",
+    "Step 6 is Claude's own work, and not a part of the product. A file of "
+    "rows and columns it parses with a script in its sandbox. Anything "
+    "else, such as pasted text, a PDF or a picture, it reads itself.",
+    "When the columns are unclear, or fitting a value would be a guess, "
+    "Claude asks the teammate before step 7. When it finds no challenges in "
+    "what the teammate gave, it says so and calls no tool.",
+    "The server converts nothing: a value of the wrong type makes its row "
+    "unfit. In step 11 Claude also names every value that it fitted to the "
+    "spec.",
     "All or nothing. One row that does not fit refuses the whole import, and "
     "the refusal lists every such row at once. Rows are numbered from 1 in "
     "the order of step 7, and the reports use the same numbers.",
@@ -171,11 +181,14 @@ key_text(103, key_y + 62, [
     "run that is going, are in FC-1 and SD-10.",
 ])
 
-d.text(40, key_y + 168, [
+d.text(40, key_y + 196, [
     "Sources: requirements v0.29, sections 8.1, 10.3 (R-06), 10.6, 11.1, "
     "11.2, 11.6, the build kit's flows.md (flows A3 and G), and diagrams "
     "DFD-1, FC-1 and ER-1.",
     "What this diagram decided is in sections 8.1, 11.2 and 11.6 of v0.30.",
+    "Draft 2 lets the challenges come in any form, which the user decided "
+    "on 2026-12-09, and lets Claude fit a value whose meaning is clear "
+    "(v0.75).",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))
