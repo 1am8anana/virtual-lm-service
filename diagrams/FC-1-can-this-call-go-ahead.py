@@ -31,12 +31,13 @@ def col(n):
     return CX + n * STEP_X
 
 
-d = Flowchart(width=col(3) + TW / 2 + 50, height=END + 222)
+d = Flowchart(width=col(3) + TW / 2 + 50, height=END + 250)
 
 d.text(40, 38, "FC-1  Can this call go ahead?", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "The checks the server makes before it carries out a call, in "
-       "their order. Flowchart. Accepted 2026-12-04, as draft 2.",
+       "their order. Flowchart. Accepted 2026-12-04, as draft 2. Draft 3 of "
+       "2026-12-15: stop-steering goes ahead like a read. Not yet accepted.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- symbols --------------------------------------------------------------
@@ -68,8 +69,8 @@ go(col(3), R2, "Go ahead,\nas a new service")
 refuse(col(1), R3, "Refuse: no service\nhas this name")
 refuse(col(2), R3, "Refuse, and say which\npart of the name is wrong")
 
-check(CX, R3, "Is the call\na read?")
-go(col(-1), R3, "Go ahead. Reading is\nallowed in every status")
+check(CX, R3, "Is the call a read,\nor stop-steering?")
+go(col(-1), R3, "Go ahead: allowed in every\nstatus, and while a run goes")
 
 check(CX, R4, "Does the status\nallow the call?")
 refuse(col(1), R4, "Refuse, and name the\nstatus and the next step")
@@ -200,13 +201,17 @@ key_text(103, key_y + 62,
           "Save schema, the tool that only the view can call, passes the same "
           "checks as write-spec. It must also carry a proposal that is still "
           "open, and the user's agreement when challenges would be cleared. "
-          "For a new service too, what these two calls carry is checked before they go ahead."])
+          "For a new service too, what these two calls carry is checked before they go ahead.",
+          "stop-steering needs no run to be going. With none, it changes "
+          "nothing, and it answers with how the last run ended."])
 
-d.text(40, key_y + 112,
-       "Sources: requirements v0.21, sections 5, 6.3, 6.4, 7.5, 8.1 to 8.4, "
-       "9.3, 11.1 to 11.3, 11.6, 11.7. What this diagram decided is in "
-       "sections 6.4, 7.5, 11.1 and 11.6 of v0.22. Draft 2 adds the check of "
-       "the request and the response that write-spec and Save schema carry (v0.54).",
-       size=11.5, anchor="start", fill="#444444")
+d.text(40, key_y + 126, [
+    "Sources: requirements v0.21, sections 5, 6.3, 6.4, 7.5, 8.1 to 8.4, "
+    "9.3, 11.1 to 11.3, 11.6, 11.7. What this diagram decided is in "
+    "sections 6.4, 7.5, 11.1 and 11.6 of v0.22. Draft 2 adds the check of "
+    "the request and the response that write-spec and Save schema carry (v0.54).",
+    "Draft 3 lets stop-steering go ahead like a read, for the stop that the "
+    "user asked for on 2026-12-15 (v0.91).",
+], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))

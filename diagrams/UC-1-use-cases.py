@@ -50,11 +50,12 @@ def mid(row):
 BOUNDARY_H = top(5) + GROUP_H + 26 - BOUNDARY_TOP
 
 d = UseCaseDiagram(width=int(ACTOR_X + 100),
-                   height=int(BOUNDARY_TOP + BOUNDARY_H + 250))
+                   height=int(BOUNDARY_TOP + BOUNDARY_H + 264))
 
 d.text(40, 38, "UC-1  Use cases", size=19, anchor="start", weight="bold")
 d.text(40, 59, "Everything the product does for a teammate, and who else "
-       "takes part. UML use case diagram. Accepted 2026-12-03.",
+       "takes part. UML use case diagram. Accepted 2026-12-03. Draft 2 of "
+       "2026-12-15: the use case “Stop the run”. Not yet accepted.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- the product and its groups -------------------------------------------
@@ -91,6 +92,7 @@ use_case(2, 4, "Write the review standard", "write-review-standard")
 use_case(2, 5, "Have the trainer write\nthe review standard",
          "write-review-standard, no text")
 
+use_case(3, 2, "Stop the run", "stop-steering")
 use_case(3, 3, "Watch the run", "in the progress view", HAND)
 use_case(3, 4, "Read the steering report", "read-steering-report")
 use_case(3, 5, "Start prompt-steering", "steering")
@@ -199,7 +201,7 @@ key_text(103, key_y + 66, [
     "A teammate asks in the chat, and the conversation Claude calls the tool "
     "that is named under the use case. This is the way into every white use "
     "case, so the conversation Claude is not drawn as an actor of its own.",
-    "Every one of the 15 tools is named once. service-transition carries "
+    "Every one of the 16 tools is named once. service-transition carries "
     "three use cases, and the three tools that read a draft's contents share "
     "one. Use a service can also be reached over HTTP, with a tool such as "
     "Postman.",
@@ -207,9 +209,11 @@ key_text(103, key_y + 66, [
     "which things happen (the sequence diagrams).",
 ])
 
-d.text(40, key_y + 130,
-       "Sources: requirements v0.24, sections 3, 6.3, 6.4, 7, 8, 9, 11.2, "
-       "11.3, 11.5, 11.7, and diagram DFD-0.",
-       size=11.5, anchor="start", fill="#444444")
+d.text(40, key_y + 130, [
+    "Sources: requirements v0.24, sections 3, 6.3, 6.4, 7, 8, 9, 11.2, "
+    "11.3, 11.5, 11.7, and diagram DFD-0.",
+    "Draft 2 adds the use case “Stop the run” and its tool, which the user "
+    "asked for on 2026-12-15 (v0.91).",
+], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))

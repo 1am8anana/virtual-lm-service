@@ -212,3 +212,57 @@ test("the legend names the best round while running and the kept round when fini
 test("the chart is also said in words", () => {
   assert.equal(words.chartInWords(run()), "Challenges passed by round: baseline, 2 of 5; round 1, 3 of 5.");
 });
+
+test("a stopped run keeps the best finished round, and says where it was stopped", () => {
+  const report = ended("stopped", [], {
+    rounds: [
+      { number: 1, step: 5, passed: 3, total: 5 },
+      { number: 2, step: 5, passed: 4, total: 5 },
+      { number: 3, step: 5, passed: 4, total: 5 },
+      { number: 4, step: 1, passed: null, total: null },
+    ],
+    rounds_used: 4,
+    kept_round: 2,
+    best_round: 2,
+  });
+  assert.equal(words.ENDING_BADGE.stopped, "Stopped");
+  assert.ok(hasAChart(report));
+  assert.equal(roundToShow(report), 2);
+  assert.ok(!theBaselineIsKept(report));
+  assert.deepEqual(roundsThatTie(report), [3]);
+  assert.deepEqual(words.outcome(report), {
+    title: "Stopped in round 4. The best instruction passed 4 of 5",
+    text: "The draft keeps the instruction from round 2. Round 3 also passed 4 of 5, and on a tie the earlier one is kept.",
+  });
+});
+
+test("a stopped run with no round better than the baseline keeps the baseline", () => {
+  const report = ended("stopped", [], {
+    rounds: [
+      { number: 1, step: 5, passed: 2, total: 5 },
+      { number: 2, step: 3, passed: null, total: null },
+    ],
+    rounds_used: 2,
+    best_round: null,
+  });
+  assert.ok(theBaselineIsKept(report));
+  assert.deepEqual(words.outcome(report), {
+    title: "Stopped in round 2. Nothing was changed",
+    text: "The draft keeps the instruction it already had, which passed 2 of 5. Round 1 also passed 2 of 5, and on a tie the earlier one is kept.",
+  });
+});
+
+test("a run that was stopped before a round had finished changed nothing", () => {
+  const early = ended("stopped", [], { rounds: [{ number: 1, step: 1, passed: null, total: null }], rounds_used: 1 });
+  assert.ok(!hasAChart(early));
+  assert.equal(words.outcome(early).title, "Stopped in round 1. Nothing was changed");
+  assert.equal(words.outcome(early).text, "The draft keeps the instruction it already had, which passed 2 of 5.");
+  assert.equal(words.resultsInASentence(early), "Baseline: 2 of 5. It did not change the draft.");
+
+  const whileWaiting = ended("stopped", [], { baseline: null });
+  assert.deepEqual(words.outcome(whileWaiting), {
+    title: "Stopped before round 1. Nothing was changed",
+    text: "The draft is as it was before the run.",
+  });
+  assert.equal(words.resultsInASentence(whileWaiting), "None yet.");
+});

@@ -20,7 +20,8 @@ const RUN = "e2e-run@checks.1.0";
 const EDITED = "e2e-edit@checks.1.0";
 const QUICK = "e2e-quick@checks.1.0";
 const SORTED = "e2e-sorted@checks.1.0";
-const EVERY_SERVICE = [RUN, EDITED, QUICK, SORTED];
+const STOPPED = "e2e-stopped@checks.1.0";
+const EVERY_SERVICE = [RUN, EDITED, QUICK, SORTED, STOPPED];
 const only = process.argv.slice(2);
 
 const REQUEST = {
@@ -313,7 +314,8 @@ const state = {};
 
 await check("the reference host lists the tools for Claude and hides the three that only a view may call", async () => {
   const tools = await page.$$eval('select[class*="toolSelect"] option', (options) => options.map((option) => option.value));
-  assert.equal(tools.length, 15);
+  assert.equal(tools.length, 16);
+  assert.ok(tools.includes("stop-steering"));
   for (const hidden of ["save-schema", "sync-proposal", "poll-steering"]) assert.ok(!tools.includes(hidden));
 });
 
@@ -483,6 +485,34 @@ await check("a run on a draft that already passes ends with nothing to do, and c
   await view.shot("steering-nothing-to-do");
 });
 
+await check("a run that is stopped ends at once, and its view shows Stopped", async () => {
+  const request = { type: "object", properties: { text: { type: "string", description: "Any text" } }, required: ["text"] };
+  const response = { type: "object", properties: { answer: { type: "string", enum: ["ok", "no"], description: "ok or no" } }, required: ["answer"] };
+  const spec = await host.open("write-spec", { name: STOPPED, description: "Answers ok to anything.", ...inOrder(request, response) });
+  await until(async () => (await spec.words(".schema-ui")).length === 1, 15, "the proposal");
+  await spec.click("button.save");
+  await until(async () => (await spec.word(".one-line .badge")) === "Saved", 15, "the Saved line");
+  const rows = ["one", "two"].map((text) => ({ input: { text }, expected_output: { answer: "ok" } }));
+  assert.ok(!(await bridge.call("write-instruction", { name: STOPPED, instruction: "Always answer no." })).refused);
+  assert.ok(!(await bridge.call("import-challenges", { name: STOPPED, rows })).refused);
+  const view = await host.open("steering", { name: STOPPED, pass_criteria: "exact_match", round_limit: 3 });
+  await until(async () => (await view.word(".progress h2")).startsWith("Round 1"), 120, "round 1 to begin");
+  const stopped = await bridge.call("stop-steering", { name: STOPPED });
+  assert.ok(!stopped.refused, stopped.words);
+  assert.equal(stopped.data.state, "ended");
+  assert.equal(stopped.data.ending, "stopped");
+  assert.equal(stopped.data.kept_round, null);
+  await until(async () => (await view.word(".badge")) === "Stopped", 20, "the Stopped badge");
+  assert.equal(await view.word(".notice-title"), "Stopped in round 1. Nothing was changed");
+  assert.equal(await view.word(".results-sentence"), "Baseline: 0 of 2. It did not change the draft.");
+  assert.equal((await bridge.call("read-instruction", { name: STOPPED })).data.instruction, "Always answer no.");
+  assert.equal(inTheDatabase("SELECT COUNT(*) AS rows FROM validation WHERE state = 'running'")[0].rows, 0);
+  const again = await bridge.call("stop-steering", { name: STOPPED });
+  assert.equal(again.data.ending, "stopped");
+  await until(async () => host.notes().some((note) => note.includes(`run on ${STOPPED} has ended: Stopped`)), 10, "the note about the stop");
+  await view.shot("steering-stopped");
+});
+
 await check("a draft for the run is proposed and saved through the view", async () => {
   const view = await host.open("write-spec", { name: RUN, description: DESCRIPTION, ...inOrder(REQUEST, RESPONSE) });
   await until(async () => (await view.words(".schema-ui")).length === 1, 15, "the proposal");
@@ -528,6 +558,7 @@ await check("the ended view agrees with the steering report that Claude reads", 
     round_limit_reached: "Round limit reached",
     no_improvement: "No improvement",
     nothing_to_do: "Nothing to do",
+    stopped: "Stopped",
     failed: "Failed",
   };
   assert.equal(await view.word(".badge"), badges[report.ending]);

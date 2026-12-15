@@ -11,6 +11,7 @@ export const ENDING_BADGE: Record<Ending, string> = {
   round_limit_reached: "Round limit reached",
   nothing_to_do: "Nothing to do",
   no_improvement: "No improvement",
+  stopped: "Stopped",
   failed: "Failed",
 };
 
@@ -51,6 +52,7 @@ export const NOT_STARTED = "Not started";
 
 export const NOTHING_WAS_CHANGED = "Steering stopped after the baseline. Nothing was changed.";
 export const NO_ROUND_DID_BETTER = "No round did better than the instruction the draft already had";
+export const THE_DRAFT_IS_AS_IT_WAS = "The draft is as it was before the run.";
 export const NOTHING_WAS_CHANGED_AFTER_A_FAILURE =
   "Nothing was changed. The draft keeps the instruction it already had. Try again later, or ask Claude what happened.";
 
@@ -136,7 +138,7 @@ export function resultsInASentence(report: Report): string {
   if (report.baseline !== null) parts.unshift(`${baselineOf(report.baseline)}.`);
   if (parts.length === 0) return NONE_YET;
   if (report.ending === "nothing_to_do") return `${parts.join(" ")} No rounds were run.`;
-  if (report.ending === "failed") return `${parts.join(" ")} ${noneChangedTheDraft(parts.length)}`;
+  if (report.ending === "failed" || report.ending === "stopped") return `${parts.join(" ")} ${noneChangedTheDraft(parts.length)}`;
   return `${parts.join(" ")} No round has finished yet.`;
 }
 
@@ -172,6 +174,22 @@ export function outcome(report: Report): { title: string; text: string } {
       title: NO_ROUND_DID_BETTER,
       text: `The draft keeps that instruction, which passed ${passed} of ${total}.${alsoPassed(roundsThatTie(report), passed, total)}`,
     };
+  }
+  if (report.ending === "stopped" && keptRound !== undefined) {
+    return {
+      title: `Stopped ${whereItStopped(report)}. The best instruction passed ${keptRound.passed} of ${total}`,
+      text: `The draft keeps the instruction from round ${keptRound.number}.${alsoPassed(roundsThatTie(report), keptRound.passed, total)}`,
+    };
+  }
+  if (report.ending === "stopped" && report.baseline !== null) {
+    const passed = report.baseline.passed;
+    return {
+      title: `Stopped ${whereItStopped(report)}. Nothing was changed`,
+      text: `The draft keeps the instruction it already had, which passed ${passed} of ${total}.${alsoPassed(roundsThatTie(report), passed, total)}`,
+    };
+  }
+  if (report.ending === "stopped") {
+    return { title: `Stopped ${whereItStopped(report)}. Nothing was changed`, text: THE_DRAFT_IS_AS_IT_WAS };
   }
   const why = whyItStopped(report);
   return {

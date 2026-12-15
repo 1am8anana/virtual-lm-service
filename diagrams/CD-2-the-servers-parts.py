@@ -33,7 +33,7 @@ PROGRESS = [
     "offers “Explain this result”",
 ]
 TOOLS = [
-    "the 15 tools of UC-1",
+    "the 16 tools of UC-1",
     "turns a tool call into one operation",
     "turns the outcome into the tool's answer:",
     "  words for Claude, data for a view",
@@ -88,6 +88,7 @@ STEERING = [
     "chooses the ending, and the instruction",
     "  that the draft keeps",
     "after a restart, marks a cut-off run failed",
+    "stops a run at once when it is asked to",
 ]
 VALIDATION = [
     "tests an instruction on every challenge",
@@ -197,13 +198,14 @@ SERVER_BOTTOM = BAND5_BOTTOM + 22
 OUT_Y, OUT_H = SERVER_BOTTOM + 54, 58
 BOTTOM = OUT_Y + OUT_H
 
-d = ClassDiagram(width=int(SERVER_X + SERVER_W + 50), height=int(BOTTOM + 318))
+d = ClassDiagram(width=int(SERVER_X + SERVER_W + 50), height=int(BOTTOM + 332))
 
 d.text(40, 38, "CD-2  The server's parts", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "The parts the product is built from, what each one does, and "
        "which part calls which. UML class diagram. Accepted 2026-12-09, as "
-       "draft 2: a note names the fixed text the server hands out.",
+       "draft 2. Draft 3 of 2026-12-15: 16 tools, and a run can be stopped. "
+       "Not yet accepted.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- in the Claude desktop app --------------------------------------------
@@ -418,6 +420,8 @@ d.text(40, key_y + 182, [
     "What this diagram decided is in section 10.5 of v0.26.",
     "Draft 2 adds the last line of the notes, for the prompts that the "
     "user asked for on 2026-12-09 (v0.76).",
+    "Draft 3 counts the tool stop-steering and what the steering engine does "
+    "for it, which the user asked for on 2026-12-15 (v0.91).",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))

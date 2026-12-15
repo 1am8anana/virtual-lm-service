@@ -40,14 +40,14 @@ for step, gap in [
 
 BOTTOM = Y[19] + 50
 
-d = SequenceDiagram(width=int(D + HEAD_W / 2 + 60), height=int(BOTTOM + 274))
+d = SequenceDiagram(width=int(D + HEAD_W / 2 + 60), height=int(BOTTOM + 302))
 
 d.text(40, 38, "SD-08  Start and watch a steering run", size=19,
        anchor="start", weight="bold")
 d.text(40, 59, "How a steering run is started, how the progress view follows "
        "it, and how the teammate and Claude learn how it ended. "
-       "UML sequence diagram. Accepted 2026-12-08, as draft 2: "
-       "steps 6 and 9 say what the build needs them to carry.",
+       "UML sequence diagram. Accepted 2026-12-08, as draft 2. Draft 3 of "
+       "2026-12-15: a note on stopping a run. Not yet accepted.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- lifelines ------------------------------------------------------------
@@ -188,15 +188,20 @@ key_text(103, key_y + 62, [
     "Not drawn: what the run does (FC-3, SD-09). A steering call that fails "
     "a check in step 3 is answered with the refusal (SD-10). If the host "
     "opens the view all the same, the view shows the refusal.",
+    "A run can be stopped: the teammate asks in the chat, and Claude calls "
+    "stop-steering. The run ends at once as “Stopped”, and the view shows "
+    "that when it next asks (FC-3).",
 ])
 
-d.text(40, key_y + 182, [
+d.text(40, key_y + 196, [
     "Sources: requirements v0.34, sections 9.3, 9.4, 9.6, 9.7, 10.5, 10.6, "
     "11.3 to 11.5, the build kit's flows.md (flows A5, B and J), "
     "build-reference.md and views-from-mockup.md, and diagrams DFD-2.6, "
     "FC-1, FC-3, CD-2, ER-1 and SD-01.",
     "What this diagram decided is in sections 9.4, 10.5, 11.4 and 11.5 of v0.35. "
     "Draft 2 follows sections 9.8 and 10.7 of v0.66.",
+    "Draft 3 adds the note on stop-steering, which the user asked for on "
+    "2026-12-15 (v0.91).",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))

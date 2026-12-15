@@ -12,9 +12,11 @@ NOTHING_TO_DO = "nothing_to_do"
 ALL_PASSED = "all_passed"
 ROUND_LIMIT_REACHED = "round_limit_reached"
 NO_IMPROVEMENT = "no_improvement"
+STOPPED = "stopped"
 FAILED = "failed"
 
 THE_SERVER_RESTARTED = "The server restarted while the run was going."
+THE_RUN_WAS_STOPPED = "The steering run was stopped."
 
 
 class SteeringEngine:
@@ -23,13 +25,22 @@ class SteeringEngine:
         self.validation = validation
         self.trainer = trainer
         self.turn = asyncio.Lock()
-        self.going: set[asyncio.Task] = set()
+        self.going: dict[int, asyncio.Task] = {}
+        self.asked_to_stop: set[int] = set()
 
     def start(self, run_id: int) -> asyncio.Task:
         task = asyncio.create_task(self.carry(run_id))
-        self.going.add(task)
-        task.add_done_callback(self.going.discard)
+        self.going[run_id] = task
+        task.add_done_callback(lambda done: self.going.pop(run_id, None))
         return task
+
+    async def stop(self, run_id: int) -> None:
+        task = self.going.get(run_id)
+        if task is None:
+            return
+        self.asked_to_stop.add(run_id)
+        task.cancel()
+        await asyncio.wait([task])
 
     def after_a_restart(self) -> int:
         cut_off = self.store.read_runs_that_have_not_ended()
@@ -38,13 +49,39 @@ class SteeringEngine:
         return len(cut_off)
 
     async def carry(self, run_id: int) -> None:
-        async with self.turn:
-            run = self.store.read_run(run_id)
-            try:
-                await self.run(run)
-            except Exception as error:
-                log.exception("steering run %s broke", run_id)
-                self.fail(run, f"The run broke inside the server: {error}")
+        try:
+            async with self.turn:
+                run = self.store.read_run(run_id)
+                try:
+                    await self.run(run)
+                except Exception as error:
+                    log.exception("steering run %s broke", run_id)
+                    self.fail(run, f"The run broke inside the server: {error}")
+        except asyncio.CancelledError:
+            if run_id not in self.asked_to_stop:
+                raise
+            self.asked_to_stop.discard(run_id)
+            self.end_a_stopped_run(self.store.read_run(run_id))
+
+    def end_a_stopped_run(self, run: dict) -> None:
+        log.info("steering run %s of %s was stopped", run["id"], run["service_name"])
+        self.store.stop_validations_of_run(run["id"], THE_RUN_WAS_STOPPED)
+        self.end(run, STOPPED, kept_round=self.best_finished_round(run["id"]))
+
+    def best_finished_round(self, run_id: int) -> int | None:
+        best_round = None
+        most_passed = -1
+        baseline = self.store.read_validation(validation.BASELINE_OF_RUN, run_id)
+        if baseline is not None and baseline["state"] == "finished":
+            most_passed = baseline["digest"]["passed"]
+        for one in self.store.read_rounds(run_id):
+            its_validation = self.store.read_validation(validation.VALIDATION_OF_ROUND, one["id"])
+            if its_validation is None or its_validation["state"] != "finished":
+                continue
+            if its_validation["digest"]["passed"] > most_passed:
+                best_round = one["number"]
+                most_passed = its_validation["digest"]["passed"]
+        return best_round
 
     async def run(self, run: dict) -> None:
         name = run["service_name"]

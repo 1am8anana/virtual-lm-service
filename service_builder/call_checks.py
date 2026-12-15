@@ -19,6 +19,7 @@ READS = {
     "read-steering-report",
 }
 USES = {"call-service"}
+NEED_ONLY_THAT_THE_SERVICE_EXISTS = READS | {"stop-steering"}
 SPEC_CALLS = {"write-spec", "save-schema"}
 
 STATUS_NEEDED = {
@@ -343,7 +344,7 @@ class CallChecks:
             if refusal is not None:
                 return refusal
             return check_what_a_spec_call_carries(call, None, carried, 0)
-        if call in READS:
+        if call in NEED_ONLY_THAT_THE_SERVICE_EXISTS:
             return None
         taken = {listed["name"] for listed in self.store.list_services()}
         refusal = check_status(call, service, taken)

@@ -4,6 +4,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 SCHEMA = Path(__file__).parent / "schema.sql"
+A_RUN_MAY_END_AS_STOPPED = Path(__file__).parent / "a_run_may_end_as_stopped.sql"
 
 
 def now() -> str:
@@ -18,6 +19,12 @@ class Store:
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA foreign_keys = ON")
         self.db.executescript(SCHEMA.read_text())
+        self.let_a_run_end_as_stopped()
+
+    def let_a_run_end_as_stopped(self) -> None:
+        made_with = self.db.execute("SELECT sql FROM sqlite_master WHERE name = 'steering_run'").fetchone()["sql"]
+        if "'stopped'" not in made_with:
+            self.db.executescript(A_RUN_MAY_END_AS_STOPPED.read_text())
 
     def list_services(self) -> list[dict]:
         rows = self.db.execute("SELECT name, status, description FROM service ORDER BY name")
@@ -221,6 +228,14 @@ class Store:
             self.db.execute(
                 "UPDATE validation SET state = 'stopped', stopped_because = ? WHERE id = ?",
                 (because, validation_id),
+            )
+
+    def stop_validations_of_run(self, run_id: int, because: str) -> None:
+        with self.db:
+            self.db.execute(
+                "UPDATE validation SET state = 'stopped', stopped_because = ? WHERE state = 'running' "
+                "AND (baseline_of_run = ? OR validation_of_round IN (SELECT id FROM round WHERE run_id = ?))",
+                (because, run_id, run_id),
             )
 
     def stop_running_validations(self, because: str) -> int:

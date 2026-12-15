@@ -39,9 +39,9 @@ async def propose(client, **changes) -> dict:
     return result.structured_content
 
 
-async def test_the_server_has_eighteen_tools(client):
+async def test_the_server_has_nineteen_tools(client):
     tools = (await client.list_tools()).tools
-    assert len(tools) == 18
+    assert len(tools) == 19
 
 
 async def test_five_tools_point_at_their_view(client):

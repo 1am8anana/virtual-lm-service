@@ -100,7 +100,7 @@ async def test_flow_a_from_an_idea_to_a_released_service(operations, worker, cla
     a_round(worker, claude, "Round 3.", [True, True, True, True, True])
     started = operations.steering(NAME, "exact_match", 3, None)
     assert started["state"] == "waiting"
-    await asyncio.gather(*operations.steering_engine.going)
+    await asyncio.gather(*operations.steering_engine.going.values())
 
     run = operations.read_steering_report(NAME, None)
     assert run["ending"] == "all_passed"

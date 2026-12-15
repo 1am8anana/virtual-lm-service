@@ -291,6 +291,16 @@ class Operations:
         self.steering_engine.start(run_id)
         return steering_report.the_run(self.store, self.store.read_run(run_id))
 
+    async def stop_steering(self, name: str) -> dict | Refusal:
+        refusal = self.checks.check("stop-steering", name)
+        if refusal is not None:
+            return refusal
+        run = self.store.read_steering_run(name)
+        if run is None:
+            return {"name": name, "state": steering_report.NO_STEERING_RUN}
+        await self.steering_engine.stop(run["id"])
+        return steering_report.the_run(self.store, self.store.read_run(run["id"]))
+
     def poll_steering(self, run_id: int, name: str) -> dict:
         run = self.store.read_run(run_id)
         if run is None:

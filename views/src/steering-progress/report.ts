@@ -2,7 +2,7 @@ export type Count = { passed: number; total: number };
 
 export type RoundCount = { number: number; step: number; passed: number | null; total: number | null };
 
-export type Ending = "nothing_to_do" | "all_passed" | "round_limit_reached" | "no_improvement" | "failed";
+export type Ending = "nothing_to_do" | "all_passed" | "round_limit_reached" | "no_improvement" | "stopped" | "failed";
 
 export type Phase =
   | "waiting"
@@ -87,12 +87,14 @@ export function roundToShow(report: Report): number | null {
 }
 
 export function theBaselineIsKept(report: Report): boolean {
-  return report.ending === "no_improvement" && report.baseline !== null;
+  const noRoundWasKept = report.ending === "no_improvement" || (report.ending === "stopped" && report.kept_round === null);
+  return noRoundWasKept && report.baseline !== null;
 }
 
 export function roundsThatTie(report: Report): number[] {
   const finished = finishedRounds(report);
-  if (report.ending === "round_limit_reached" && report.kept_round !== null) {
+  const theBestRoundWasKept = report.ending === "round_limit_reached" || report.ending === "stopped";
+  if (theBestRoundWasKept && report.kept_round !== null) {
     const kept = finished.find((round) => round.number === report.kept_round);
     return finished.filter((round) => round.number !== report.kept_round && round.passed === kept?.passed).map((round) => round.number);
   }

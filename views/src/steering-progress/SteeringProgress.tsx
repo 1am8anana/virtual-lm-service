@@ -14,6 +14,7 @@ const ENDING_TONE: Record<Ending, Tone> = {
   nothing_to_do: "success",
   round_limit_reached: "warning",
   no_improvement: "warning",
+  stopped: "warning",
   failed: "danger",
 };
 
@@ -22,6 +23,7 @@ const OUTCOME_BOX: Record<Ending, { kind: "success" | "warning" | "refused"; ico
   nothing_to_do: { kind: "success", icon: "check-circle" },
   round_limit_reached: { kind: "warning", icon: "warning" },
   no_improvement: { kind: "warning", icon: "warning" },
+  stopped: { kind: "warning", icon: "warning" },
   failed: { kind: "refused", icon: "problem-large" },
 };
 
@@ -90,7 +92,7 @@ function Outcome({ report, ending }: { report: Report; ending: Ending }) {
 }
 
 function resultsTitle(report: Report): string {
-  if (report.ending === "failed") return words.RESULTS_BEFORE_IT_STOPPED;
+  if (report.ending === "failed" || report.ending === "stopped") return words.RESULTS_BEFORE_IT_STOPPED;
   return report.state === "ended" ? words.RESULTS : words.RESULTS_SO_FAR;
 }
 

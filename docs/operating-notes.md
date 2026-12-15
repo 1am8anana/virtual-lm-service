@@ -112,17 +112,21 @@ A change to `service_builder/schema.sql` does not change a table that already ex
 
 ## Stop a steering run
 
-The product has no button and no tool that stops a steering run. A run ends by itself, when every challenge passes or at its round limit. To stop one before that, restart the server's container:
+Ask Claude in the Claude desktop app to stop the run. Claude calls the tool `stop-steering`, and the run ends at once as "Stopped".
+
+- The draft keeps the instruction of the best finished round, if one passed more challenges than the instruction the draft had before the run. Otherwise the draft gets that earlier instruction back.
+- The call that is going is cut, and a round that is not finished does not count.
+- Every finished round stays in the steering report, with its instruction, until a newer run starts on that service.
+- A stopped run cannot be taken up again. A new run starts from round 1, and tests the baseline again.
+- A call of the trainer that is cut this way is not in the log, and the Claude API may still bill what it had read and written by then.
+
+A restart of the server's container also ends a run, but as "Failed", and it does not keep the best round. Use it only when the server no longer answers:
 
 ```bash
 docker compose restart server
 ```
 
-- The run ends as "Failed", with the reason "The server restarted while the run was going."
-- The draft gets back the instruction it had before the run. The best round is not kept.
-- The rounds that finished stay in the steering report, with their instructions, until a newer run starts on that service. To keep one, ask Claude in the Claude desktop app to read that round from the steering report and to write its instruction onto the draft. Do this before the next run.
-- A validation that a teammate has running at that moment stops too.
-- A call of the trainer that is cut this way is not in the log, and the Claude API may still bill what it had read and written by then.
+A restart also stops a validation that a teammate has running at that moment.
 
 ## Test the views end to end
 
@@ -265,6 +269,8 @@ This copies the database safely while the server runs, into `data/backups/`, und
 ```
 
 To go back to a backup: stop the server, copy the backup over `data/service-builder.db`, and start the server.
+
+Since requirements v0.91 a run can end as "Stopped". A database from before that allows only the five older endings, so the server changes the table `steering_run` once, at its first start with that version, and keeps every row. On the internal server this was done on 2026-12-15, with the backup `data/backups/service-builder-20261215-190222.db` made just before it.
 
 ## What the Claude API has cost
 

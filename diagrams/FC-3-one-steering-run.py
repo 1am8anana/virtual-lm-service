@@ -1,7 +1,7 @@
 """FC-3: one prompt-steering run.
 
 What happens from the moment steering has answered "started" until the run
-ends in one of its five ways.
+ends in one of its six ways.
 Flowchart. Run this file to write the SVG beside it.
 Sources: requirements v0.23, sections 8.3 to 8.5, 9.1 to 9.6 and 11.6,
 views-from-mockup.md for the names of the steps and of the endings, and
@@ -55,15 +55,17 @@ JOG = F2_BOTTOM + 30           # the line from frame 2 to the last check
 H = JOG + 36 + DH / 2          # the last check and its two endings
 
 FAIL_X, FAIL_W = FRAME_X, 820  # the frame for a run that fails
-FAIL_TOP, FAIL_BOTTOM = H - 78, H + 62
+STOP_GAP = 104                 # from the run that fails to the run that is stopped
+FAIL_TOP, FAIL_BOTTOM = H - 78, H + 62 + STOP_GAP
 
-d = Flowchart(width=int(FRAME_X + FRAME_W + 50), height=int(FAIL_BOTTOM + 262))
+d = Flowchart(width=int(FRAME_X + FRAME_W + 50), height=int(FAIL_BOTTOM + 304))
 
 d.text(40, 38, "FC-3  One prompt-steering run", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "What happens from the moment steering has answered “started” "
-       "until the run ends in one of its five ways. Flowchart. "
-       "Accepted 2026-12-03.",
+       "until the run ends in one of its six ways. Flowchart. "
+       "Accepted 2026-12-03. Draft 2 of 2026-12-15: a run can be stopped. "
+       "Not yet accepted.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- symbols --------------------------------------------------------------
@@ -137,6 +139,14 @@ d.step(CAUSE_X, FAIL_Y, CAUSE_W, 64,
 d.ending(FAILED_X, FAIL_Y, SW, EH, "Failed",
          "the draft gets back the\ninstruction it had before", fill=GREY)
 
+# A run that is stopped
+STOP_Y = FAIL_Y + STOP_GAP
+d.step(CAUSE_X, STOP_Y, CAUSE_W, 64,
+       "A teammate asks Claude to stop the run,\n"
+       "and Claude calls stop-steering")
+d.ending(FAILED_X, STOP_Y, SW, EH, "Stopped",
+         "the best finished round is kept,\nor else the instruction from before")
+
 # ---- the note -------------------------------------------------------------
 
 NOTE_LINES = [
@@ -197,8 +207,9 @@ d.flow([(col(6), E + half_h), (col(6), JOG), (col(5), JOG),
 d.flow([(col(5) - half_w, H), (col(4) + half_w, H)], "No")
 d.flow([(col(5) + half_w, H), (col(6) - half_w, H)], "Yes")
 
-# A run that fails
+# A run that fails, and a run that is stopped
 d.flow([(CAUSE_X + CAUSE_W / 2, FAIL_Y), (FAILED_X - half_w, FAIL_Y)])
+d.flow([(CAUSE_X + CAUSE_W / 2, STOP_Y), (FAILED_X - half_w, STOP_Y)])
 
 # ---- key ------------------------------------------------------------------
 
@@ -214,7 +225,7 @@ def key_text(x, y, lines):
 
 d.terminator(131, key_y + 8, 56, 26, "")
 key_text(170, key_y + 4, ["The start of the run, or one of",
-                          "its five endings. Grey: it failed"])
+                          "its six endings. Grey: it failed"])
 
 d.raw(f'<rect x="392" y="{key_y - 6}" width="52" height="28" fill="#FFFFFF" '
       f'stroke="{INK}" stroke-width="1.4"/>')
@@ -235,7 +246,7 @@ d.flow([(1220, key_y + 8), (1272, key_y + 8)])
 key_text(1284, key_y + 4, ["The next step,", "or the ending"])
 
 key_text(103, key_y + 62, [
-    "The names of the five endings and of the five steps are the ones the "
+    "The names of the six endings and of the five steps are the ones the "
     "progress view shows. Every step writes its part to the steering report "
     "as soon as it is done, and the view reads that report.",
     "A call to the trainer is tried twice at most. A usable answer has ended "
@@ -246,14 +257,23 @@ key_text(103, key_y + 62, [
     "The best instruction is the one that passed the most challenges, "
     "counting the baseline. A review standard that the trainer wrote stays "
     "saved in every ending. Every instruction of the run stays in the report.",
+    "A run that is stopped ends at once: the call that is going is cut, and "
+    "a round that is not finished does not count. The best finished round is "
+    "chosen as for “Round limit reached”. A run that waits its turn can be "
+    "stopped too.",
+    "A stop keeps a round only if it passed more challenges than the "
+    "baseline. Otherwise the draft gets back the instruction it had before, "
+    "as in “No improvement”.",
     "Not drawn: the states Loading and Replaced, which belong to the view "
     "and not to the run.",
 ])
 
-d.text(40, key_y + 154,
-       "Sources: requirements v0.23, sections 8.3 to 8.5, 9.1 to 9.6, 11.6, "
-       "views-from-mockup.md, and diagrams DFD-2.6 and FC-2. What this "
-       "diagram decided is in sections 9.3, 9.4 and 9.7 of v0.24.",
-       size=11.5, anchor="start", fill="#444444")
+d.text(40, key_y + 182, [
+    "Sources: requirements v0.23, sections 8.3 to 8.5, 9.1 to 9.6, 11.6, "
+    "views-from-mockup.md, and diagrams DFD-2.6 and FC-2. What this "
+    "diagram decided is in sections 9.3, 9.4 and 9.7 of v0.24.",
+    "Draft 2 adds the ending “Stopped”, which the user asked for on "
+    "2026-12-15 (v0.91).",
+], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))

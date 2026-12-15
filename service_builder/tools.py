@@ -187,15 +187,28 @@ STEERING = (
     "The draft needs challenges. One steering run goes at a time on the whole server, so a run may wait its turn. "
     "While the run goes, the service can only be read and used. "
     "A run takes minutes and costs Claude API calls. Read how it is going, and how it ended, with read-steering-report. "
+    "A run that the user no longer wants can be stopped with stop-steering. "
     "When the run has ended, the view tells you so in the background. "
     "Its button, Explain this result, posts that question into the chat: "
     "read the report then, and explain the result in plain words."
 )
 
+STOP_STEERING = (
+    "Stops the prompt-steering run that is going on a draft, or that waits its turn. Call it when the user asks to stop the run. "
+    "The run ends at once, with the ending stopped: the call that is going is cut, and a round that is not finished does not count. "
+    "The draft keeps the instruction of the best finished round, if one passed more challenges than the instruction "
+    "the draft had before the run. Otherwise the draft gets that earlier instruction back, and kept_round is null. "
+    "A stopped run cannot be taken up again: a new run starts from round 1. "
+    "The answer is the state of the run, as read-steering-report gives it without round. "
+    "Every finished round stays in the steering report, with its instruction. "
+    "When no run is going on the service, nothing is changed, and the answer says how its last run ended."
+)
+
 READ_STEERING_REPORT = (
     "Reads the steering report of one service, which is its latest prompt-steering run. "
     "Without round: the state of the run (waiting, running or ended), what it is doing now, "
-    "the ending (nothing_to_do, all_passed, round_limit_reached, no_improvement or failed), why it failed if it did, "
+    "the ending (nothing_to_do, all_passed, round_limit_reached, no_improvement, stopped or failed), "
+    "why it failed if it did, "
     "the round limit, the pass count of the baseline and of each round, the best round, the round whose instruction "
     "the draft kept, and the knowledge and the review standard used. A kept_round of null means the draft has "
     "the instruction it had before the run. "
@@ -472,6 +485,10 @@ def register_tools(mcp: MCPServer, operations: Operations) -> None:
         ] = None,
     ) -> CallToolResult:
         return answer("read-steering-report", operations.read_steering_report(name, round))
+
+    @mcp.tool(name="stop-steering", description=STOP_STEERING, annotations=CHANGES_THINGS)
+    async def stop_steering(name: ServiceName) -> CallToolResult:
+        return answer("stop-steering", await operations.stop_steering(name))
 
     @mcp.tool(name="call-service", description=CALL_SERVICE, annotations=ONLY_READS)
     async def call_service(

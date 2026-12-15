@@ -5,10 +5,10 @@ import pytest
 
 from service_builder import claude_api_client, worker_client
 from service_builder.claude_api_client import ClaudeReply
-from service_builder.refusal import RUN_IS_GOING, SERVICE_LACKS_SOMETHING, STATUS_DOES_NOT_ALLOW
+from service_builder.refusal import NO_SUCH_SERVICE, RUN_IS_GOING, SERVICE_LACKS_SOMETHING, STATUS_DOES_NOT_ALLOW
 from service_builder.worker_client import WorkerReply
-from tests.conftest import DRAFT, RELEASED
-from tests.stand_ins import answered, diagnosed, review, reviewed, wrote
+from tests.conftest import DRAFT, RELEASED, build_operations
+from tests.stand_ins import StandInClaude, answered, diagnosed, review, reviewed, wrote
 
 pytestmark = pytest.mark.anyio
 
@@ -47,7 +47,7 @@ def ready(operations, challenges: int = 3, instruction: str | None = START) -> s
 
 
 async def finish(operations) -> None:
-    await asyncio.gather(*operations.steering_engine.going)
+    await asyncio.gather(*operations.steering_engine.going.values())
 
 
 async def until_the_worker_holds(worker) -> None:
@@ -403,7 +403,7 @@ async def test_a_restart_fails_a_run_that_was_going_and_gives_the_draft_its_inst
     worker.hold_after(3)
     operations.steering(name, "exact_match", 3, None)
     await until_the_worker_holds(worker)
-    for task in list(operations.steering_engine.going):
+    for task in list(operations.steering_engine.going.values()):
         task.cancel()
     await asyncio.sleep(0.01)
     assert instruction_of(operations, name) == ("Round 1.", "steering")
@@ -445,3 +445,139 @@ async def test_the_report_of_a_round_has_its_instruction_its_results_and_its_dia
 
 def test_a_service_that_was_never_steered_says_so(operations):
     assert operations.read_steering_report(DRAFT, None) == {"name": DRAFT, "state": "no_steering_run"}
+
+
+class ClaudeThatNeverAnswers(StandInClaude):
+    def __init__(self):
+        super().__init__()
+        self.was_asked = asyncio.Event()
+
+    async def ask(self, role, model, rules, given, answer_schema, limits):
+        self.was_asked.set()
+        await asyncio.Event().wait()
+
+
+async def test_a_run_that_is_stopped_ends_at_once_and_keeps_the_best_finished_round(operations, worker, claude, store):
+    name = ready(operations)
+    worker_answers(worker, [True, False, False])
+    a_round(worker, claude, "Round 1.", [True, True, False])
+    claude.will_reply(wrote("instruction", "Round 2."))
+    worker_answers(worker, [True, True, True])
+    worker.hold_after(6)
+    operations.steering(name, "exact_match", 3, None)
+    await until_the_worker_holds(worker)
+    assert instruction_of(operations, name) == ("Round 2.", "steering")
+
+    report = await operations.stop_steering(name)
+
+    assert report["state"] == "ended"
+    assert report["ending"] == "stopped"
+    assert report["kept_round"] == 1
+    assert [(one["number"], one["passed"]) for one in report["rounds"]] == [(1, 2), (2, None)]
+    assert instruction_of(operations, name) == ("Round 1.", "steering")
+    assert store.db.execute("SELECT COUNT(*) FROM validation WHERE state = 'running'").fetchone()[0] == 0
+    assert store.run_going(name) is False
+    assert operations.read_steering_report(name, 1)["instruction"] == "Round 1."
+
+
+async def test_a_stop_before_a_round_did_better_than_the_baseline_gives_the_draft_its_instruction_back(
+    operations, worker, claude
+):
+    name = ready(operations)
+    worker_answers(worker, [True, False, False])
+    claude.will_reply(wrote("instruction", "Round 1."))
+    worker_answers(worker, [True, True, True])
+    worker.hold_after(3)
+    operations.steering(name, "exact_match", 3, None)
+    await until_the_worker_holds(worker)
+
+    report = await operations.stop_steering(name)
+
+    assert report["ending"] == "stopped"
+    assert report["kept_round"] is None
+    assert instruction_of(operations, name) == (START, "user")
+
+
+async def test_a_stop_cuts_the_call_of_the_trainer_that_is_going(store, worker):
+    claude = ClaudeThatNeverAnswers()
+    operations = build_operations(store, worker, claude)
+    name = ready(operations)
+    worker_answers(worker, [True, False, False])
+    operations.steering(name, "exact_match", 3, None)
+    await claude.was_asked.wait()
+
+    report = await operations.stop_steering(name)
+
+    assert report["ending"] == "stopped"
+    assert report["baseline"] == {"passed": 1, "total": 3}
+    assert [(one["number"], one["passed"]) for one in report["rounds"]] == [(1, None)]
+    assert instruction_of(operations, name) == (START, "user")
+
+
+async def test_a_run_that_waits_its_turn_can_be_stopped_and_the_run_before_it_goes_on(operations, worker, claude):
+    first = ready(operations)
+    operations.write_instruction(TRIAGE, "Classify.")
+    operations.import_challenges(
+        TRIAGE,
+        [
+            {
+                "input": {"subject": "a", "body": "b"},
+                "expected_output": {"category": "billing", "priority": "low", "needs_human": False},
+            }
+        ],
+    )
+    worker_answers(worker, [True, True, True])
+    worker.hold_every_answer()
+    operations.steering(first, "exact_match", 3, None)
+    operations.steering(TRIAGE, "exact_match", 3, None)
+    await until_the_worker_holds(worker)
+
+    report = await operations.stop_steering(TRIAGE)
+
+    assert report["state"] == "ended"
+    assert report["ending"] == "stopped"
+    assert report["rounds"] == []
+    assert instruction_of(operations, TRIAGE) == ("Classify.", "user")
+    assert operations.read_steering_report(first, None)["state"] == "running"
+
+    worker.let_the_answers_go()
+    await finish(operations)
+
+    assert operations.read_steering_report(first, None)["ending"] == "nothing_to_do"
+    assert operations.read_steering_report(TRIAGE, None)["ending"] == "stopped"
+
+
+async def test_stop_steering_changes_nothing_when_no_run_is_going(operations, worker, claude):
+    name = ready(operations)
+    assert await operations.stop_steering(name) == {"name": name, "state": "no_steering_run"}
+    worker_answers(worker, [True, True, True])
+    await steer(operations, name)
+
+    report = await operations.stop_steering(name)
+
+    assert report["ending"] == "nothing_to_do"
+    assert instruction_of(operations, name) == (START, "user")
+
+
+async def test_stop_steering_needs_a_service_that_exists(operations):
+    refusal = await operations.stop_steering("no-such-task@helpdesk.1.0")
+    assert refusal.check == NO_SUCH_SERVICE
+
+
+async def test_after_a_stop_a_new_run_starts_from_round_1(operations, worker, claude):
+    name = ready(operations)
+    worker_answers(worker, [True, False, False])
+    claude.will_reply(wrote("instruction", "Round 1."))
+    worker.hold_after(3)
+    operations.steering(name, "exact_match", 3, None)
+    await until_the_worker_holds(worker)
+    await operations.stop_steering(name)
+    worker.let_the_answers_go()
+
+    worker_answers(worker, [True, False, False])
+    a_round(worker, claude, "Again, round 1.", [True, True, True])
+    report = await steer(operations, name)
+
+    assert report["ending"] == "all_passed"
+    assert report["kept_round"] == 1
+    assert instruction_of(operations, name) == ("Again, round 1.", "steering")

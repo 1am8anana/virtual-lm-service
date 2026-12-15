@@ -80,7 +80,7 @@ RUN = [
     ("PK", "id", "number"),
     ("FK", "service_name", "its service. One run for each"),
     ("", "state", "waiting, running or ended"),
-    ("", "ending", "one of the five, or none"),
+    ("", "ending", "one of the six, or none"),
     ("", "failed_because", "text, or none"),
     ("", "pass_criteria", "exact match or review"),
     ("", "round_limit", "number"),
@@ -130,13 +130,14 @@ ROW_3 = validation_bottom + 96
 BOTTOM = ROW_3 + table_height(RESULT)
 NOTES = BOTTOM + 52
 
-d = ERDiagram(width=int(right(3) + 60), height=int(NOTES + 204 + 240))
+d = ERDiagram(width=int(right(3) + 60), height=int(NOTES + 204 + 254))
 
 d.text(40, 38, "ER-1  The data model", size=19, anchor="start", weight="bold")
 d.text(40, 59, "The tables behind the domain classes of CD-1, their keys, how "
        "their rows belong together, and what is removed when. "
        "Entity-relationship diagram, crow's foot notation. "
-       "Accepted 2026-12-04, as draft 3.",
+       "Accepted 2026-12-04, as draft 3. Draft 4 of 2026-12-15: a sixth "
+       "ending, “Stopped”. Not yet accepted.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- tables ---------------------------------------------------------------
@@ -283,7 +284,7 @@ key_text(103, key_y + 62, [
     "exactly one service.",
     "A JSON column holds a value that is always read and written in one "
     "piece: a schema, a challenge's input, an answer, a digest. The six "
-    "reasons and the five endings are the ones of CD-1.",
+    "reasons and the six endings are the ones of CD-1.",
     "The database is SQLite, in one file on the server. Only the Store of "
     "CD-2 touches it, so another database can take its place later without "
     "a change to the other parts.",
@@ -300,6 +301,8 @@ d.text(40, key_y + 140, [
     "of v0.27. Draft 2 lets a round's instruction be none until the trainer "
     "has written it, as SD-09 needs (v0.46). Draft 3 adds failed_because and "
     "starting_written_by to steering_run (v0.52).",
+    "Draft 4 counts six endings, for the stop that the user asked for on "
+    "2026-12-15 (v0.91).",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))

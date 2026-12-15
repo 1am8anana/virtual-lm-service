@@ -30,7 +30,7 @@ INSTRUCTIONS = (
     "The user can give them as a file of any kind, or as text in the chat. "
     "Fourth, validate tests the instruction on the challenges. "
     "Fifth, steering has the trainer write a better instruction, "
-    "when challenges fail or the draft has no instruction yet. "
+    "when challenges fail or the draft has no instruction yet. stop-steering stops a run that the user no longer wants. "
     "Sixth, call-service tries the service on one request, and service-transition releases it. "
     "This order is a guide. Take each step when the user asks for it, and then say what the next step could be. "
     "The user can also call a service over plain HTTP, with cURL or Postman on their own computer: "

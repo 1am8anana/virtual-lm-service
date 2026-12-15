@@ -115,6 +115,12 @@ const FAILED: Report = {
   rounds_used: 2,
   failed_because: "The worker could not be reached. Connection refused",
 };
+const STOPPED: Report = {
+  ...ended(WITH_BASELINE, "stopped", [3, 4], { best_round: 2, kept_round: 2 }),
+  rounds: rounds([3, 4, null], 5, 1),
+  rounds_used: 3,
+};
+const STOPPED_EARLY: Report = { ...ended(WITH_BASELINE, "stopped", []), rounds: rounds([null], 5, 3), rounds_used: 1 };
 const WAITING: Report = { ...TRIAGE, state: "waiting", now: { phase: "waiting", ...NOT_GOING } };
 
 const NO_SUCH_SERVICE: Refused = {
@@ -176,5 +182,7 @@ export const STEERING_STATES: SteeringState[] = [
     drawn: false,
     polls: [{ name: RUNNING_SMALL.name, run_id: RUNNING_SMALL.run_id, state: "replaced", replaced_because: "the_challenges_changed" }],
   }),
+  shown("stopped", "Not drawn: stopped, and the best finished round is kept", STOPPED, {}, { drawn: false }),
+  shown("stopped-early", "Not drawn: stopped before a round had finished", STOPPED_EARLY, {}, { drawn: false }),
   shown("not-started", "Not drawn, and open: steering itself is refused", null, {}, { drawn: false, answer: NO_SUCH_SERVICE }),
 ];
