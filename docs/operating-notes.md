@@ -112,7 +112,7 @@ A change to `service_builder/schema.sql` does not change a table that already ex
 
 ## Test the views end to end
 
-`views/README.md` says how. In short: start the rig, run the test, stop the rig. One run starts a real prompt-steering run, which costs about 17 cents on the Claude API, and makes services whose names start with `e2e-`, which it deletes at the end. Do not run it while a teammate has a run going: one steering run goes at a time on the whole server.
+`views/README.md` says how. In short: start the rig, run the test, stop the rig. One run starts a real prompt-steering run, which cost about 17 cents on the Claude API with `claude-opus-5-5` and about 25 cents with `claude-fable-5-2`, and makes services whose names start with `e2e-`, which it deletes at the end. Do not run it while a teammate has a run going: one steering run goes at a time on the whole server.
 
 ```bash
 views/dev/e2e/rig.sh start

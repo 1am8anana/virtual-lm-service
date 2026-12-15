@@ -82,7 +82,7 @@ The MCP Apps SDK has a small host of its own, `basic-host`. It calls a tool on a
 - `write-spec` opens the schema UI. The script types in it, proposes again, and presses Save schema. It checks what the server stored, what the view posted, and what it told the host for the model.
 - `steering` opens the steering progress view on a real run. The script follows it to the end, compares it with the steering report, and presses "Explain this result".
 
-One run costs about 10 cents on the Claude API and takes a few minutes. It makes two services whose names start with `e2e-` and deletes them at the end.
+One run costs about 10 to 25 cents on the Claude API, by the model of the trainer, and takes a few minutes. It makes two services whose names start with `e2e-` and deletes them at the end.
 
 The rig is three things inside one container network, so nothing is open on the machine: the browser, the reference host, and a pass-through to the server that adds the headers a browser page needs. Start it before the script, and stop it afterwards. The first start fetches and builds the reference host into `.tools/`.
 
