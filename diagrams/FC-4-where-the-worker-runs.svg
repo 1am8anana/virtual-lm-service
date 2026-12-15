@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1205" height="1450" viewBox="0 0 1205 1450" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
+<rect width="1205" height="1450" fill="#FFFFFF"/>
+<text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">FC-4  Where the worker runs</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">How the worker's keeper chooses between the graphics card and the processor, and when it moves the worker. Flowchart. Draft 1 of 2026-12-15. Not yet accepted.</text>
+<rect x="410.0" y="93.0" width="300" height="74" rx="37.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="560" y="126.625" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">The worker's container starts,</text>
+<text x="560" y="142.825" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">and with it the keeper</text>
+<polygon points="560,235.0 695.0,300 560,365.0 425.0,300" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="560" y="296.625" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Is a graphics card</text>
+<text x="560" y="312.825" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">in reach, and is it free?</text>
+<rect x="435.0" y="440.0" width="250" height="60" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="560" y="466.625" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Start llama-cpp</text>
+<text x="560" y="482.825" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">on the graphics card</text>
+<rect x="795.0" y="440.0" width="250" height="60" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="920" y="466.625" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Start llama-cpp</text>
+<text x="920" y="482.825" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">on the processor</text>
+<rect x="435.0" y="570.0" width="250" height="60" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="560" y="596.625" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">The worker runs.</text>
+<text x="560" y="612.825" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Wait 15 seconds</text>
+<polygon points="560,705.0 695.0,770 560,835.0 425.0,770" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="560" y="758.525" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Does the first check</text>
+<text x="560" y="774.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">now name another place</text>
+<text x="560" y="790.925" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">than the worker's own?</text>
+<polygon points="560,895.0 695.0,960 560,1025.0 425.0,960" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="560" y="948.525" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Has the worker had</text>
+<text x="560" y="964.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">no call for</text>
+<text x="560" y="980.925" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">ten minutes?</text>
+<rect x="435.0" y="1090.0" width="250" height="60" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="560" y="1124.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111">Stop llama-cpp</text>
+<rect x="35.0" y="232.0" width="330" height="136" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="49.0" y="256.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">In reach, and free</text>
+<text x="49.0" y="276.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">In reach: Docker handed the card to the</text>
+<text x="65.0" y="292.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">worker's container. On a machine without</text>
+<text x="65.0" y="308.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">a card, the answer is no.</text>
+<text x="49.0" y="324.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Free: other applications hold less than</text>
+<text x="65.0" y="340.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">100 MB of the card's memory. What the</text>
+<text x="65.0" y="356.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">worker itself holds there does not count.</text>
+<line x1="365.0" y1="300" x2="425.0" y2="300" stroke="#777777" stroke-width="1.3" stroke-dasharray="2 4"/>
+<rect x="35.0" y="434.0" width="330" height="88" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="49.0" y="458.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">If llama-cpp does not start on the card</text>
+<text x="49.0" y="478.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The keeper starts it on the processor, and</text>
+<text x="65.0" y="494.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">does not try the card again until the</text>
+<text x="65.0" y="510.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">container is started again.</text>
+<line x1="365.0" y1="470" x2="435.0" y2="470" stroke="#777777" stroke-width="1.3" stroke-dasharray="2 4"/>
+<rect x="755.0" y="908.0" width="330" height="104" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="769.0" y="932.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Why only then</text>
+<text x="769.0" y="952.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A move stops llama-cpp and starts it again:</text>
+<text x="785.0" y="968.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">about 6 seconds with no worker. A call in</text>
+<text x="785.0" y="984.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">those seconds stops a validation and</text>
+<text x="785.0" y="1000.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">fails a steering run.</text>
+<line x1="695.0" y1="960" x2="755.0" y2="960" stroke="#777777" stroke-width="1.3" stroke-dasharray="2 4"/>
+<path d="M 560 167 L 560.0 225.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="560,235.0 555.5,224.0 564.5,224.0" fill="#111111"/>
+<path d="M 560 365.0 L 560.0 430.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="560,440.0 555.5,429.0 564.5,429.0" fill="#111111"/>
+<text x="569.0" y="406.875" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">Yes</text>
+<path d="M 695.0 300 L 912 300 Q 920 300 920 308 L 920.0 430.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="920,440.0 915.5,429.0 924.5,429.0" fill="#111111"/>
+<text x="807.5" y="293.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">No</text>
+<path d="M 560 500.0 L 560.0 560.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="560,570.0 555.5,559.0 564.5,559.0" fill="#111111"/>
+<path d="M 920 500.0 L 920 592 Q 920 600 912 600 L 695.0 600.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="685.0,600 696.0,595.5 696.0,604.5" fill="#111111"/>
+<path d="M 560 630.0 L 560.0 695.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="560,705.0 555.5,694.0 564.5,694.0" fill="#111111"/>
+<path d="M 560 835.0 L 560.0 885.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="560,895.0 555.5,884.0 564.5,884.0" fill="#111111"/>
+<text x="569.0" y="869.375" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">Yes</text>
+<path d="M 425.0 770 L 345.0 770.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="335.0,770 346.0,765.5 346.0,774.5" fill="#111111"/>
+<text x="380.0" y="763.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">No</text>
+<path d="M 560 1025.0 L 560.0 1080.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="560,1090.0 555.5,1079.0 564.5,1079.0" fill="#111111"/>
+<text x="569.0" y="1061.875" font-size="12.5" text-anchor="start" font-weight="normal" font-style="italic" fill="#111111">Yes</text>
+<path d="M 425.0 960 L 343.0 960 Q 335.0 960 335.0 952 L 335.0 608 Q 335.0 600 343.0 600 L 425.0 600.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="435.0,600 424.0,604.5 424.0,595.5" fill="#111111"/>
+<text x="380.0" y="953.0" font-size="12.5" text-anchor="middle" font-weight="normal" font-style="italic" fill="#111111">No</text>
+<path d="M 685.0 1120 L 1127.0 1120 Q 1135.0 1120 1135.0 1112 L 1135.0 209.0 Q 1135.0 201.0 1127.0 201.0 L 570.0 201.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="560,201.0 571.0,196.5 571.0,205.5" fill="#111111"/>
+<text x="1126.0" y="649.875" font-size="12.5" text-anchor="end" font-weight="normal" font-style="italic" fill="#111111">the worker moves:</text>
+<text x="1126.0" y="664.875" font-size="12.5" text-anchor="end" font-weight="normal" font-style="italic" fill="#111111">the first check</text>
+<text x="1126.0" y="679.875" font-size="12.5" text-anchor="end" font-weight="normal" font-style="italic" fill="#111111">chooses its place</text>
+<line x1="40" y1="1198" x2="1165" y2="1198" stroke="#BBBBBB" stroke-width="1"/>
+<text x="40" y="1226.0" font-size="12.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">Key</text>
+<rect x="103.0" y="1215.0" width="56" height="26" rx="13.0" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="131" y="1232.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="170" y="1224" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The start</text>
+<polygon points="290,1211.0 319.0,1228 290,1245.0 261.0,1228" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="290" y="1232.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="330" y="1224" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">A check, answered</text>
+<text x="330" y="1238" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">yes or no</text>
+<rect x="474.0" y="1214.0" width="52" height="28" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/>
+<text x="500" y="1232.725" font-size="13.5" text-anchor="middle" font-weight="normal" font-style="normal" fill="#111111"></text>
+<text x="538" y="1224" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">Something the</text>
+<text x="538" y="1238" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">keeper does</text>
+<rect x="680" y="1214" width="52" height="28" fill="#FFFFFF" stroke="#777777" stroke-width="1.1" stroke-dasharray="5 4"/>
+<text x="744" y="1224" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">What a check or</text>
+<text x="744" y="1238" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">a step needs said</text>
+<path d="M 920 1228 L 962.0 1228.0" fill="none" stroke="#111111" stroke-width="1.6"/><polygon points="972,1228 961.0,1232.5 961.0,1223.5" fill="#111111"/>
+<text x="984" y="1224" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">What comes</text>
+<text x="984" y="1238" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">next</text>
+<text x="103" y="1282" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The keeper is a small program of the product, worker/keeper.py. It runs in the worker's container, beside llama-cpp, for as long as the container runs. It never ends by itself.</text>
+<text x="103" y="1296" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The first check is asked again every 15 seconds. The worker moves only when it is quiet. So a worker that is in a run stays where it is until the run is over,</text>
+<text x="103" y="1310" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">and another application that comes to the card in that time shares the card with the worker. On the card the worker holds about 1.7 GB. On the processor it holds nothing there.</text>
+<text x="103" y="1324" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">If llama-cpp ends by itself, the container ends with it, and Docker starts the container again. When the container is stopped, the keeper stops llama-cpp.</text>
+<text x="103" y="1338" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">The keeper prints where the worker runs, and why, into the log of the container. The product's server does not know the place: it calls the worker at one address.</text>
+<text x="40" y="1370" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">Sources: requirements v0.81, section 10.4 and risk R-12. Decided by the user on 2026-12-15: the worker uses the graphics card while no other application uses it, and the processor otherwise.</text>
+<text x="40" y="1384" font-size="11.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">The numbers, and the rule that the worker moves only when it is quiet, were chosen by Claude in the build.</text>
+</svg>

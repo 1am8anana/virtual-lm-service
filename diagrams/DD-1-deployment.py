@@ -5,7 +5,8 @@ other.
 UML deployment diagram. Run this file to write the SVG beside it.
 Sources: requirements v0.39, sections 10.1 to 10.6, 11.5, 11.6 and 11.7, the
 build kit's build-reference.md (section 6) and implementation-brief.md
-(sections 4 and 5), and diagrams DFD-0, CD-2 and SD-04.
+(sections 4 and 5), and diagrams DFD-0, CD-2 and SD-04. Draft 4 follows
+requirements v0.81, section 10.4.
 
 Layout: the internet is the large frame, and the internal network is the
 frame inside it, at the lower right. A call goes from the left to the right:
@@ -53,6 +54,7 @@ SSH_SERVICE = (SX + 20, NODE_Y + 340, 170, 202)
 SERVER = (SX + 320, NODE_Y + 288, 330, 190)
 DATABASE = (SX + 320, NODE_Y + 508, 330, 62)
 LLAMA = (SX + 20, NODE_Y + 74, 230, 110)
+KEEPER = (SX + 20, NODE_Y + 228, 280, 92)
 
 CLAUDE = (200, CLOUD_Y + 12, 240, 90)
 CLAUDE_API = (SERVER[0] + 90, CLOUD_Y + 12, 240, 90)
@@ -73,13 +75,14 @@ def middle(box):
 NOTE_Y = BOTTOM + 26
 NOTE_H = 26 + 18 + 16 * 5
 
-d = DeploymentDiagram(width=W, height=int(NOTE_Y + NOTE_H + 318))
+d = DeploymentDiagram(width=W, height=int(NOTE_Y + NOTE_H + 346))
 
 d.text(40, 38, "DD-1  Deployment: what runs where", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "Which machines there are, what runs on each of them, and how "
-       "they reach each other. UML deployment diagram. Accepted 2026-12-08, "
-       "as draft 3: two notes name the installer of the bridge.",
+       "they reach each other. UML deployment diagram. Accepted 2026-12-08. "
+       "Draft 4 of 2026-12-15: the worker's keeper, and the graphics card. "
+       "Not yet accepted.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- the internet ---------------------------------------------------------
@@ -137,6 +140,11 @@ d.unit(*LLAMA, "llama-cpp", [
     "serves the worker's model,",
     "on a port of its own",
 ], outside=True)
+d.unit(*KEEPER, "The worker's keeper", [
+    "starts llama-cpp on the graphics card",
+    "while no other application uses it,",
+    "and on the processor otherwise (FC-4)",
+])
 d.unit(*SSH_SERVICE, "SSH service", [
     "the only way in. It can",
     "be reached from the",
@@ -204,6 +212,11 @@ d.flow([(worker_x, SERVER[1]), (worker_x, worker_y), (right(LLAMA), worker_y)])
 d.says((right(LLAMA) + worker_x) / 2, worker_y - 24,
        ["HTTP, on this", "machine"])
 
+keeper_x = middle(LLAMA)
+d.flow([(keeper_x, KEEPER[1]), (keeper_x, bottom(LLAMA))])
+d.says(keeper_x + 12, (bottom(LLAMA) + KEEPER[1]) / 2 + 4,
+       "starts it, and moves it", anchor="start")
+
 api_x = middle(CLAUDE_API)
 d.flow([(api_x, SERVER[1]), (api_x, bottom(CLAUDE_API))])
 d.says(api_x - 12, GAP_TEXT_Y,
@@ -218,9 +231,9 @@ d.note(NET_X, NOTE_Y, 810, "What each machine needs", [
     "  Of the product, only an installer for the bridge is put there. "
     "The views are pages from the server.",
     "The internal server: the product's server with its database file, "
-    "llama-cpp with the worker's model,",
-    "  an SSH service that can be reached from the internet, and a way "
-    "out to the Claude API.",
+    "llama-cpp with the worker's model and",
+    "  its keeper, an SSH service that can be reached from the internet, "
+    "and a way out to the Claude API.",
     "Anthropic: nothing of the product. Claude and the Claude API are used "
     "as they are.",
 ])
@@ -304,12 +317,15 @@ key_text(103, key_y + 62, [
     "and the server can reach the internet (R-03). Seen on 2026-12-04: the "
     "user reaches the server over the internet. The spike tries the Claude "
     "API itself.",
+    "The internal server has one graphics card, which other work on the "
+    "machine uses too. The keeper looks at it every 15 seconds. Without a "
+    "card the worker runs on the processor, so a card is not needed.",
     "Not drawn: what the server is made of (CD-2), how the server is kept "
     "running, backups of the database file, and Route B, a public address "
     "for the server, which is not used in UAT (requirements 10.4).",
 ])
 
-d.text(40, key_y + 196, [
+d.text(40, key_y + 210, [
     "Sources: requirements v0.39, sections 10.1 to 10.6, 11.5, 11.6, 11.7, "
     "the build kit's build-reference.md (section 6) and "
     "implementation-brief.md (sections 4 and 5), and diagrams DFD-0, CD-2 "
@@ -318,6 +334,8 @@ d.text(40, key_y + 196, [
     "Where llama-cpp runs was confirmed in v0.41. Draft 2 moved the "
     "teammate's computer out of the internal network (v0.42).",
     "Draft 3 names the installer of the bridge, which the user asked for on 2026-12-08 (v0.73).",
+    "Draft 4 adds the worker's keeper and the graphics card: the user decided on 2026-12-15 that the worker "
+    "uses the card while it is free (v0.81).",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))
