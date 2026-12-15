@@ -63,3 +63,17 @@ def test_the_cost_counts_the_calls_in_the_old_log_files_too(tmp_path, monkeypatc
     assert "about $4.00" in printed
     assert "about $20.00" in printed
     assert "about $24.00" in printed
+
+
+def test_the_cost_counts_what_was_written_to_the_cache_twice_and_what_was_read_from_it_cheaply(tmp_path, monkeypatch, capsys):
+    log_file = tmp_path / "server.log"
+    log_file.write_text(
+        "reviewer on claude-opus-5-5: 1000000 tokens in, 1000000 more written to the cache, "
+        "1000000 more read from the cache, 1000000 tokens out, 20.0 seconds, ended_normally\n"
+        "reviewer on claude-opus-5-5: 1000000 tokens in, 0 tokens out, 20.0 seconds, ended_normally\n"
+    )
+    monkeypatch.setattr(claude_api_cost, "read_settings", lambda: Settings(log_file=log_file))
+    claude_api_cost.main()
+    printed = capsys.readouterr().out
+    assert "2 calls" in printed
+    assert "about $36.20" in printed

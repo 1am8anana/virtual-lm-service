@@ -40,12 +40,14 @@ for step, gap in [
 
 BOTTOM = Y[16] + 50
 
-d = SequenceDiagram(width=int(D + HEAD_W / 2 + 60), height=int(BOTTOM + 260))
+d = SequenceDiagram(width=int(D + HEAD_W / 2 + 60), height=int(BOTTOM + 288))
 
 d.text(40, 38, "SD-05  Validate", size=19, anchor="start", weight="bold")
 d.text(40, 59, "What happens, step by step, when a teammate asks for a "
        "validation in review mode, and it finishes while the call is still "
-       "waiting. UML sequence diagram. Accepted 2026-12-03.",
+       "waiting. UML sequence diagram. Accepted 2026-12-03. Draft 2 of "
+       "2026-12-15: the first batch goes to its reviewer alone. Not yet "
+       "accepted.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- lifelines ------------------------------------------------------------
@@ -72,7 +74,7 @@ d.fragment(LOOP_X, Y["loop1"], R + 150 - LOOP_X, Y["end1"] - Y["loop1"],
            "loop", "for each challenge, one after another")
 d.fragment(LOOP_X, Y["loop2"], J + 150 - LOOP_X, Y["end2"] - Y["loop2"],
            "loop", "review mode only: for each batch of up to 10 answers "
-                   "that do not match, all batches at the same time")
+                   "that do not match, the first alone, then the others")
 
 # ---- the validation starts ------------------------------------------------
 
@@ -181,13 +183,20 @@ key_text(103, key_y + 62, [
     "try for a batch, is in FC-2.",
     "Not drawn: steps 6 to 12 inside a steering run, where the validation "
     "belongs to the run and verdicts from earlier rounds are kept (SD-09).",
+    "The first batch goes alone: the Claude API then keeps the review "
+    "standard for an hour, and the calls for the other batches read it there "
+    "at a small part of the price. The others are sent, all at the same "
+    "time, when the first is judged (FC-2).",
 ])
 
-d.text(40, key_y + 168, [
+d.text(40, key_y + 182, [
     "Sources: requirements v0.31, sections 8.2 to 8.5, 10.5, 10.6, 11.1, "
     "11.2, 11.4, the build kit's flows.md (flows A4 and I2), and diagrams "
     "DFD-2.5, FC-1, FC-2, CD-2, ER-1 and SD-04.",
     "What this diagram decided is in sections 8.3, 8.5 and 10.5 of v0.32.",
+    "Draft 2 sends the first batch alone, for the prompt cache of the Claude "
+    "API that the user asked for on 2026-12-15 (v0.88). Until then all "
+    "batches went at the same time.",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))

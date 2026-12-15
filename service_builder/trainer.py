@@ -2,11 +2,13 @@ import json
 from dataclasses import dataclass
 
 from service_builder import claude_api_client, schemas
-from service_builder.claude_api_client import ClaudeApiClient, ClaudeReply, Limits
+from service_builder.claude_api_client import ClaudeApiClient, ClaudeReply, Given, Limits
 
 ROLE = "trainer"
 
 WHAT_A_SERVICE_IS = """A virtual service answers one request with one response. Its answers come from a small language model, the worker, that follows an instruction. The service is tested on challenges: each challenge has an input and an expected output."""
+
+WHAT_A_RUN_GIVES = """What you are given comes as several JSON objects, one after another: the service with its challenges, then the baseline, then one object for each earlier round."""
 
 RULES_FOR_A_REVIEW_STANDARD = f"""You write the review standard of a virtual API service.
 
@@ -27,6 +29,8 @@ RULES_FOR_AN_INSTRUCTION = f"""You write the instruction of a virtual API servic
 
 The worker is given two things only: your instruction, and one request. It is not shown the response fields, the challenges, the knowledge or the review standard. The response fields only limit what it can write. So the instruction must say everything the worker needs to know.
 
+{WHAT_A_RUN_GIVES}
+
 Write the instruction that makes the worker give the expected output for every challenge.
 
 - Say what the task is, what each field of the response means, and which values it can take.
@@ -43,6 +47,8 @@ RULES_FOR_A_DIAGNOSIS = f"""You diagnose one round of prompt-steering for a virt
 {WHAT_A_SERVICE_IS}
 
 The worker is given two things only: the instruction, and one request. You are given the instruction of this round and the digest of its validation: how many challenges passed, and for each failed challenge why it failed and in which fields.
+
+{WHAT_A_RUN_GIVES} The instruction and the digest of this round come last.
 
 Say why the worker passed or failed, challenge by challenge, so that the next instruction can be better.
 
@@ -136,6 +142,15 @@ def what_the_service_is(service: dict, challenges: list[dict], knowledge: str | 
     }
 
 
+def what_a_run_has(
+    service: dict, challenges: list[dict], knowledge: str | None, review_standard: str | None, record: dict
+) -> list[dict]:
+    the_service = what_the_service_is(service, challenges, knowledge)
+    the_service["review_standard"] = review_standard or ""
+    earlier_rounds = [{f"round_{one['number']}": one} for one in record["rounds"]]
+    return [the_service, {"baseline": record["baseline"]}, *earlier_rounds]
+
+
 class Trainer:
     def __init__(self, claude: ClaudeApiClient, model: str, limits: Limits, limits_in_a_run: Limits):
         self.claude = claude
@@ -149,7 +164,7 @@ class Trainer:
         challenges: list[dict],
         knowledge: str | None,
     ) -> TrainerAnswer:
-        given = what_the_service_is(service, challenges, knowledge)
+        given = Given(in_this_call_only=what_the_service_is(service, challenges, knowledge))
         answer = await self.ask_twice(RULES_FOR_A_REVIEW_STANDARD, given, REVIEW_STANDARD_SCHEMA, self.limits)
         if answer.value is None:
             return answer
@@ -163,9 +178,7 @@ class Trainer:
         review_standard: str | None,
         record: dict,
     ) -> TrainerAnswer:
-        given = what_the_service_is(service, challenges, knowledge)
-        given["review_standard"] = review_standard or ""
-        given["record_of_the_earlier_rounds"] = record
+        given = Given(what_a_run_has(service, challenges, knowledge, review_standard, record))
         answer = await self.ask_twice(RULES_FOR_AN_INSTRUCTION, given, INSTRUCTION_SCHEMA, self.limits_in_a_run)
         if answer.value is None:
             return answer
@@ -181,14 +194,13 @@ class Trainer:
         instruction: str,
         digest: dict,
     ) -> TrainerAnswer:
-        given = what_the_service_is(service, challenges, knowledge)
-        given["review_standard"] = review_standard or ""
-        given["record_of_the_earlier_rounds"] = record
-        given["instruction_of_this_round"] = instruction
-        given["digest_of_this_round"] = digest
+        given = Given(
+            what_a_run_has(service, challenges, knowledge, review_standard, record),
+            {"instruction_of_this_round": instruction, "digest_of_this_round": digest},
+        )
         return await self.ask_twice(RULES_FOR_A_DIAGNOSIS, given, DIAGNOSIS_SCHEMA, self.limits_in_a_run)
 
-    async def ask_twice(self, rules: str, given: dict, answer_schema: dict, limits: Limits) -> TrainerAnswer:
+    async def ask_twice(self, rules: str, given: Given, answer_schema: dict, limits: Limits) -> TrainerAnswer:
         reply = await self.claude.ask(ROLE, self.model, rules, given, answer_schema, limits)
         answer = usable(reply, answer_schema)
         if answer is None:

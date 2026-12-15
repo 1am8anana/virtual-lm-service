@@ -2,7 +2,7 @@ import asyncio
 import json
 
 from service_builder import claude_api_client, worker_client
-from service_builder.claude_api_client import ClaudeReply, Limits
+from service_builder.claude_api_client import ClaudeReply, Given, Limits
 from service_builder.worker_client import WorkerReply
 
 
@@ -38,9 +38,20 @@ class StandInClaude:
         self.replies.append(reply)
 
     async def ask(
-        self, role: str, model: str, rules: str, given: dict, answer_schema: dict, limits: Limits
+        self, role: str, model: str, rules: str, given: Given, answer_schema: dict, limits: Limits
     ) -> ClaudeReply:
-        self.asked.append({"role": role, "model": model, "rules": rules, "given": given, "limits": limits})
+        parts = [*given.again_in_later_calls, given.in_this_call_only or {}]
+        self.asked.append(
+            {
+                "role": role,
+                "model": model,
+                "rules": rules,
+                "given": {name: value for part in parts for name, value in part.items()},
+                "again_in_later_calls": given.again_in_later_calls,
+                "in_this_call_only": given.in_this_call_only,
+                "limits": limits,
+            }
+        )
         if self.before_it_answers is not None:
             self.before_it_answers()
         return self.replies.pop(0)

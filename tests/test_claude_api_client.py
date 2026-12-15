@@ -7,13 +7,15 @@ import httpx2
 import pytest
 
 from service_builder import claude_api_client
-from service_builder.claude_api_client import ClaudeApiClient, Limits
+from service_builder.claude_api_client import ClaudeApiClient, Given, Limits
 
 pytestmark = pytest.mark.anyio
 
 SCHEMA = {"type": "object", "properties": {"word": {"type": "string"}}, "required": ["word"], "additionalProperties": False}
 REQUEST = httpx2.Request("POST", "https://api.anthropic.com/v1/messages")
 LIMITS = Limits(seconds=110.0, tokens=16000)
+GIVEN = Given([{"standard": "มาตรฐาน"}], {"question": "ถามอะไร"})
+KEPT = {"type": "ephemeral", "ttl": "1h"}
 
 
 class FakeStream:
@@ -52,7 +54,9 @@ def message(stop_reason: str, text: str = '{"word": "hello"}') -> SimpleNamespac
     return SimpleNamespace(
         stop_reason=stop_reason,
         content=[SimpleNamespace(type="thinking", thinking=""), SimpleNamespace(type="text", text=text)],
-        usage=SimpleNamespace(input_tokens=120, output_tokens=30),
+        usage=SimpleNamespace(
+            input_tokens=120, cache_creation_input_tokens=900, cache_read_input_tokens=None, output_tokens=30
+        ),
     )
 
 
@@ -61,8 +65,12 @@ def client_that_gets(outcome, seconds_it_takes: float = 0.0) -> tuple[ClaudeApiC
     return ClaudeApiClient(client=SimpleNamespace(messages=messages)), messages
 
 
-async def ask(client: ClaudeApiClient, limits: Limits = LIMITS):
-    return await client.ask("reviewer", "claude-opus-5-5", "The rules.", {"question": "ถามอะไร"}, SCHEMA, limits)
+async def ask(client: ClaudeApiClient, limits: Limits = LIMITS, given: Given = GIVEN):
+    return await client.ask("reviewer", "claude-opus-5-5", "The rules.", given, SCHEMA, limits)
+
+
+def blocks_of(messages: FakeMessages) -> list[dict]:
+    return messages.sent[0]["messages"][0]["content"]
 
 
 async def test_one_call_carries_the_model_the_rules_what_is_given_and_the_answer_schema():
@@ -73,8 +81,11 @@ async def test_one_call_carries_the_model_the_rules_what_is_given_and_the_answer
     sent = messages.sent[0]
     assert sent["model"] == "claude-opus-5-5"
     assert sent["system"] == "The rules."
-    assert json.loads(sent["messages"][0]["content"]) == {"question": "ถามอะไร"}
-    assert "ถามอะไร" in sent["messages"][0]["content"]
+    assert [json.loads(block["text"]) for block in blocks_of(messages)] == [
+        {"standard": "มาตรฐาน"},
+        {"question": "ถามอะไร"},
+    ]
+    assert "ถามอะไร" in blocks_of(messages)[1]["text"]
     assert sent["output_config"] == {"format": {"type": "json_schema", "schema": SCHEMA}}
     assert sent["max_tokens"] == 16000
     assert reply.outcome == claude_api_client.ENDED_NORMALLY
@@ -143,3 +154,40 @@ async def test_an_answer_inside_the_time_limit_is_read_to_its_end():
 
     assert reply.outcome == claude_api_client.ENDED_NORMALLY
     assert reply.text == '{"word": "hello"}'
+
+
+async def test_what_later_calls_send_again_is_kept_for_an_hour_and_what_only_this_call_sends_is_not():
+    client, messages = client_that_gets(message("end_turn"))
+
+    await ask(client)
+
+    again, only_now = blocks_of(messages)
+    assert again["cache_control"] == KEPT
+    assert "cache_control" not in only_now
+
+
+async def test_of_many_parts_that_come_again_the_first_and_the_last_are_marked():
+    client, messages = client_that_gets(message("end_turn"))
+    parts = [{"service": 1}, {"baseline": 2}, {"round_1": 3}, {"round_2": 4}]
+
+    await ask(client, given=Given(parts, {"this_round": 5}))
+
+    marked = ["cache_control" in block for block in blocks_of(messages)]
+    assert marked == [True, False, False, True, False]
+
+
+async def test_a_call_with_nothing_that_comes_again_marks_nothing():
+    client, messages = client_that_gets(message("end_turn"))
+
+    await ask(client, given=Given(in_this_call_only={"question": "ถามอะไร"}))
+
+    assert blocks_of(messages) == [{"type": "text", "text": json.dumps({"question": "ถามอะไร"}, ensure_ascii=False, indent=2)}]
+
+
+async def test_the_log_says_how_many_tokens_were_written_to_the_cache_and_read_from_it(caplog):
+    client, _ = client_that_gets(message("end_turn"))
+
+    with caplog.at_level("INFO"):
+        await ask(client)
+
+    assert "120 tokens in, 900 more written to the cache, 0 more read from the cache, 30 tokens out" in caplog.text

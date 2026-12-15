@@ -130,3 +130,12 @@ async def test_a_reviewer_that_cannot_be_reached_on_the_second_try_is_not_reache
 
     assert outcome.kind == reviewers.NOT_REACHED
     assert outcome.detail == "There is no connection to the Claude API."
+
+
+async def test_the_standard_and_the_fields_come_again_in_later_calls_and_the_batch_does_not(claude):
+    claude.will_reply(reviewed(GOOD))
+
+    await judge(claude)
+
+    assert claude.asked[0]["again_in_later_calls"] == [{"review_standard": STANDARD, "response_fields": RESPONSE_SCHEMA}]
+    assert claude.asked[0]["in_this_call_only"] == {"challenges": BATCH}

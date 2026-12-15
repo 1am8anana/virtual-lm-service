@@ -3,7 +3,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from service_builder import claude_api_client, schemas
-from service_builder.claude_api_client import ClaudeApiClient, ClaudeReply, Limits
+from service_builder.claude_api_client import ClaudeApiClient, ClaudeReply, Given, Limits
 
 ROLE = "reviewer"
 
@@ -87,11 +87,10 @@ class Reviewers:
         self.limits = limits
 
     async def review(self, review_standard: str, response_schema: dict, batch: list[dict]) -> BatchOutcome:
-        given = {
-            "review_standard": review_standard,
-            "response_fields": response_schema,
-            "challenges": batch,
-        }
+        given = Given(
+            [{"review_standard": review_standard, "response_fields": response_schema}],
+            {"challenges": batch},
+        )
         reply = await self.claude.ask(ROLE, self.model, RULES, given, RESPONSE_SCHEMA, self.limits)
         reviews = checked(batch, reply, self.longest_explanation)
         if reviews is None:

@@ -1,4 +1,5 @@
 import asyncio
+import json
 
 import pytest
 
@@ -279,16 +280,35 @@ async def test_the_trainer_is_given_the_same_items_and_the_record_of_the_earlier
         assert given["knowledge"] == "Agents read the summaries."
         assert len(given["challenges"]) == 3
         assert "response_schema" in given
-    assert write_1["record_of_the_earlier_rounds"]["baseline"]["instruction"] == START
-    assert write_1["record_of_the_earlier_rounds"]["baseline"]["passed"] == 1
-    assert write_1["record_of_the_earlier_rounds"]["baseline"]["digest"]["failed"] == 2
-    assert write_1["record_of_the_earlier_rounds"]["rounds"] == []
+    assert write_1["baseline"]["instruction"] == START
+    assert write_1["baseline"]["passed"] == 1
+    assert write_1["baseline"]["digest"]["failed"] == 2
+    assert "round_1" not in write_1
     assert diagnose_1["instruction_of_this_round"] == "Round 1."
     assert diagnose_1["digest_of_this_round"]["passed"] == 2
-    earlier = write_2["record_of_the_earlier_rounds"]["rounds"]
-    assert [(one["number"], one["instruction"], one["passed"]) for one in earlier] == [(1, "Round 1.", 2)]
-    assert earlier[0]["diagnosis"]["planned_change"] == "Add the missing rule."
-    assert "digest" not in earlier[0]
+    earlier = write_2["round_1"]
+    assert (earlier["number"], earlier["instruction"], earlier["passed"]) == (1, "Round 1.", 2)
+    assert earlier["diagnosis"]["planned_change"] == "Add the missing rule."
+    assert "digest" not in earlier
+
+
+async def test_each_call_of_the_trainer_begins_with_exactly_what_the_call_before_sent_again(operations, worker, claude):
+    name = ready(operations)
+    worker_answers(worker, [True, False, False])
+    a_round(worker, claude, "Round 1.", [True, True, False])
+    a_round(worker, claude, "Round 2.", [True, True, False])
+    a_round(worker, claude, "Round 3.", [True, True, True])
+
+    await steer(operations, name)
+
+    sent_again = [json.dumps(asked["again_in_later_calls"]) for asked in claude.asked]
+    write_1, diagnose_1, write_2, diagnose_2, write_3, diagnose_3 = sent_again
+    assert diagnose_1 == write_1
+    assert diagnose_2 == write_2
+    assert diagnose_3 == write_3
+    assert write_2.startswith(write_1[:-1])
+    assert write_3.startswith(write_2[:-1])
+    assert [len(asked["again_in_later_calls"]) for asked in claude.asked] == [2, 2, 3, 3, 4, 4]
 
 
 async def test_during_a_round_the_draft_answers_with_that_rounds_instruction(operations, worker, claude):

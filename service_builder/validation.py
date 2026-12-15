@@ -273,12 +273,13 @@ class Validation:
         batches = batches_of(waiting, self.most_results_for_one_reviewer)
         self.store.set_batches_total(validation_id, len(batches))
         by_number = {challenge["number"]: challenge for challenge in challenges}
-        outcomes = await asyncio.gather(
-            *(
-                self.review_one_batch(validation_id, review_standard, service["response_schema"], batch, by_number)
-                for batch in batches
-            )
-        )
+
+        def judged(batch: list[dict]):
+            return self.review_one_batch(validation_id, review_standard, service["response_schema"], batch, by_number)
+
+        outcomes = [await judged(batch) for batch in batches[:1]]
+        if outcomes and outcomes[0].kind != reviewers.NOT_REACHED:
+            outcomes.extend(await asyncio.gather(*(judged(batch) for batch in batches[1:])))
         for outcome in outcomes:
             if outcome.kind == reviewers.NOT_REACHED:
                 return outcome.detail

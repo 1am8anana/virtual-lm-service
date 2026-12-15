@@ -116,3 +116,35 @@ async def test_an_instruction_and_a_diagnosis_are_written_inside_the_larger_limi
     await a_trainer(claude).diagnose(service, CHALLENGES, None, STANDARD, record, "Summarise the ticket.", {})
 
     assert [asked["limits"] for asked in claude.asked] == [LIMITS_IN_A_RUN, LIMITS_IN_A_RUN]
+
+
+async def test_a_review_standard_is_asked_for_in_one_part_that_no_later_call_sends_again(claude, service):
+    claude.will_reply(wrote("review_standard", STANDARD))
+
+    await write(claude, service)
+
+    assert claude.asked[0]["again_in_later_calls"] == []
+    assert claude.asked[0]["in_this_call_only"]["name"] == DRAFT
+
+
+async def test_in_a_run_the_service_the_baseline_and_each_earlier_round_are_parts_that_come_again(claude, service):
+    round_1 = {"number": 1, "instruction": "Round 1.", "passed": 0, "total": 1, "diagnosis": {}}
+    record = {"baseline": {"instruction": "Start.", "passed": 0, "total": 1, "digest": {}}, "rounds": [round_1]}
+    claude.will_reply(wrote("instruction", "Round 2."))
+    claude.will_reply(diagnosed())
+
+    await a_trainer(claude).write_instruction(service, CHALLENGES, None, STANDARD, record)
+    await a_trainer(claude).diagnose(service, CHALLENGES, None, STANDARD, record, "Round 2.", {"passed": 1})
+
+    for_the_instruction, for_the_diagnosis = claude.asked
+    the_service, the_baseline, the_round = for_the_instruction["again_in_later_calls"]
+    assert the_service["challenges"] == [{"number": 1, "input": {"subject": "a", "body": "b"}, "expected_output": {"summary": "c"}}]
+    assert the_service["review_standard"] == STANDARD
+    assert the_baseline == {"baseline": record["baseline"]}
+    assert the_round == {"round_1": round_1}
+    assert for_the_instruction["in_this_call_only"] is None
+    assert for_the_diagnosis["again_in_later_calls"] == for_the_instruction["again_in_later_calls"]
+    assert for_the_diagnosis["in_this_call_only"] == {
+        "instruction_of_this_round": "Round 2.",
+        "digest_of_this_round": {"passed": 1},
+    }

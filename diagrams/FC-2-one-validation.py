@@ -55,12 +55,13 @@ F2_BOTTOM = LOOP + 30
 DIGEST = F2_BOTTOM + 82
 END = DIGEST + 114
 
-d = Flowchart(width=int(FRAME_X + FRAME_W + 50), height=int(END + 37 + 264))
+d = Flowchart(width=int(FRAME_X + FRAME_W + 50), height=int(END + 37 + 306))
 
 d.text(40, 38, "FC-2  One validation", size=19, anchor="start", weight="bold")
 d.text(40, 59, "What happens from the moment a validation starts until its "
-       "results are ready. Flowchart. Accepted 2026-12-09, as draft 2: a note "
-       "on what “equal” means for a Multiple choice field.",
+       "results are ready. Flowchart. Accepted 2026-12-09, as draft 2. Draft 3 "
+       "of 2026-12-15: the first batch goes to its reviewer alone. Not yet "
+       "accepted.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- symbols --------------------------------------------------------------
@@ -115,7 +116,7 @@ d.text(MID + 222, SPLIT - 12,
 
 # Frame 2: for every batch
 d.frame(FRAME_X, F2_TOP, FRAME_W, F2_BOTTOM - F2_TOP, "For every batch",
-        "Batches can run at the same time")
+        "The first alone, then the others together")
 
 d.step(col(1), E, SW, 64,
        "The batch is sent to one\nreviewer, to be judged against\nthe review standard")
@@ -265,14 +266,23 @@ key_text(103, key_y + 62, [
     "“Equal the expected output”: in a list which takes no value twice, such "
     "as a Multiple choice field, the order does not count. The answer equals "
     "the expected output when both name the same values.",
+    "The first batch goes to its reviewer alone. The Claude API then keeps "
+    "the review standard for an hour, and the calls for the other batches "
+    "read it there at a small part of the price.",
+    "The other batches are sent, all at the same time, when the first batch "
+    "is judged. If the reviewer of the first batch cannot be reached, the "
+    "validation stops and no other batch is sent.",
 ])
 
-d.text(40, key_y + 140, [
+d.text(40, key_y + 168, [
     "Sources: requirements v0.22, sections 8.2 to 8.5, 9.1, 11.4, 11.6, "
     "and diagram DFD-2.5. What this diagram decided is in sections 8.3, "
     "8.5 and 11.6 of v0.23.",
     "Draft 2 adds the last line of the notes, for the Multiple choice type "
     "that the user asked for on 2026-12-09 (v0.78).",
+    "Draft 3 sends the first batch alone, for the prompt cache of the Claude "
+    "API that the user asked for on 2026-12-15 (v0.88). Until then all "
+    "batches went at the same time.",
 ], size=11.5, anchor="start", fill="#444444", leading=14)
 
 d.save(Path(__file__).with_suffix(".svg"))

@@ -112,7 +112,7 @@ A change to `service_builder/schema.sql` does not change a table that already ex
 
 ## Test the views end to end
 
-`views/README.md` says how. In short: start the rig, run the test, stop the rig. One run starts a real prompt-steering run, which cost about 17 cents on the Claude API with `claude-opus-5-5` and about 25 cents with `claude-fable-5-2`, and makes services whose names start with `e2e-`, which it deletes at the end. Do not run it while a teammate has a run going: one steering run goes at a time on the whole server.
+`views/README.md` says how. In short: start the rig, run the test, stop the rig. One run starts a real prompt-steering run, which cost about 17 cents on the Claude API with `claude-opus-5-5` and about 30 cents with `claude-fable-5-2`, and makes services whose names start with `e2e-`, which it deletes at the end. Do not run it while a teammate has a run going: one steering run goes at a time on the whole server.
 
 ```bash
 views/dev/e2e/rig.sh start
@@ -152,7 +152,7 @@ Nobody has installed the file in the Claude desktop app yet.
 
 The server reads its settings from environment variables. `README.md` at the top of the repository lists every setting and its default. To change one, add it under `environment` of the server in `compose.yaml`, and run `docker compose up -d`.
 
-Two of them are set there now: `VAS_TRAINER_MODEL` and `VAS_REVIEWER_MODEL`, both `claude-fable-5-2`, as a trial the user asked for on 2026-12-15. Without the two lines, both are `claude-opus-5-5`. The server does not check a model's name at its start: a wrong name shows at the next call of the trainer or of a reviewer, which then fails. A token of `claude-fable-5-2` costs twice what a token of `claude-opus-5-5` costs.
+Two of them are set there now, as the user decided on 2026-12-15: `VAS_TRAINER_MODEL` is `claude-fable-5-2`, and `VAS_REVIEWER_MODEL` is `claude-opus-5-5`. Without the two lines, both are `claude-opus-5-5`. The server does not check a model's name at its start: a wrong name shows at the next call of the trainer or of a reviewer, which then fails. A token of `claude-fable-5-2` costs twice what a token of `claude-opus-5-5` costs.
 
 The Claude API has two pairs of limits. A reviewer's call, and the trainer's call for a review standard, may take 110 seconds and 16,000 tokens: two tries must fit into the 240 seconds that Claude allows one tool call, so do not raise `VAS_CLAUDE_TIME_LIMIT_SECONDS` above 110. Inside a steering run, the trainer's calls for an instruction and for a diagnosis may take 600 seconds and 64,000 tokens, because no tool call waits for them. The tokens of an answer include what the model thinks first. When a run fails with "did not answer within the time limit" or "was cut off" in a round, these are the two to raise: `VAS_TRAINER_TIME_LIMIT_IN_A_RUN_SECONDS` and `VAS_TRAINER_MOST_TOKENS_IN_A_RUN`.
 
@@ -254,7 +254,7 @@ To go back to a backup: stop the server, copy the backup over `data/service-buil
 
 ## What the Claude API has cost
 
-This adds up the tokens of every call in the log and in the old log files that are still kept, by role and by model, and gives the cost at the prices written in the script. Check those prices against Anthropic's price list when it matters: they were right on 2026-12-04, and the line for `claude-fable-5-2` on 2026-12-15. A model the script has no price for is listed without a cost, and is left out of the sum.
+This adds up the tokens of every call in the log and in the old log files that are still kept, by role and by model, and gives the cost at the prices written in the script. Check those prices against Anthropic's price list when it matters: they were right on 2026-12-04, and the lines for `claude-fable-5-2` and for the cache on 2026-12-15. A model the script has no price for is listed without a cost, and is left out of the sum.
 
 ```bash
 .venv/bin/python -m scripts.claude_api_cost
@@ -262,7 +262,9 @@ This adds up the tokens of every call in the log and in the old log files that a
 
 The exact figure is in the Claude Console, under usage. A call that ran into its time limit is not in the log, so the script does not count it, and the Claude API may still bill what it had read and written by then.
 
-A run on a real service costs far more than the small runs of the tests. Measured on 2026-12-15 with `claude-fable-5-2`, on a service with 90 challenges, review mode and a review standard of 29,000 characters: the baseline alone cost about 2.32 US dollars, because each of its 8 reviewer calls carries the whole review standard. Estimated, not measured: one round costs about 5 US dollars, so a run to a round limit of 15 costs about 100 US dollars. With `claude-opus-5-5` it is half. Before a long run, look at the round limit.
+A run on a real service costs far more than the small runs of the tests. Measured on 2026-12-15 with `claude-fable-5-2`, on a service with 90 challenges, review mode and a review standard of 29,000 characters: the baseline alone cost about 2.32 US dollars, because each of its 8 reviewer calls carries the whole review standard. That was before the prompt cache, and with `claude-fable-5-2` for the reviewers too. Estimated, not measured, for the same service as the server is set now: the baseline about 60 cents, round 1 about 3.70 US dollars and each later round about 2.40. So a run of 3 rounds costs about 9 US dollars, and a run to a round limit of 15 about 38. Before a long run, look at the round limit.
+
+The server uses the prompt cache of the Claude API. The part of a call that later calls send again is kept there for one hour, and a later call reads it at a small part of the price. A line of the log counts three kinds of tokens in: the tokens at the full price, the tokens written to the cache, which cost twice as much, and the tokens read from the cache. In a validation the first reviewer call writes and the others read. In a steering run the trainer's calls of round 1 write, and the calls of the later rounds read. When the lines of a long run show nothing read from the cache, something changes the start of the calls, and the run pays twice the price for nothing: look at it before the next run.
 
 ## The sample services
 

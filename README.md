@@ -107,4 +107,4 @@ To put the six sample services into the database, in their starting state:
 | `VAS_DEFAULT_ROUND_LIMIT` | `3` | The round limit of a steering run that is given none |
 | `ANTHROPIC_API_KEY` | none | The Claude API key, for the trainer and the reviewers |
 
-The key goes into the file `.env` at the top of the repository, as in `.env.example`. Git ignores that file. `compose.yaml` hands what is in it to the server's container, and sets the two settings that differ inside a container: `VAS_HOST` and `VAS_WORKER_URL`. Since 2026-12-15 it also sets the two models to `claude-fable-5-2`, as a trial the user asked for. A server started by hand, outside a container, reads `.env` itself.
+The key goes into the file `.env` at the top of the repository, as in `.env.example`. Git ignores that file. `compose.yaml` hands what is in it to the server's container, and sets the two settings that differ inside a container: `VAS_HOST` and `VAS_WORKER_URL`. Since 2026-12-15 it also sets the two models, as the user decided: `claude-fable-5-2` for the trainer and `claude-opus-5-5` for the reviewers. A server started by hand, outside a container, reads `.env` itself.
