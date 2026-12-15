@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1722" height="1289" viewBox="0 0 1722 1289" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
 <rect width="1722" height="1289" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">CD-1  Domain classes</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">The kinds of thing the product keeps, what it knows about each, and how they belong together. UML class diagram. Accepted 2026-12-04, as draft 2. Draft 3 of 2026-12-15: a sixth ending, “Stopped”. Not yet accepted.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">The kinds of thing the product keeps, what it knows about each, and how they belong together. UML class diagram. Accepted 2026-12-15, as draft 3: a sixth ending, “Stopped”.</text>
 <rect x="50" y="100" width="262" height="142" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><line x1="50" y1="134" x2="312" y2="134" stroke="#111111" stroke-width="1.2"/>
 <text x="181.0" y="122.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">Proposal</text>
 <text x="62" y="153.0" font-size="12" text-anchor="start" font-weight="normal" font-style="normal" fill="#111111">id</text>

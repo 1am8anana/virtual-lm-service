@@ -54,8 +54,8 @@ d = UseCaseDiagram(width=int(ACTOR_X + 100),
 
 d.text(40, 38, "UC-1  Use cases", size=19, anchor="start", weight="bold")
 d.text(40, 59, "Everything the product does for a teammate, and who else "
-       "takes part. UML use case diagram. Accepted 2026-12-03. Draft 2 of "
-       "2026-12-15: the use case “Stop the run”. Not yet accepted.",
+       "takes part. UML use case diagram. Accepted 2026-12-15, as draft 2: "
+       "the use case “Stop the run”.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- the product and its groups -------------------------------------------

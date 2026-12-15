@@ -64,8 +64,7 @@ d.text(40, 38, "FC-3  One prompt-steering run", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "What happens from the moment steering has answered “started” "
        "until the run ends in one of its six ways. Flowchart. "
-       "Accepted 2026-12-03. Draft 2 of 2026-12-15: a run can be stopped. "
-       "Not yet accepted.",
+       "Accepted 2026-12-15, as draft 2: a run can be stopped.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- symbols --------------------------------------------------------------

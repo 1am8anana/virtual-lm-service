@@ -46,8 +46,8 @@ d.text(40, 38, "SD-08  Start and watch a steering run", size=19,
        anchor="start", weight="bold")
 d.text(40, 59, "How a steering run is started, how the progress view follows "
        "it, and how the teammate and Claude learn how it ended. "
-       "UML sequence diagram. Accepted 2026-12-08, as draft 2. Draft 3 of "
-       "2026-12-15: a note on stopping a run. Not yet accepted.",
+       "UML sequence diagram. Accepted 2026-12-15, as draft 3: a note on "
+       "stopping a run.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- lifelines ------------------------------------------------------------

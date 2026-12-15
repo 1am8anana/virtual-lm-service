@@ -2,7 +2,7 @@
 
 The diagrams of the Virtual API Service Builder. They are the abstraction level of the product: the build follows them.
 
-They trace to the requirements, which are inside `virtual-api-service-build-kit.zip` at the top of this repository and are now at v0.91. Each diagram names the version and the sections it was drawn from.
+They trace to the requirements, which are inside `virtual-api-service-build-kit.zip` at the top of this repository and are now at v0.92. Each diagram names the version and the sections it was drawn from.
 
 ## The list
 
@@ -15,13 +15,13 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | 3 | DFD-2.1 | Level 2 of process 1: design the spec | Accepted 2026-12-03 |
 | 4 | DFD-2.5 | Level 2 of process 5: validate against the challenges | Accepted 2026-12-03 |
 | 5 | DFD-2.6 | Level 2 of process 6: steer the instruction | Accepted 2026-12-03 |
-| 6 | FC-1 | Flowchart: can this call go ahead? | Accepted 2026-12-04, as draft 2. Draft 3 of 2026-12-15: stop-steering goes ahead like a read. Not yet accepted |
+| 6 | FC-1 | Flowchart: can this call go ahead? | Accepted 2026-12-15, as draft 3: stop-steering goes ahead like a read |
 | 7 | FC-2 | Flowchart: one validation | Accepted 2026-12-15, as draft 3: the first batch goes to its reviewer alone |
-| 8 | FC-3 | Flowchart: one prompt-steering run | Accepted 2026-12-03. Draft 2 of 2026-12-15: a run can be stopped. Not yet accepted |
-| 9 | UC-1 | Use cases | Accepted 2026-12-03. Draft 2 of 2026-12-15: the use case "Stop the run". Not yet accepted |
-| 10 | CD-1 | Class diagram: domain classes | Accepted 2026-12-04, as draft 2. Draft 3 of 2026-12-15: a sixth ending, "Stopped". Not yet accepted |
-| 11 | CD-2 | Class diagram: the server's parts | Accepted 2026-12-09, as draft 2. Draft 3 of 2026-12-15: 16 tools, and a run can be stopped. Not yet accepted |
-| 12 | ER-1 | Entity-relationship diagram: data model | Accepted 2026-12-04, as draft 3. Draft 4 of 2026-12-15: a sixth ending, "Stopped". Not yet accepted |
+| 8 | FC-3 | Flowchart: one prompt-steering run | Accepted 2026-12-15, as draft 2: a run can be stopped |
+| 9 | UC-1 | Use cases | Accepted 2026-12-15, as draft 2: the use case "Stop the run" |
+| 10 | CD-1 | Class diagram: domain classes | Accepted 2026-12-15, as draft 3: a sixth ending, "Stopped" |
+| 11 | CD-2 | Class diagram: the server's parts | Accepted 2026-12-15, as draft 3: 16 tools, and a run can be stopped |
+| 12 | ER-1 | Entity-relationship diagram: data model | Accepted 2026-12-15, as draft 4: a sixth ending, "Stopped" |
 | 13 | SD-01 | Sequence: propose and save a spec | Accepted 2026-12-08, as draft 2: the calls carry the order of the fields |
 | 14 | SD-02 | Sequence: type in the view, then ask Claude | Accepted 2026-12-03 |
 | 15 | SD-03 | Sequence: import challenges | Accepted 2026-12-09, as draft 2: the challenges can come in any form |
@@ -29,7 +29,7 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | 17 | SD-05 | Sequence: validate | Accepted 2026-12-15, as draft 2: the first batch goes to its reviewer alone |
 | 18 | SD-06 | Sequence: a validation that runs long | Accepted 2026-12-03 |
 | 19 | SD-07 | Sequence: the trainer writes a review standard | Accepted 2026-12-03 |
-| 20 | SD-08 | Sequence: start and watch a steering run | Accepted 2026-12-08, as draft 2. Draft 3 of 2026-12-15: a note on stopping a run. Not yet accepted |
+| 20 | SD-08 | Sequence: start and watch a steering run | Accepted 2026-12-15, as draft 3: a note on stopping a run |
 | 21 | SD-09 | Sequence: one steering round | Accepted 2026-12-03 |
 | 22 | SD-10 | Sequence: release, retire, delete, and a refusal | Accepted 2026-12-08, as draft 2: one note, on a view that a host opens for a refused call |
 | 23 | DD-1 | Deployment: what runs where | Accepted 2026-12-15, as draft 4: the worker's keeper, and the graphics card |

@@ -139,8 +139,7 @@ d = ClassDiagram(width=int(right(5) + 50), height=int(BOTTOM + 264))
 d.text(40, 38, "CD-1  Domain classes", size=19, anchor="start", weight="bold")
 d.text(40, 59, "The kinds of thing the product keeps, what it knows about "
        "each, and how they belong together. UML class diagram. "
-       "Accepted 2026-12-04, as draft 2. Draft 3 of 2026-12-15: a sixth "
-       "ending, “Stopped”. Not yet accepted.",
+       "Accepted 2026-12-15, as draft 3: a sixth ending, “Stopped”.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- classes --------------------------------------------------------------

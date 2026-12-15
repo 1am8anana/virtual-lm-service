@@ -136,8 +136,7 @@ d.text(40, 38, "ER-1  The data model", size=19, anchor="start", weight="bold")
 d.text(40, 59, "The tables behind the domain classes of CD-1, their keys, how "
        "their rows belong together, and what is removed when. "
        "Entity-relationship diagram, crow's foot notation. "
-       "Accepted 2026-12-04, as draft 3. Draft 4 of 2026-12-15: a sixth "
-       "ending, “Stopped”. Not yet accepted.",
+       "Accepted 2026-12-15, as draft 4: a sixth ending, “Stopped”.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- tables ---------------------------------------------------------------

@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1740" height="1506" viewBox="0 0 1740 1506" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
 <rect width="1740" height="1506" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">ER-1  The data model</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">The tables behind the domain classes of CD-1, their keys, how their rows belong together, and what is removed when. Entity-relationship diagram, crow's foot notation. Accepted 2026-12-04, as draft 3. Draft 4 of 2026-12-15: a sixth ending, “Stopped”. Not yet accepted.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">The tables behind the domain classes of CD-1, their keys, how their rows belong together, and what is removed when. Entity-relationship diagram, crow's foot notation. Accepted 2026-12-15, as draft 4: a sixth ending, “Stopped”.</text>
 <rect x="60" y="100" width="460" height="161" fill="#FFFFFF" stroke="#111111" stroke-width="1.6"/><rect x="60" y="100" width="460" height="32" fill="#EFEFEF" stroke="#111111" stroke-width="1.6"/>
 <text x="290.0" y="121.0" font-size="14" text-anchor="middle" font-weight="bold" font-style="normal" fill="#111111">proposal</text>
 <text x="72" y="150.0" font-size="10.5" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">PK</text>

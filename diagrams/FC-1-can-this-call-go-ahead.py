@@ -36,8 +36,8 @@ d = Flowchart(width=col(3) + TW / 2 + 50, height=END + 250)
 d.text(40, 38, "FC-1  Can this call go ahead?", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "The checks the server makes before it carries out a call, in "
-       "their order. Flowchart. Accepted 2026-12-04, as draft 2. Draft 3 of "
-       "2026-12-15: stop-steering goes ahead like a read. Not yet accepted.",
+       "their order. Flowchart. Accepted 2026-12-15, as draft 3: "
+       "stop-steering goes ahead like a read.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- symbols --------------------------------------------------------------
