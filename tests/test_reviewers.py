@@ -1,7 +1,7 @@
 import pytest
 
 from service_builder import claude_api_client, reviewers
-from service_builder.claude_api_client import ClaudeReply
+from service_builder.claude_api_client import ClaudeReply, Limits
 from service_builder.reviewers import Reviewers
 from tests.stand_ins import review, reviewed
 
@@ -26,10 +26,11 @@ BATCH = [
     },
 ]
 GOOD = [review(3, "pass", []), review(8, "fail", ["urgent"])]
+LIMITS = Limits(seconds=110.0, tokens=16000)
 
 
 async def judge(claude):
-    return await Reviewers(claude, "the-reviewer-model", 300).review(STANDARD, RESPONSE_SCHEMA, BATCH)
+    return await Reviewers(claude, "the-reviewer-model", 300, LIMITS).review(STANDARD, RESPONSE_SCHEMA, BATCH)
 
 
 async def test_a_reviewer_is_given_the_standard_the_response_fields_and_the_batch_and_nothing_else(claude):

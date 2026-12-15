@@ -1,3 +1,4 @@
+import asyncio
 import json
 import logging
 import os
@@ -13,7 +14,11 @@ NOT_REACHED = "not_reached"
 CUT_OFF = "cut_off"
 REFUSED = "refused"
 
-MOST_TOKENS_IN_ONE_ANSWER = 16000
+
+@dataclass(frozen=True)
+class Limits:
+    seconds: float
+    tokens: int
 
 
 @dataclass(frozen=True)
@@ -32,29 +37,32 @@ def outcome_of(stop_reason: str | None) -> str:
 
 
 class ClaudeApiClient:
-    def __init__(self, time_limit_seconds: float, client: object = None):
-        self.time_limit_seconds = time_limit_seconds
+    def __init__(self, client: object = None):
         self.client = client
 
     def connect(self) -> object:
         if self.client is None:
-            self.client = anthropic.AsyncAnthropic(timeout=self.time_limit_seconds, max_retries=0)
+            self.client = anthropic.AsyncAnthropic(max_retries=0)
         return self.client
 
-    async def ask(self, role: str, model: str, rules: str, given: dict, answer_schema: dict) -> ClaudeReply:
+    async def ask(
+        self, role: str, model: str, rules: str, given: dict, answer_schema: dict, limits: Limits
+    ) -> ClaudeReply:
         if self.client is None and not os.environ.get("ANTHROPIC_API_KEY"):
             return ClaudeReply(NOT_REACHED, detail="The Claude API key is not set on the server.")
         began = time.monotonic()
         try:
-            message = await self.connect().messages.create(
-                model=model,
-                max_tokens=MOST_TOKENS_IN_ONE_ANSWER,
-                system=rules,
-                messages=[{"role": "user", "content": json.dumps(given, ensure_ascii=False, indent=2)}],
-                output_config={"format": {"type": "json_schema", "schema": answer_schema}},
-            )
-        except anthropic.APITimeoutError:
-            log.info("%s on %s: no answer within %.0f seconds", role, model, self.time_limit_seconds)
+            async with asyncio.timeout(limits.seconds):
+                async with self.connect().messages.stream(
+                    model=model,
+                    max_tokens=limits.tokens,
+                    system=rules,
+                    messages=[{"role": "user", "content": json.dumps(given, ensure_ascii=False, indent=2)}],
+                    output_config={"format": {"type": "json_schema", "schema": answer_schema}},
+                ) as stream:
+                    message = await stream.get_final_message()
+        except (TimeoutError, anthropic.APITimeoutError):
+            log.info("%s on %s: no answer within %.0f seconds", role, model, limits.seconds)
             return ClaudeReply(NOT_REACHED, detail="The Claude API did not answer within the time limit.")
         except anthropic.APIConnectionError as error:
             log.info("%s on %s: no connection: %s", role, model, error)

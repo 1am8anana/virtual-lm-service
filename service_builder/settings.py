@@ -25,6 +25,9 @@ class Settings:
     trainer_model: str = "claude-opus-5-5"
     reviewer_model: str = "claude-opus-5-5"
     claude_time_limit_seconds: float = 110.0
+    claude_most_tokens: int = 16000
+    trainer_time_limit_in_a_run_seconds: float = 600.0
+    trainer_most_tokens_in_a_run: int = 64000
     most_results_for_one_reviewer: int = 10
     longest_explanation: int = 300
     default_round_limit: int = 3
@@ -64,6 +67,13 @@ def read_settings() -> Settings:
         reviewer_model=os.environ.get("VAS_REVIEWER_MODEL", defaults.reviewer_model),
         claude_time_limit_seconds=float(
             os.environ.get("VAS_CLAUDE_TIME_LIMIT_SECONDS", defaults.claude_time_limit_seconds)
+        ),
+        claude_most_tokens=int(os.environ.get("VAS_CLAUDE_MOST_TOKENS", defaults.claude_most_tokens)),
+        trainer_time_limit_in_a_run_seconds=float(
+            os.environ.get("VAS_TRAINER_TIME_LIMIT_IN_A_RUN_SECONDS", defaults.trainer_time_limit_in_a_run_seconds)
+        ),
+        trainer_most_tokens_in_a_run=int(
+            os.environ.get("VAS_TRAINER_MOST_TOKENS_IN_A_RUN", defaults.trainer_most_tokens_in_a_run)
         ),
         most_results_for_one_reviewer=int(
             os.environ.get("VAS_MOST_RESULTS_FOR_ONE_REVIEWER", defaults.most_results_for_one_reviewer)

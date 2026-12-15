@@ -38,7 +38,7 @@ def main() -> None:
         ],
     )
     store = Store(settings.database)
-    claude = ClaudeApiClient(settings.claude_time_limit_seconds)
+    claude = ClaudeApiClient()
     operations = build_operations(settings, store, build_worker_client(settings), claude)
     logging.getLogger("service_builder").info("after the restart: %s", operations.after_a_restart())
     server = build_server(operations, schema_ui, steering_progress, settings.view_asks_every_seconds)

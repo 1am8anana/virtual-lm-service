@@ -154,6 +154,8 @@ The server reads its settings from environment variables. `README.md` at the top
 
 Two of them are set there now: `VAS_TRAINER_MODEL` and `VAS_REVIEWER_MODEL`, both `claude-fable-5-2`, as a trial the user asked for on 2026-12-15. Without the two lines, both are `claude-opus-5-5`. The server does not check a model's name at its start: a wrong name shows at the next call of the trainer or of a reviewer, which then fails. A token of `claude-fable-5-2` costs twice what a token of `claude-opus-5-5` costs.
 
+The Claude API has two pairs of limits. A reviewer's call, and the trainer's call for a review standard, may take 110 seconds and 16,000 tokens: two tries must fit into the 240 seconds that Claude allows one tool call, so do not raise `VAS_CLAUDE_TIME_LIMIT_SECONDS` above 110. Inside a steering run, the trainer's calls for an instruction and for a diagnosis may take 600 seconds and 64,000 tokens, because no tool call waits for them. The tokens of an answer include what the model thinks first. When a run fails with "did not answer within the time limit" or "was cut off" in a round, these are the two to raise: `VAS_TRAINER_TIME_LIMIT_IN_A_RUN_SECONDS` and `VAS_TRAINER_MOST_TOKENS_IN_A_RUN`.
+
 The Claude API key is the line `ANTHROPIC_API_KEY=` in `.env`. Git ignores that file, and `compose.yaml` hands what is in it to the server's container. Do not copy the key anywhere else, and do not print the file.
 
 ## The logs
@@ -258,7 +260,9 @@ This adds up the tokens of every call in the log and in the old log files that a
 .venv/bin/python -m scripts.claude_api_cost
 ```
 
-The exact figure is in the Claude Console, under usage.
+The exact figure is in the Claude Console, under usage. A call that ran into its time limit is not in the log, so the script does not count it, and the Claude API may still bill what it had read and written by then.
+
+A run on a real service costs far more than the small runs of the tests. Measured on 2026-12-15 with `claude-fable-5-2`, on a service with 90 challenges, review mode and a review standard of 29,000 characters: the baseline alone cost about 2.32 US dollars, because each of its 8 reviewer calls carries the whole review standard. Estimated, not measured: one round costs about 5 US dollars, so a run to a round limit of 15 costs about 100 US dollars. With `claude-opus-5-5` it is half. Before a long run, look at the round limit.
 
 ## The sample services
 

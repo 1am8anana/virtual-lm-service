@@ -2,7 +2,7 @@ import json
 from dataclasses import dataclass
 
 from service_builder import claude_api_client, schemas
-from service_builder.claude_api_client import ClaudeApiClient, ClaudeReply
+from service_builder.claude_api_client import ClaudeApiClient, ClaudeReply, Limits
 
 ROLE = "trainer"
 
@@ -137,9 +137,11 @@ def what_the_service_is(service: dict, challenges: list[dict], knowledge: str | 
 
 
 class Trainer:
-    def __init__(self, claude: ClaudeApiClient, model: str):
+    def __init__(self, claude: ClaudeApiClient, model: str, limits: Limits, limits_in_a_run: Limits):
         self.claude = claude
         self.model = model
+        self.limits = limits
+        self.limits_in_a_run = limits_in_a_run
 
     async def write_review_standard(
         self,
@@ -148,7 +150,7 @@ class Trainer:
         knowledge: str | None,
     ) -> TrainerAnswer:
         given = what_the_service_is(service, challenges, knowledge)
-        answer = await self.ask_twice(RULES_FOR_A_REVIEW_STANDARD, given, REVIEW_STANDARD_SCHEMA)
+        answer = await self.ask_twice(RULES_FOR_A_REVIEW_STANDARD, given, REVIEW_STANDARD_SCHEMA, self.limits)
         if answer.value is None:
             return answer
         return TrainerAnswer(value=answer.value["review_standard"].strip())
@@ -164,7 +166,7 @@ class Trainer:
         given = what_the_service_is(service, challenges, knowledge)
         given["review_standard"] = review_standard or ""
         given["record_of_the_earlier_rounds"] = record
-        answer = await self.ask_twice(RULES_FOR_AN_INSTRUCTION, given, INSTRUCTION_SCHEMA)
+        answer = await self.ask_twice(RULES_FOR_AN_INSTRUCTION, given, INSTRUCTION_SCHEMA, self.limits_in_a_run)
         if answer.value is None:
             return answer
         return TrainerAnswer(value=answer.value["instruction"].strip())
@@ -184,13 +186,13 @@ class Trainer:
         given["record_of_the_earlier_rounds"] = record
         given["instruction_of_this_round"] = instruction
         given["digest_of_this_round"] = digest
-        return await self.ask_twice(RULES_FOR_A_DIAGNOSIS, given, DIAGNOSIS_SCHEMA)
+        return await self.ask_twice(RULES_FOR_A_DIAGNOSIS, given, DIAGNOSIS_SCHEMA, self.limits_in_a_run)
 
-    async def ask_twice(self, rules: str, given: dict, answer_schema: dict) -> TrainerAnswer:
-        reply = await self.claude.ask(ROLE, self.model, rules, given, answer_schema)
+    async def ask_twice(self, rules: str, given: dict, answer_schema: dict, limits: Limits) -> TrainerAnswer:
+        reply = await self.claude.ask(ROLE, self.model, rules, given, answer_schema, limits)
         answer = usable(reply, answer_schema)
         if answer is None:
-            reply = await self.claude.ask(ROLE, self.model, rules, given, answer_schema)
+            reply = await self.claude.ask(ROLE, self.model, rules, given, answer_schema, limits)
             answer = usable(reply, answer_schema)
         if answer is None:
             return TrainerAnswer(went_wrong=what_went_wrong(reply))

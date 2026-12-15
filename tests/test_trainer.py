@@ -1,10 +1,10 @@
 import pytest
 
 from service_builder import claude_api_client
-from service_builder.claude_api_client import ClaudeReply
+from service_builder.claude_api_client import ClaudeReply, Limits
 from service_builder.trainer import Trainer
 from tests.conftest import DRAFT
-from tests.stand_ins import wrote
+from tests.stand_ins import diagnosed, wrote
 
 pytestmark = pytest.mark.anyio
 
@@ -12,6 +12,8 @@ CHALLENGES = [
     {"id": 7, "number": 1, "input": {"subject": "a", "body": "b"}, "expected_output": {"summary": "c"}},
 ]
 STANDARD = "The summary must hold every fact of the expected summary."
+LIMITS = Limits(seconds=110.0, tokens=16000)
+LIMITS_IN_A_RUN = Limits(seconds=600.0, tokens=64000)
 
 
 @pytest.fixture
@@ -20,8 +22,12 @@ def service(store) -> dict:
     return store.read_service(DRAFT)
 
 
+def a_trainer(claude) -> Trainer:
+    return Trainer(claude, "the-trainer-model", LIMITS, LIMITS_IN_A_RUN)
+
+
 async def write(claude, service, knowledge="Tickets come from the helpdesk."):
-    return await Trainer(claude, "the-trainer-model").write_review_standard(service, CHALLENGES, knowledge)
+    return await a_trainer(claude).write_review_standard(service, CHALLENGES, knowledge)
 
 
 async def test_the_trainer_is_given_the_description_the_spec_the_challenges_and_the_knowledge(claude, service):
@@ -91,3 +97,22 @@ async def test_two_unusable_answers_give_up_and_say_what_went_wrong(claude, serv
     assert answer.value is None
     assert answer.went_wrong == went_wrong
     assert len(claude.asked) == 2
+
+
+async def test_a_review_standard_is_written_inside_the_limits_of_a_tool_call(claude, service):
+    claude.will_reply(wrote("review_standard", STANDARD))
+
+    await write(claude, service)
+
+    assert claude.asked[0]["limits"] == LIMITS
+
+
+async def test_an_instruction_and_a_diagnosis_are_written_inside_the_larger_limits_of_a_run(claude, service):
+    record = {"baseline": None, "rounds": []}
+    claude.will_reply(wrote("instruction", "Summarise the ticket."))
+    claude.will_reply(diagnosed())
+
+    await a_trainer(claude).write_instruction(service, CHALLENGES, None, STANDARD, record)
+    await a_trainer(claude).diagnose(service, CHALLENGES, None, STANDARD, record, "Summarise the ticket.", {})
+
+    assert [asked["limits"] for asked in claude.asked] == [LIMITS_IN_A_RUN, LIMITS_IN_A_RUN]

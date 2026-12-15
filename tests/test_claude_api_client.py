@@ -1,3 +1,4 @@
+import asyncio
 import json
 from types import SimpleNamespace
 
@@ -6,24 +7,45 @@ import httpx2
 import pytest
 
 from service_builder import claude_api_client
-from service_builder.claude_api_client import ClaudeApiClient
+from service_builder.claude_api_client import ClaudeApiClient, Limits
 
 pytestmark = pytest.mark.anyio
 
 SCHEMA = {"type": "object", "properties": {"word": {"type": "string"}}, "required": ["word"], "additionalProperties": False}
 REQUEST = httpx2.Request("POST", "https://api.anthropic.com/v1/messages")
+LIMITS = Limits(seconds=110.0, tokens=16000)
+
+
+class FakeStream:
+    def __init__(self, outcome, seconds_it_takes: float):
+        self.outcome = outcome
+        self.seconds_it_takes = seconds_it_takes
+        self.closed = False
+
+    async def __aenter__(self):
+        if isinstance(self.outcome, Exception):
+            raise self.outcome
+        return self
+
+    async def __aexit__(self, *error):
+        self.closed = True
+
+    async def get_final_message(self):
+        await asyncio.sleep(self.seconds_it_takes)
+        return self.outcome
 
 
 class FakeMessages:
-    def __init__(self, outcome):
+    def __init__(self, outcome, seconds_it_takes: float = 0.0):
         self.outcome = outcome
+        self.seconds_it_takes = seconds_it_takes
         self.sent = []
+        self.streams = []
 
-    async def create(self, **arguments):
+    def stream(self, **arguments):
         self.sent.append(arguments)
-        if isinstance(self.outcome, Exception):
-            raise self.outcome
-        return self.outcome
+        self.streams.append(FakeStream(self.outcome, self.seconds_it_takes))
+        return self.streams[-1]
 
 
 def message(stop_reason: str, text: str = '{"word": "hello"}') -> SimpleNamespace:
@@ -34,13 +56,13 @@ def message(stop_reason: str, text: str = '{"word": "hello"}') -> SimpleNamespac
     )
 
 
-def client_that_gets(outcome) -> tuple[ClaudeApiClient, FakeMessages]:
-    messages = FakeMessages(outcome)
-    return ClaudeApiClient(110.0, client=SimpleNamespace(messages=messages)), messages
+def client_that_gets(outcome, seconds_it_takes: float = 0.0) -> tuple[ClaudeApiClient, FakeMessages]:
+    messages = FakeMessages(outcome, seconds_it_takes)
+    return ClaudeApiClient(client=SimpleNamespace(messages=messages)), messages
 
 
-async def ask(client: ClaudeApiClient):
-    return await client.ask("reviewer", "claude-opus-5-5", "The rules.", {"question": "ถามอะไร"}, SCHEMA)
+async def ask(client: ClaudeApiClient, limits: Limits = LIMITS):
+    return await client.ask("reviewer", "claude-opus-5-5", "The rules.", {"question": "ถามอะไร"}, SCHEMA, limits)
 
 
 async def test_one_call_carries_the_model_the_rules_what_is_given_and_the_answer_schema():
@@ -54,6 +76,7 @@ async def test_one_call_carries_the_model_the_rules_what_is_given_and_the_answer
     assert json.loads(sent["messages"][0]["content"]) == {"question": "ถามอะไร"}
     assert "ถามอะไร" in sent["messages"][0]["content"]
     assert sent["output_config"] == {"format": {"type": "json_schema", "schema": SCHEMA}}
+    assert sent["max_tokens"] == 16000
     assert reply.outcome == claude_api_client.ENDED_NORMALLY
     assert reply.text == '{"word": "hello"}'
 
@@ -90,6 +113,33 @@ async def test_no_answer_is_not_reached(error):
 
 async def test_without_a_key_nothing_is_sent(monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
-    reply = await ask(ClaudeApiClient(110.0))
+    reply = await ask(ClaudeApiClient())
     assert reply.outcome == claude_api_client.NOT_REACHED
     assert reply.detail == "The Claude API key is not set on the server."
+
+
+async def test_a_call_may_write_as_many_tokens_as_its_limits_say():
+    client, messages = client_that_gets(message("end_turn"))
+
+    await ask(client, Limits(seconds=600.0, tokens=64000))
+
+    assert messages.sent[0]["max_tokens"] == 64000
+
+
+async def test_an_answer_that_takes_longer_than_the_time_limit_is_not_reached_and_the_call_is_closed():
+    client, messages = client_that_gets(message("end_turn"), seconds_it_takes=5.0)
+
+    reply = await ask(client, Limits(seconds=0.05, tokens=16000))
+
+    assert reply.outcome == claude_api_client.NOT_REACHED
+    assert reply.detail == "The Claude API did not answer within the time limit."
+    assert messages.streams[0].closed
+
+
+async def test_an_answer_inside_the_time_limit_is_read_to_its_end():
+    client, messages = client_that_gets(message("end_turn"), seconds_it_takes=0.05)
+
+    reply = await ask(client, Limits(seconds=5.0, tokens=16000))
+
+    assert reply.outcome == claude_api_client.ENDED_NORMALLY
+    assert reply.text == '{"word": "hello"}'

@@ -2,7 +2,7 @@ from mcp.server.apps import Apps
 from mcp.server.mcpserver import MCPServer
 
 from service_builder.call_checks import CallChecks
-from service_builder.claude_api_client import ClaudeApiClient
+from service_builder.claude_api_client import ClaudeApiClient, Limits
 from service_builder.http_endpoint import register_http_endpoint
 from service_builder.operations import Operations
 from service_builder.prompts import register_prompts
@@ -53,9 +53,11 @@ def build_worker_client(settings: Settings) -> WorkerClient:
 
 def build_operations(settings: Settings, store: Store, worker: WorkerClient, claude: ClaudeApiClient) -> Operations:
     run_a_service = RunAService(worker)
-    reviewers = Reviewers(claude, settings.reviewer_model, settings.longest_explanation)
+    limits = Limits(settings.claude_time_limit_seconds, settings.claude_most_tokens)
+    limits_in_a_run = Limits(settings.trainer_time_limit_in_a_run_seconds, settings.trainer_most_tokens_in_a_run)
+    reviewers = Reviewers(claude, settings.reviewer_model, settings.longest_explanation, limits)
     validation = Validation(store, run_a_service, reviewers, settings.most_results_for_one_reviewer)
-    trainer = Trainer(claude, settings.trainer_model)
+    trainer = Trainer(claude, settings.trainer_model, limits, limits_in_a_run)
     return Operations(
         store=store,
         checks=CallChecks(store, most_challenges=settings.most_challenges),

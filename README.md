@@ -98,7 +98,10 @@ To put the six sample services into the database, in their starting state:
 | `VAS_VIEW_ASKS_EVERY_SECONDS` | `5` | How often an open view asks the server for the state of its proposal or of its run |
 | `VAS_TRAINER_MODEL` | `claude-opus-5-5` | The Claude model of the trainer |
 | `VAS_REVIEWER_MODEL` | `claude-opus-5-5` | The Claude model of the reviewers |
-| `VAS_CLAUDE_TIME_LIMIT_SECONDS` | `110` | The time limit for one call to the Claude API |
+| `VAS_CLAUDE_TIME_LIMIT_SECONDS` | `110` | The time limit for one call of a reviewer, and for the trainer's call for a review standard. Two tries must fit into the 240 seconds of one tool call |
+| `VAS_CLAUDE_MOST_TOKENS` | `16000` | The most tokens one such answer may have, with the model's thinking |
+| `VAS_TRAINER_TIME_LIMIT_IN_A_RUN_SECONDS` | `600` | The time limit for one call of the trainer inside a steering run: an instruction, or a diagnosis |
+| `VAS_TRAINER_MOST_TOKENS_IN_A_RUN` | `64000` | The most tokens one such answer may have, with the model's thinking |
 | `VAS_MOST_RESULTS_FOR_ONE_REVIEWER` | `10` | The most results one reviewer is given |
 | `VAS_LONGEST_EXPLANATION` | `300` | The most characters kept of a reviewer's explanation |
 | `VAS_DEFAULT_ROUND_LIMIT` | `3` | The round limit of a steering run that is given none |

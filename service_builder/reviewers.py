@@ -3,7 +3,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from service_builder import claude_api_client, schemas
-from service_builder.claude_api_client import ClaudeApiClient, ClaudeReply
+from service_builder.claude_api_client import ClaudeApiClient, ClaudeReply, Limits
 
 ROLE = "reviewer"
 
@@ -80,10 +80,11 @@ def checked(batch: list[dict], reply: ClaudeReply, longest_explanation: int) -> 
 
 
 class Reviewers:
-    def __init__(self, claude: ClaudeApiClient, model: str, longest_explanation: int):
+    def __init__(self, claude: ClaudeApiClient, model: str, longest_explanation: int, limits: Limits):
         self.claude = claude
         self.model = model
         self.longest_explanation = longest_explanation
+        self.limits = limits
 
     async def review(self, review_standard: str, response_schema: dict, batch: list[dict]) -> BatchOutcome:
         given = {
@@ -91,10 +92,10 @@ class Reviewers:
             "response_fields": response_schema,
             "challenges": batch,
         }
-        reply = await self.claude.ask(ROLE, self.model, RULES, given, RESPONSE_SCHEMA)
+        reply = await self.claude.ask(ROLE, self.model, RULES, given, RESPONSE_SCHEMA, self.limits)
         reviews = checked(batch, reply, self.longest_explanation)
         if reviews is None:
-            reply = await self.claude.ask(ROLE, self.model, RULES, given, RESPONSE_SCHEMA)
+            reply = await self.claude.ask(ROLE, self.model, RULES, given, RESPONSE_SCHEMA, self.limits)
             reviews = checked(batch, reply, self.longest_explanation)
         if reviews is not None:
             return BatchOutcome(JUDGED, reviews=reviews)

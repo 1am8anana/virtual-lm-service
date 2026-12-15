@@ -2,7 +2,7 @@ import asyncio
 import json
 
 from service_builder import claude_api_client, worker_client
-from service_builder.claude_api_client import ClaudeReply
+from service_builder.claude_api_client import ClaudeReply, Limits
 from service_builder.worker_client import WorkerReply
 
 
@@ -37,8 +37,10 @@ class StandInClaude:
     def will_reply(self, reply: ClaudeReply) -> None:
         self.replies.append(reply)
 
-    async def ask(self, role: str, model: str, rules: str, given: dict, answer_schema: dict) -> ClaudeReply:
-        self.asked.append({"role": role, "model": model, "rules": rules, "given": given})
+    async def ask(
+        self, role: str, model: str, rules: str, given: dict, answer_schema: dict, limits: Limits
+    ) -> ClaudeReply:
+        self.asked.append({"role": role, "model": model, "rules": rules, "given": given, "limits": limits})
         if self.before_it_answers is not None:
             self.before_it_answers()
         return self.replies.pop(0)
