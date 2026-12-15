@@ -59,9 +59,8 @@ d = Flowchart(width=int(FRAME_X + FRAME_W + 50), height=int(END + 37 + 306))
 
 d.text(40, 38, "FC-2  One validation", size=19, anchor="start", weight="bold")
 d.text(40, 59, "What happens from the moment a validation starts until its "
-       "results are ready. Flowchart. Accepted 2026-12-09, as draft 2. Draft 3 "
-       "of 2026-12-15: the first batch goes to its reviewer alone. Not yet "
-       "accepted.",
+       "results are ready. Flowchart. Accepted 2026-12-15, as draft 3: the "
+       "first batch goes to its reviewer alone.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- symbols --------------------------------------------------------------

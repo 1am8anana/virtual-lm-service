@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1952" height="1586" viewBox="0 0 1952 1586" font-family="Helvetica, Arial, 'Liberation Sans', FreeSans, sans-serif">
 <rect width="1952" height="1586" fill="#FFFFFF"/>
 <text x="40" y="38.0" font-size="19" text-anchor="start" font-weight="bold" font-style="normal" fill="#111111">SD-05  Validate</text>
-<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens, step by step, when a teammate asks for a validation in review mode, and it finishes while the call is still waiting. UML sequence diagram. Accepted 2026-12-03. Draft 2 of 2026-12-15: the first batch goes to its reviewer alone. Not yet accepted.</text>
+<text x="40" y="59.0" font-size="12.5" text-anchor="start" font-weight="normal" font-style="normal" fill="#444444">What happens, step by step, when a teammate asks for a validation in review mode, and it finishes while the call is still waiting. UML sequence diagram. Accepted 2026-12-15, as draft 2: the first batch goes to its reviewer alone.</text>
 <line x1="160" y1="148.0" x2="160" y2="1298" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="430" y1="148.0" x2="430" y2="1298" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>
 <line x1="700" y1="148.0" x2="700" y2="1298" stroke="#777777" stroke-width="1.2" stroke-dasharray="5 5"/>

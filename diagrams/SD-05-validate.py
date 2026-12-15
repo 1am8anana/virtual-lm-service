@@ -45,9 +45,8 @@ d = SequenceDiagram(width=int(D + HEAD_W / 2 + 60), height=int(BOTTOM + 288))
 d.text(40, 38, "SD-05  Validate", size=19, anchor="start", weight="bold")
 d.text(40, 59, "What happens, step by step, when a teammate asks for a "
        "validation in review mode, and it finishes while the call is still "
-       "waiting. UML sequence diagram. Accepted 2026-12-03. Draft 2 of "
-       "2026-12-15: the first batch goes to its reviewer alone. Not yet "
-       "accepted.",
+       "waiting. UML sequence diagram. Accepted 2026-12-15, as draft 2: the "
+       "first batch goes to its reviewer alone.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- lifelines ------------------------------------------------------------
