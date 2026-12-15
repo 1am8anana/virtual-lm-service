@@ -16,6 +16,8 @@ QUIET_SECONDS_BEFORE_A_MOVE = float(os.environ.get("VAS_WORKER_QUIET_SECONDS", "
 START_SECONDS = float(os.environ.get("VAS_WORKER_START_SECONDS", "900"))
 STOP_SECONDS = 30
 ASK_THE_CARD = ["nvidia-smi", "--query-gpu=memory.used", "--format=csv,noheader,nounits"]
+DECODED = "llamacpp:n_decode_total"
+PROCESSING = "llamacpp:requests_processing"
 
 
 def say(text: str) -> None:
@@ -107,27 +109,27 @@ def stop(worker: subprocess.Popen) -> None:
 
 
 def wait_for_a_move(
-    worker: subprocess.Popen, place: str, held_by_the_worker: int, card_can_be_used: bool
-) -> str | None:
-    last_call = time.monotonic()
-    decoded = None
+    worker: subprocess.Popen, place: str, held_by_the_worker: int, card_can_be_used: bool, last_call: float
+) -> tuple[str | None, float]:
+    decoded = number_of(DECODED, read("/metrics"))
     while worker.poll() is None:
         time.sleep(LOOK_EVERY_SECONDS)
         metrics = read("/metrics")
-        decoded_now = number_of("llamacpp:n_decode_total", metrics)
-        if number_of("llamacpp:requests_processing", metrics) > 0 or decoded_now != decoded:
+        decoded_now = number_of(DECODED, metrics)
+        if decoded_now != decoded or number_of(PROCESSING, metrics) > 0:
             last_call = time.monotonic()
-            decoded = decoded_now
+        decoded = decoded_now
         others = held_by_others(megabytes_held_on_the_card(), held_by_the_worker)
         wanted = right_place(others, card_can_be_used)
         if wanted != place and time.monotonic() - last_call >= QUIET_SECONDS_BEFORE_A_MOVE:
             say(f"The worker moves to {wanted}: {why(wanted, others, card_can_be_used)}.")
-            return wanted
-    return None
+            return wanted, last_call
+    return None, last_call
 
 
 def keep(arguments: list[str]) -> int:
     card_can_be_used = True
+    last_call = time.monotonic()
     while True:
         held_before = megabytes_held_on_the_card()
         place = right_place(held_before, card_can_be_used)
@@ -143,7 +145,8 @@ def keep(arguments: list[str]) -> int:
             if place == CARD:
                 held_by_the_worker = (megabytes_held_on_the_card() or held_before) - held_before
             say(f"The worker runs on {place}: {why(place, held_before, card_can_be_used)}.")
-            if wait_for_a_move(worker, place, held_by_the_worker, card_can_be_used) is None:
+            wanted, last_call = wait_for_a_move(worker, place, held_by_the_worker, card_can_be_used, last_call)
+            if wanted is None:
                 return worker.returncode
         finally:
             stop(worker)

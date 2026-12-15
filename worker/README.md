@@ -4,7 +4,7 @@ The product's own llama-cpp, which serves the worker's model. It runs in the con
 
 ## Where it runs
 
-On the graphics card while no other application uses the card, and on the processor otherwise. Decided by the user on 2026-12-15. Until the running worker is moved to this, it runs on the processor only.
+On the graphics card while no other application uses the card, and on the processor otherwise. Decided by the user on 2026-12-15, and live since that day.
 
 `keeper.py` chooses. The container starts it, and it starts llama-cpp: on the card when other applications hold less than 100 MB of it, and on the processor otherwise. It looks again every 15 seconds, and moves the worker when the right place has changed and the worker has had no call for ten minutes. With no card in reach, the worker runs on the processor. Diagram FC-4 shows the steps, and `docs/operating-notes.md` has the commands and the settings.
 

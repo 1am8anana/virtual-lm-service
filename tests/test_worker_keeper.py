@@ -248,6 +248,21 @@ def test_a_worker_that_has_calls_does_not_move_until_it_is_quiet(stand_ins):
     stand_ins.wait_for_places(["card", "processor"])
 
 
+def test_the_quiet_time_counts_from_the_last_call_also_over_a_move(stand_ins):
+    stand_ins.card.write_text("1")
+    stand_ins.start_the_keeper(quiet_seconds=4.0)
+    stand_ins.wait_until_the_keeper_said(ON_THE_CARD)
+    time.sleep(4.2)
+
+    stand_ins.another_application_takes_the_card()
+    stand_ins.wait_until_the_keeper_said("keeper: The worker runs on the processor")
+    stand_ins.card.write_text("1")
+    free_again = time.monotonic()
+    stand_ins.wait_until_the_keeper_said("keeper: The worker moves to the graphics card")
+
+    assert time.monotonic() - free_again < 2.5
+
+
 def test_a_start_on_the_card_that_fails_is_followed_by_a_start_on_the_processor_and_the_card_is_left(stand_ins):
     stand_ins.card.write_text("1")
     (stand_ins.folder / "the-card-is-broken").write_text("")

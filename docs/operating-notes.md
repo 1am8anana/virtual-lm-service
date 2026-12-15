@@ -2,14 +2,14 @@
 
 How to run the Virtual API Service Builder on the internal server. Every command runs on the server, from the top of the repository.
 
-> **Written on 2026-12-04, during the build, and brought up to date on 2026-12-09. The section "Where the worker runs" was added on 2026-12-15, and what it describes is not live yet.** It describes the server with 18 tools, three prompts and the HTTP test endpoint, the worker, and the two views. The commands here were run on the server on that day, except four: `docker compose down`, `git pull`, going back to a backup, and a restart of the machine.
+> **Written on 2026-12-04, during the build, and brought up to date on 2026-12-09. The section "Where the worker runs" was added on 2026-12-15, when the worker with its keeper went live.** It describes the server with 18 tools, three prompts and the HTTP test endpoint, the worker, and the two views. The commands here were run on the server on that day, except four: `docker compose down`, `git pull`, going back to a backup, and a restart of the machine.
 
 ## What runs
 
 | What | How it runs | Where it listens |
 |---|---|---|
 | The product's server | The container `vas-server` | Port 8765, on this machine's own address only |
-| The worker | llama-cpp in the container `vas-worker`, on the processor only. Built on 2026-12-15 and not live yet: on the graphics card while no other application uses it ("Where the worker runs", below) | Port 8081, on this machine's own address only |
+| The worker | llama-cpp in the container `vas-worker`, started by the worker's keeper: on the graphics card while no other application uses it, and on the processor otherwise ("Where the worker runs", below) | Port 8081, on this machine's own address only |
 | The development page of the views | `python3 -m http.server` in the tmux session `vas-views` | Port 8770, on this machine's own address only |
 
 Nothing of the product needs the development page. It is there to look at the two views in a browser, with a pretend server behind them. It was stopped on 2026-12-08 and started again on the same day, when the user asked to see the views. It shows the views as they were last built: after a change, run `npm run build` in `views/` and load the page again. `views/README.md` says how to reach it from another computer. To stop it: `tmux kill-session -t vas-views`.
@@ -178,18 +178,18 @@ Docker keeps what each container prints in files of 5 megabytes, six for each co
 
 ## Where the worker runs
 
-> **Not live on 2026-12-15.** This section describes the worker as `compose.yaml` now starts it. The worker that is running was started before that, and runs on the processor only. The last part of this section says how to move to the new one. Any `docker compose up -d` moves it too, also the one that updates the server.
+> **Live since 2026-12-15.** On this machine the link below is made, and the slow first call was made that day.
 
 The worker runs on the graphics card while no other application uses the card, and on the processor otherwise. The worker's keeper, `worker/keeper.py`, chooses. It runs in the container `vas-worker`, starts llama-cpp there, and looks at the card every 15 seconds. Requirements 10.4 and diagram FC-4 have the rules. In short:
 
 - The card counts as free while other applications hold less than 100 MB of its memory.
-- The worker moves only when it has had no call for ten minutes. A move takes about 6 seconds, and a call in those seconds would stop a validation or fail a steering run.
+- The worker moves only when it has had no call for ten minutes. A move takes about 6 seconds, and a call in those seconds would stop a validation or fail a steering run. After a start of the container, the ten minutes count from that start.
 - On the card the worker holds about 1.7 GB of the card's 11 GB. On the processor it holds nothing there.
 
-Where the worker is now, and why. The keeper prints a line at every start and at every move:
+Where the worker is now, and why. The keeper prints a line at every start and at every move, and Docker puts the time in front, in UTC:
 
 ```bash
-docker logs vas-worker 2>&1 | grep "^keeper:" | tail -n 5
+docker logs --timestamps vas-worker 2>&1 | grep "keeper:" | tail -n 5
 ```
 
 What the card holds:
@@ -216,17 +216,17 @@ Without that link the worker runs on the processor, and the keeper says "no grap
 | `VAS_CARD_LOOK_EVERY_SECONDS` | `15` | How often the keeper looks at the card |
 | `VAS_WORKER_QUIET_SECONDS` | `600` | How long the worker must have had no call before it moves |
 
-**Move the running worker to the new one.** Do it when no validation and no steering run is going, because the worker is away for some minutes. Make the link above, then:
+**After a change to the worker.** Do it when no validation and no steering run is going, because the worker is away for some seconds. After a change to the worker's part of `compose.yaml`:
 
 ```bash
 docker compose up -d worker
 ```
 
-```bash
-docker logs vas-worker 2>&1 | grep "^keeper:" | tail -n 5
-```
+After a change to `worker/keeper.py` alone:
 
-Then make the one slow call, as above.
+```bash
+docker compose restart worker
+```
 
 ## When the worker is slow
 
