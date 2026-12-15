@@ -152,6 +152,8 @@ Nobody has installed the file in the Claude desktop app yet.
 
 The server reads its settings from environment variables. `README.md` at the top of the repository lists every setting and its default. To change one, add it under `environment` of the server in `compose.yaml`, and run `docker compose up -d`.
 
+Two of them are set there now: `VAS_TRAINER_MODEL` and `VAS_REVIEWER_MODEL`, both `claude-fable-5-2`, as a trial the user asked for on 2026-12-15. Without the two lines, both are `claude-opus-5-5`. The server does not check a model's name at its start: a wrong name shows at the next call of the trainer or of a reviewer, which then fails. A token of `claude-fable-5-2` costs twice what a token of `claude-opus-5-5` costs.
+
 The Claude API key is the line `ANTHROPIC_API_KEY=` in `.env`. Git ignores that file, and `compose.yaml` hands what is in it to the server's container. Do not copy the key anywhere else, and do not print the file.
 
 ## The logs
@@ -250,7 +252,7 @@ To go back to a backup: stop the server, copy the backup over `data/service-buil
 
 ## What the Claude API has cost
 
-This adds up the tokens of every call in the log and in the old log files that are still kept, by role and by model, and gives the cost at the prices written in the script. Check those prices against Anthropic's price list when it matters: they were right on 2026-12-04.
+This adds up the tokens of every call in the log and in the old log files that are still kept, by role and by model, and gives the cost at the prices written in the script. Check those prices against Anthropic's price list when it matters: they were right on 2026-12-04, and the line for `claude-fable-5-2` on 2026-12-15. A model the script has no price for is listed without a cost, and is left out of the sum.
 
 ```bash
 .venv/bin/python -m scripts.claude_api_cost

@@ -4,6 +4,7 @@ from service_builder.server_log import log_files
 from service_builder.settings import read_settings
 
 DOLLARS_FOR_A_MILLION_TOKENS = {
+    "claude-fable-5-2": (8.00, 40.00),
     "claude-opus-5-5": (4.00, 20.00),
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-haiku-5-5": (0.10, 0.50),

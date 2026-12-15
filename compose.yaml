@@ -22,6 +22,8 @@ services:
     environment:
       VAS_HOST: 0.0.0.0
       VAS_WORKER_URL: http://worker:8080
+      VAS_TRAINER_MODEL: claude-fable-5-2
+      VAS_REVIEWER_MODEL: claude-fable-5-2
     volumes:
       - ./data:/app/data
       - /etc/localtime:/etc/localtime:ro
