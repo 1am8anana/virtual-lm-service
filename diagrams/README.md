@@ -2,7 +2,7 @@
 
 The diagrams of the Virtual API Service Builder. They are the abstraction level of the product: the build follows them.
 
-They trace to the requirements, which are inside `virtual-api-service-build-kit.zip` at the top of this repository and are now at v0.82. Each diagram names the version and the sections it was drawn from.
+They trace to the requirements, which are inside `virtual-api-service-build-kit.zip` at the top of this repository and are now at v0.83. Each diagram names the version and the sections it was drawn from.
 
 ## The list
 
@@ -32,12 +32,12 @@ Drawn one at a time, in this order. A diagram is binding once it is accepted.
 | 20 | SD-08 | Sequence: start and watch a steering run | Accepted 2026-12-08, as draft 2: what steps 6 and 9 carry, as the build needs it |
 | 21 | SD-09 | Sequence: one steering round | Accepted 2026-12-03 |
 | 22 | SD-10 | Sequence: release, retire, delete, and a refusal | Accepted 2026-12-08, as draft 2: one note, on a view that a host opens for a refused call |
-| 23 | DD-1 | Deployment: what runs where | Accepted 2026-12-08, as draft 3. Draft 4 of 2026-12-15: the worker's keeper, and the graphics card. Not yet accepted |
+| 23 | DD-1 | Deployment: what runs where | Accepted 2026-12-15, as draft 4: the worker's keeper, and the graphics card |
 | 24 | ST-1 | State diagram: a service | Not drawn |
 | 25 | ST-2 | State diagram: a proposal | Not drawn |
 | 26 | ST-3 | State diagram: a validation | Not drawn |
 | 27 | ST-4 | State diagram: a steering run | Not drawn |
-| 28 | FC-4 | Flowchart: where the worker runs | Draft 1 of 2026-12-15. Not yet accepted |
+| 28 | FC-4 | Flowchart: where the worker runs | Accepted 2026-12-15 |
 
 **The four state diagrams wait.** The user chose on 2026-12-03 to build first. Until they are drawn, the states and what moves between them are in the requirements: section 6.2 for a service, 7.5 for a proposal, 8.3 for a validation, and 9.7 for a steering run. Diagrams FC-1, FC-2 and FC-3 show the same rules as steps.
 

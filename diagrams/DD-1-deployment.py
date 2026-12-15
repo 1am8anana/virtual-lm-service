@@ -80,9 +80,8 @@ d = DeploymentDiagram(width=W, height=int(NOTE_Y + NOTE_H + 346))
 d.text(40, 38, "DD-1  Deployment: what runs where", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "Which machines there are, what runs on each of them, and how "
-       "they reach each other. UML deployment diagram. Accepted 2026-12-08. "
-       "Draft 4 of 2026-12-15: the worker's keeper, and the graphics card. "
-       "Not yet accepted.",
+       "they reach each other. UML deployment diagram. Accepted 2026-12-15, "
+       "as draft 4: the worker's keeper, and the graphics card.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- the internet ---------------------------------------------------------

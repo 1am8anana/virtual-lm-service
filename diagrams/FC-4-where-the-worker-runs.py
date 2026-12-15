@@ -33,7 +33,7 @@ d.text(40, 38, "FC-4  Where the worker runs", size=19, anchor="start",
        weight="bold")
 d.text(40, 59, "How the worker's keeper chooses between the graphics card "
        "and the processor, and when it moves the worker. Flowchart. "
-       "Draft 1 of 2026-12-15. Not yet accepted.",
+       "Accepted 2026-12-15.",
        size=12.5, anchor="start", fill="#444444")
 
 # ---- symbols --------------------------------------------------------------
