@@ -11,8 +11,8 @@ A working title. The product lets a team design, test and release virtual API se
 | `service_builder/` | The product's server, in Python |
 | `tests/` | The tests of the rules, with stand-ins for the worker and for the Claude API, and the sample services |
 | `views/` | The two views of the MCP App, in TypeScript: the schema UI and the steering progress view, with a development page that stands in for Claude. `views/README.md` has the commands |
-| `compose.yaml`, `Dockerfile` | How the product's server and the worker are kept running, in two containers |
-| `worker/` | The worker's model file, and notes on the worker |
+| `compose.yaml`, `compose.gpu.yaml`, `Dockerfile` | How the product's server and the worker are kept running, in two containers. The second file hands the graphics card to the worker, on a machine that has one |
+| `worker/` | The worker's keeper, which starts llama-cpp on the graphics card or on the processor, the worker's model file, and notes on the worker |
 | `spike/` | Stage 0 of the build: a hello-world MCP App that confirms the route. Not part of the product |
 | `docs/` | The setup guide for teammates and the operating notes |
 | `installer/` | The installer for teammates, `virtual-api-service.mcpb`: a file the Claude desktop app opens, which holds the bridge to the server. With what it is built from. `docs/operating-notes.md` has the commands |

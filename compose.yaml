@@ -32,14 +32,19 @@ services:
       start_period: 20s
 
   worker:
-    image: ghcr.io/ggml-org/llama.cpp@sha256:10a38e6cc91760ab157f0a0a8546218d35f4a314432a70298abfa3d096829ad7
+    image: ghcr.io/ggml-org/llama.cpp@sha256:fbd1c7239e4a14fdb973aa114add9ab7057f10ff632f6147890ff1843a607f3b
     container_name: vas-worker
     restart: unless-stopped
     logging: *what-a-container-prints
     ports:
       - "127.0.0.1:8081:8080"
+    environment:
+      CUDA_CACHE_PATH: /card-cache
     volumes:
       - ./worker/models:/models:ro
+      - ./worker/keeper.py:/keeper.py:ro
+      - card-cache:/card-cache
+    entrypoint: ["python3", "-u", "/keeper.py"]
     command:
       - --model
       - /models/LFM3-1.7B-Q4_K_M.gguf
@@ -59,3 +64,6 @@ services:
       - "50"
       - --repeat-penalty
       - "1.1"
+
+volumes:
+  card-cache:

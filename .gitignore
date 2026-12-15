@@ -12,3 +12,4 @@ data/
 views/dist/
 views/shots/
 installer/build/
+compose.override.yaml
