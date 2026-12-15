@@ -110,6 +110,20 @@ The last command also builds the views, inside the image, so a change to a view 
 
 A change to `service_builder/schema.sql` does not change a table that already exists in the database. During the build, such a table was dropped while it was empty and made again at the next start. That was done twice, last on 2026-12-04 for the table of steering runs. Once the database holds real data, a change to a table needs a step of its own.
 
+## Stop a steering run
+
+The product has no button and no tool that stops a steering run. A run ends by itself, when every challenge passes or at its round limit. To stop one before that, restart the server's container:
+
+```bash
+docker compose restart server
+```
+
+- The run ends as "Failed", with the reason "The server restarted while the run was going."
+- The draft gets back the instruction it had before the run. The best round is not kept.
+- The rounds that finished stay in the steering report, with their instructions, until a newer run starts on that service. To keep one, ask Claude in the Claude desktop app to read that round from the steering report and to write its instruction onto the draft. Do this before the next run.
+- A validation that a teammate has running at that moment stops too.
+- A call of the trainer that is cut this way is not in the log, and the Claude API may still bill what it had read and written by then.
+
 ## Test the views end to end
 
 `views/README.md` says how. In short: start the rig, run the test, stop the rig. One run starts a real prompt-steering run, which cost about 17 cents on the Claude API with `claude-opus-5-5` and about 30 cents with `claude-fable-5-2`, and makes services whose names start with `e2e-`, which it deletes at the end. Do not run it while a teammate has a run going: one steering run goes at a time on the whole server.
@@ -262,7 +276,7 @@ This adds up the tokens of every call in the log and in the old log files that a
 
 The exact figure is in the Claude Console, under usage. A call that ran into its time limit is not in the log, so the script does not count it, and the Claude API may still bill what it had read and written by then.
 
-A run on a real service costs far more than the small runs of the tests. Measured on 2026-12-15 with `claude-fable-5-2`, on a service with 90 challenges, review mode and a review standard of 29,000 characters: the baseline alone cost about 2.32 US dollars, because each of its 8 reviewer calls carries the whole review standard. That was before the prompt cache, and with `claude-fable-5-2` for the reviewers too. Estimated, not measured, for the same service as the server is set now: the baseline about 60 cents, round 1 about 3.70 US dollars and each later round about 2.40. So a run of 3 rounds costs about 9 US dollars, and a run to a round limit of 15 about 38. Before a long run, look at the round limit.
+A run on a real service costs far more than the small runs of the tests. Measured on 2026-12-15 with `claude-fable-5-2`, on a service with 90 challenges, review mode and a review standard of 29,000 characters: the baseline alone cost about 2.32 US dollars, because each of its 8 reviewer calls carries the whole review standard. That was before the prompt cache, and with `claude-fable-5-2` for the reviewers too. Estimated, not measured, for the same service as the server is set now: the baseline about 60 cents, round 1 about 3.70 US dollars and each later round about 2.40. So a run of 3 rounds costs about 9 US dollars, and a run to a round limit of 15 about 38. Measured on that service on 2026-12-15: the baseline and six rounds cost about 16.76 US dollars, about 2.75 a round, and a round took about 7 minutes. Before a long run, look at the round limit.
 
 The server uses the prompt cache of the Claude API. The part of a call that later calls send again is kept there for one hour, and a later call reads it at a small part of the price. A line of the log counts three kinds of tokens in: the tokens at the full price, the tokens written to the cache, which cost twice as much, and the tokens read from the cache. In a validation the first reviewer call writes and the others read. In a steering run the trainer's calls of round 1 write, and the calls of the later rounds read. When the lines of a long run show nothing read from the cache, something changes the start of the calls, and the run pays twice the price for nothing: look at it before the next run.
 
